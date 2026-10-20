@@ -302,6 +302,23 @@ un componente existente y construir el siguiente sin inventar una convención nu
 a publicar una **skill** de este proyecto para que cualquier asistente (Claude, Copilot, etc.)
 sepa de memoria cómo agregar o mejorar un componente respetando estas reglas.
 
+### Skill para construir pantallas: [`skills/ui-screens`](skills/ui-screens/SKILL.md)
+
+Es la otra mitad: para quien **usa** la librería. Le enseña a un agente a armar vistas (Blade/HTML) con los
+componentes y Tailwind **sin inventar UI custom**, y trae un verificador que detecta lo mal escrito en vistas existentes.
+
+- **Catálogo generado del código** (`references/catalog.md`, `manifest.json`): atributos, valores permitidos, eventos y
+  defaults de los componentes. Se regenera solo con `npm run build` (o `npm run skill:manifest`) y avisa si la doc
+  de un componente se desfasó del código.
+- **Guía de decisión, reglas duras, recetas de pantalla y huecos conocidos** (`references/*.md`).
+- **`npm run skill:audit -- <carpeta de vistas>`**: tags/atributos/valores inexistentes, hijos inválidos, overlays sin
+  `<template>`, card/table/modal mal compuestos, HTML nativo que ya tiene componente, colores fuera de tokens, `style=""`,
+  clases del CSS viejo, accesibilidad mínima. Entiende Blade. `--hints` agrega "¿esto es un `ui-card`?".
+- **`npm run skill:test`**: autotest del verificador (y las recetas deben pasar su propio audit).
+
+Para usarla en un proyecto: copiar la carpeta `skills/ui-screens` a `.claude/skills/ui-screens` del proyecto.
+Cada cambio de componente que toque atributos o valores pide re-correr `npm run build` y commitear el manifiesto.
+
 ## Licencia
 
 MIT.

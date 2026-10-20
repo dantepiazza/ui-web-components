@@ -18,6 +18,7 @@ export class UiAutocomplete extends LitElement {
     disabled: { type: Boolean, reflect: true },
     name: { type: String },
     clearOnSelect: { type: Boolean, attribute: 'clear-on-select' },
+    remote: { type: Boolean },
     _query: { state: true },
     _open: { state: true },
     _activeIndex: { state: true },
@@ -34,6 +35,7 @@ export class UiAutocomplete extends LitElement {
     this.disabled = false;
     this.name = '';
     this.clearOnSelect = false;
+    this.remote = false;
     this._options = [];
     this._query = '';
     this._open = false;
@@ -67,8 +69,18 @@ export class UiAutocomplete extends LitElement {
 
   get #filtered() {
     const q = this._query.trim().toLowerCase();
-    if (!q) return this._options;
+    if (!q || this.remote) return this._options;
     return this._options.filter((o) => o.label.toLowerCase().includes(q));
+  }
+
+  /** Opciones actuales como `[{ value, label }]`. Setearlas reemplaza la lista (búsqueda remota). */
+  get options() {
+    return this._options;
+  }
+
+  set options(list) {
+    this._options = (list || []).map((o) => ({ value: String(o.value ?? o.label), label: String(o.label ?? o.value) }));
+    this.requestUpdate();
   }
 
   #handleInput(e) {
@@ -76,6 +88,13 @@ export class UiAutocomplete extends LitElement {
     this._open = true;
     this._activeIndex = -1;
     this.dispatchEvent(new CustomEvent('ui-input', { bubbles: true, composed: true, detail: { value: this._query } }));
+    if (this.remote) {
+      const query = this._query;
+      const resolve = (items) => {
+        if (query === this._query) this.options = items;
+      };
+      this.dispatchEvent(new CustomEvent('ui-search', { bubbles: true, composed: true, detail: { query, resolve } }));
+    }
   }
 
   #select(option) {

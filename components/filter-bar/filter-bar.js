@@ -17,6 +17,7 @@ const norm = (opts = []) => opts.map((o) => (typeof o === 'object' ? { value: St
  *   { name: 'ready', type: 'switch', label: 'Colores listos para usar' },
  *   { name: 'uso', type: 'select', label: 'Tipo de uso', options: ['Exterior', 'Interior'] },
  *   { name: 'superficie', type: 'select-multiple', label: 'Superficie', options: [...] },
+ *   { name: 'cliente', type: 'select', label: 'Cliente', options: [...], searchable: true, searchPlaceholder: 'Buscar cliente…' },
  * ];
  * ```
  * `submit="auto"` (default) applies on every change; `submit="button"` shows an
@@ -243,6 +244,8 @@ export class UiFilterBar extends HTMLElement {
       el.setAttribute('display', 'count');
       el.setAttribute('label', f.label || '');
       el.setAttribute('placeholder', f.label || 'Elegir...');
+      if (f.searchable) el.setAttribute('searchable', '');
+      if (f.searchable && f.searchPlaceholder) el.setAttribute('search-placeholder', f.searchPlaceholder);
       this.#buildOptions(el, prefix, f.options);
       el.addEventListener('ui-change', (e) => {
         this.#values[f.name] = e.detail.values;
@@ -256,6 +259,8 @@ export class UiFilterBar extends HTMLElement {
     el.setAttribute('display', 'count');
     el.setAttribute('label', f.label || '');
     el.setAttribute('placeholder', f.label || 'Elegir...');
+    if (f.searchable) el.setAttribute('searchable', '');
+    if (f.searchable && f.searchPlaceholder) el.setAttribute('search-placeholder', f.searchPlaceholder);
     this.#buildOptions(el, prefix, f.options);
     if (this.#values[f.name]) el.value = this.#values[f.name];
     el.addEventListener('ui-change', (e) => {

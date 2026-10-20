@@ -727,7 +727,9 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var UiRichTextEditor = class extends i4 {
     static properties = {
-      placeholder: { type: String }
+      placeholder: { type: String },
+      name: { type: String },
+      _html: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -735,11 +737,14 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     constructor() {
       super();
       this.placeholder = "Escrib\xED ac\xE1...";
+      this.name = "";
+      this._html = "";
     }
     connectedCallback() {
       super.connectedCallback();
       if (this._content === void 0) {
         this._content = this.innerHTML.trim();
+        this._html = this._content;
         this.innerHTML = "";
       }
     }
@@ -757,6 +762,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.querySelector("[contenteditable]")?.focus();
     }
     #handleInput(e6) {
+      this._html = e6.target.innerHTML;
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: e6.target.innerHTML } }));
     }
     render() {
@@ -774,6 +780,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     `;
       return b2`
       <div class="${window.__uiwc.prefix}-rich-text-editor rounded border border-base-300">
+        ${this.name ? b2`<textarea hidden name=${this.name} .value=${this._html}></textarea>` : ""}
         <div class="flex items-center gap-0.5 border-b border-base-200 px-1 py-1">
           ${toolbarBtn("bold", "Negrita", "bold")}
           ${toolbarBtn("italic", "Cursiva", "italic")}

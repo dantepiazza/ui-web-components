@@ -1,0 +1,6988 @@
+{
+ "generatedFrom": {
+  "library": "ui-web-components",
+  "version": "0.0.3"
+ },
+ "count": 120,
+ "globalAttributes": {
+  "ui-tooltip": "Tooltip sobre cualquier elemento: ui-tooltip=\"Texto\" (+ ui-tooltip-placement=\"top|bottom|left|right\")",
+  "ui-tooltip-placement": "Lado del tooltip: top (default), bottom, left, right",
+  "ui-theme-toggle": "Convierte cualquier elemento en el botón claro/oscuro (alterna class=\"dark\" en <html>)",
+  "ui-sidebar-toggle": "Convierte cualquier elemento en el botón que abre/cierra <ui-sidebar> en mobile",
+  "remove-class": "Saca clases propias del componente: remove-class=\"p-5 border\" (solo en los self-styling, marcados con ✂ en el catálogo)"
+ },
+ "icons": [
+  "check",
+  "x",
+  "chevron-down",
+  "chevron-up",
+  "chevron-left",
+  "chevron-right",
+  "info",
+  "star",
+  "heart",
+  "spinner",
+  "copy",
+  "search",
+  "eye",
+  "eye-off",
+  "upload",
+  "download",
+  "home",
+  "user",
+  "users",
+  "settings",
+  "trash",
+  "edit",
+  "plus",
+  "minus",
+  "menu",
+  "bell",
+  "calendar",
+  "clock",
+  "mail",
+  "phone",
+  "lock",
+  "unlock",
+  "filter",
+  "arrow-up",
+  "arrow-down",
+  "arrow-left",
+  "arrow-right",
+  "external-link",
+  "refresh",
+  "warning",
+  "folder",
+  "file",
+  "image",
+  "link",
+  "more-horizontal",
+  "more-vertical",
+  "map-pin",
+  "briefcase",
+  "tag",
+  "bookmark",
+  "globe",
+  "grid",
+  "list",
+  "credit-card",
+  "log-out",
+  "log-in",
+  "share",
+  "bold",
+  "italic",
+  "underline"
+ ],
+ "drift": [],
+ "components": {
+  "accordion": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-accordion",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Accordion",
+   "docPage": "components/accordion/accordion.html",
+   "summary": "<ui-accordion> — wraps <ui-accordion-item> children as-is (no content capture/reparsing, so nested interactive content keeps working) and, unless multiple is set, closes every other item when one opens.",
+   "attrs": {
+    "multiple": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "multiple",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Permite varios items abiertos a la vez. Por defecto, abrir uno cierra los demás."
+    }
+   },
+   "events": {
+    "ui-accordion-toggle": {
+     "detail": "{ open }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "accordion"
+  },
+  "accordion-item": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-accordion-item",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "accordion-item",
+   "docPage": "components/accordion-item/accordion-item.html",
+   "summary": "<ui-accordion-item label=\"Sección 1\">contenido</ui-accordion-item> — collapsible panel. Use standalone or grouped inside <ui-accordion> (which coordinates single-open mode across siblings).",
+   "attrs": {
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título del header, clickeable."
+    },
+    "open": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "open",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado expandido."
+    }
+   },
+   "events": {
+    "ui-accordion-toggle": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "accordion"
+  },
+  "autocomplete": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-autocomplete",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "AutoComplete",
+   "docPage": "components/autocomplete/autocomplete.html",
+   "summary": "<ui-autocomplete placeholder=\"Buscar país...\"> with <ui-option value=\"ar\">Argentina</ui-option> children — text input that filters the option list as you type (client-side substring match). Options are parsed into a plain array at connect time, so filtering re",
+   "attrs": {
+    "clear-on-select": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "clearOnSelect",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Tras elegir (y emitir ui-change) vacía el input y el valor; útil como \"buscador para agregar\" a una lista externa."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si se define, renderiza un <input type=\"hidden\"> con el valor elegido para enviarlo en un form."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Buscar...",
+     "docType": "string",
+     "desc": "Placeholder del input."
+    },
+    "remote": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "remote",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Búsqueda remota: no filtra en cliente; emite ui-search con detail.{ query, resolve }. Llamá resolve([{ value, label }]) (o seteá el.options) con los resultados del endpoint."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "read",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor seleccionado."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    },
+    "ui-change": {
+     "detail": "{ value, label }"
+    },
+    "ui-search": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "autocomplete"
+  },
+  "avatar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-avatar",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Avatar",
+   "docPage": "components/avatar/avatar.html",
+   "summary": "<ui-avatar src=\"...\" name=\"Dante H\" size=\"md\" shape=\"circle\"> Falls back to initials from name when src is missing or fails to load.",
+   "attrs": {
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre completo. Usado para generar iniciales (hasta 2 letras) y como aria-label/alt."
+    },
+    "shape": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "shape",
+     "type": "string",
+     "default": "circle",
+     "docType": "\"circle\" | \"square\"",
+     "desc": "Forma del contenedor.",
+     "enum": [
+      "circle",
+      "square"
+     ]
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "24px / 36px / 48px."
+    },
+    "src": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "src",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "URL de la imagen. Si falla la carga (evento error), cae automáticamente a iniciales."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "avatar"
+  },
+  "avatar-group": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-avatar-group",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "General",
+   "label": "Avatar Group",
+   "docPage": "components/avatar-group/avatar-group.html",
+   "summary": "<ui-avatar-group><ui-avatar name=\"Ana\"></ui-avatar>...</ui-avatar-group> — overlapping avatar stack. No wrapper, no capture: children stay exactly as authored (so a framework can render/re-render them freely); the group only styles itself and ring-outlines eac",
+   "attrs": {
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "size": {
+     "sources": [
+      "observed",
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Cuánto se superponen. Poné el mismo size en los ui-avatar hijos.",
+     "default": "md"
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "avatar"
+  },
+  "badge": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-badge",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Badge",
+   "docPage": "components/badge/badge.html",
+   "summary": "<ui-badge variant=\"success\"> — small status/count indicator. Purely presentational.",
+   "attrs": {
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "neutral",
+     "enum": [
+      "neutral",
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "purple",
+      "pink",
+      "indigo",
+      "cyan"
+     ],
+     "docType": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"purple\" | \"pink\" | \"indigo\" | \"cyan\"",
+     "desc": "Color semántico del badge."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "badge"
+  },
+  "banner-card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-banner-card",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Banner Card",
+   "docPage": "components/banner-card/banner-card.html",
+   "summary": "<ui-banner-card icon=\"zap\" heading=\"Probá el modo oscuro\" text=\"Se activa con un atributo, cero configuración\" button-label=\"Activar\" href=\"/settings/theme\"> — dark promo banner: icon badge, heading/text, and a button. Uses --ui-base-* (not a literal color), s",
+   "attrs": {
+    "button-label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "buttonLabel",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto del botón. Sin esto, no se renderiza botón."
+    },
+    "heading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "heading",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título."
+    },
+    "href": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "href",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si está presente, el botón es un <a href>; si no, dispara ui-banner-action al hacer click."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de ícono (set de Icon, o cualquier clase de fuente externa)."
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "text",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Descripción, opcional."
+    }
+   },
+   "events": {
+    "ui-banner-action": {
+     "detail": "Al hacer click en el botón, solo si no hay href."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "banner-card"
+  },
+  "breadcrumb": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-breadcrumb",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Navegación",
+   "label": "Breadcrumb",
+   "docPage": "components/breadcrumb/breadcrumb.html",
+   "summary": "<ui-breadcrumb><a href=\"/\">Inicio</a><a href=\"/docs\">Docs</a><span>Actual</span></ui-breadcrumb> — trail of links with an automatic separator between items (CSS-only, works on any number of children).",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "breadcrumb"
+  },
+  "button": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-button",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Botones",
+   "label": "Button",
+   "docPage": "components/button/button.html",
+   "summary": "<ui-button variant=\"primary\" size=\"md\" icon=\"check\"> — wraps a real <button> internally so keyboard activation, focus and form submission work natively without extra JS. Set icon to show an icon alongside the text (icon-position=\"start\", the default, or \"end\")",
+   "attrs": {
+    "color": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "color",
+     "type": "string",
+     "default": "",
+     "enum": [
+      "brand",
+      "base",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "\"brand\" | \"base\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+     "desc": "Paleta, independiente de variant. Sin definir, cada variant mantiene su color de siempre."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el botón."
+    },
+    "href": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "href",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si está presente, renderiza un <a href> en vez de un <button> (mismas clases/variantes)."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de un ícono del set de Icon. Sin texto visible, el botón queda solo-ícono (reemplaza al viejo ui-button-icon)."
+    },
+    "icon-position": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "iconPosition",
+     "type": "string",
+     "default": "start",
+     "docType": "\"start\" | \"end\"",
+     "desc": "Lado del ícono respecto al texto. Ignorado en modo solo-ícono.",
+     "enum": [
+      "start",
+      "end"
+     ]
+    },
+    "inverted": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "inverted",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Recolorea para una superficie oscura. Sin color colapsa hacia blanco/blanco translúcido; con un color semántico (success/warning/danger/info) mantiene el matiz pero en tono saturado legible sobre oscuro."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre accesible (aria-label) — obligatorio cuando el botón queda solo-ícono."
+    },
+    "loading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "loading",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra un Spinner y deshabilita el botón."
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño del botón."
+    },
+    "target": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "target",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Solo aplica junto con href. Con \"_blank\" agrega rel=\"noopener noreferrer\" automáticamente."
+    },
+    "type": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "type",
+     "type": "string",
+     "default": "button",
+     "docType": "\"button\" | \"submit\" | \"reset\"",
+     "desc": "Tipo nativo, para uso dentro de <form>.",
+     "enum": [
+      "button",
+      "submit",
+      "reset"
+     ]
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "primary",
+     "enum": [
+      "primary",
+      "secondary",
+      "ghost",
+      "outlined"
+     ],
+     "docType": "\"primary\" | \"secondary\" | \"ghost\" | \"outlined\"",
+     "desc": "Forma del botón. \"danger\" sigue aceptado como alias legado de variant=\"primary\" color=\"danger\"."
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(VARIANTS_INVERTED)": [
+     "primary",
+     "secondary",
+     "ghost",
+     "outlined"
+    ],
+    "(INVERTED_COLOR_VARIANTS)": [
+     "danger",
+     "success",
+     "warning",
+     "info"
+    ],
+    "(ICON_ONLY_SIZES)": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "button"
+  },
+  "button-copy": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-button-copy",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Botones",
+   "label": "Button Copy",
+   "docPage": "components/button-copy/button-copy.html",
+   "summary": "<ui-button-copy value=\"npm install foo\"> — copies value to the clipboard on click, shows a checkmark for 1.5s as feedback. Emits ui-copy with { value } on success.",
+   "attrs": {
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "Copiar",
+     "docType": "string",
+     "desc": "Texto visible y aria-label del botón."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto que se copia al portapapeles."
+    }
+   },
+   "events": {
+    "ui-copy": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "button"
+  },
+  "button-group": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-button-group",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Botones",
+   "label": "Button Group",
+   "docPage": "components/button-group/button-group.html",
+   "summary": "<ui-button-group> — groups <ui-button> elements in a single visual row. v1: spacing only, no shared border-merging between adjacent buttons.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "button"
+  },
+  "calendar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-calendar",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Datos y medios",
+   "label": "Calendar",
+   "docPage": "components/calendar/calendar.html",
+   "summary": "<ui-calendar value=\"2026-09-04\"> — month grid, click a day to select. Also used internally by <ui-date-picker>.",
+   "attrs": {
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Rango habilitado, mismo formato ISO."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Rango habilitado, mismo formato ISO."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Fecha seleccionada, formato ISO (YYYY-MM-DD)."
+    }
+   },
+   "events": {
+    "ui-change": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "calendar"
+  },
+  "callout": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-callout",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Callout",
+   "docPage": "components/callout/callout.html",
+   "summary": "<ui-callout variant=\"warning\" title=\"Atención\" dismissible> — inline message box. Emits ui-callout-dismiss when the close button is clicked.",
+   "attrs": {
+    "dismissible": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "dismissible",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra un botón de cierre que emite ui-callout-dismiss."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Título opcional en negrita sobre el mensaje.",
+     "default": ""
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "info",
+     "enum": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "docType": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+     "desc": "Color, ícono y rol ARIA asociado."
+    }
+   },
+   "events": {
+    "ui-callout-dismiss": {
+     "detail": "—"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "callout"
+  },
+  "card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-card",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Card",
+   "docPage": "components/card/card.html",
+   "summary": "<ui-card padding=\"md\" no-border> — content container. Structure it with <ui-card-header>, <ui-card-body> and <ui-card-footer> for a divided header/body/footer layout (header/footer add their own divider automatically) — or skip all three and just put plain con",
+   "attrs": {
+    "no-border": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Quita el borde de 1px.",
+     "default": "false"
+    },
+    "padding": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "\"none\" | \"sm\" | \"md\" | \"lg\"",
+     "desc": "Padding interno.",
+     "default": "md",
+     "enum": [
+      "none",
+      "sm",
+      "md",
+      "lg"
+     ]
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales (separadas por espacio) sin necesitar una prop dedicada — ver ejemplo abajo. Convención de toda la librería, no exclusiva de Card.",
+     "default": "—"
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(PADDING)": [
+     "none",
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "card"
+  },
+  "card-body": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-card-body",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "card-body",
+   "docPage": "components/card-body/card-body.html",
+   "summary": "<ui-card-body padding=\"md\"> — the main section of a <ui-card>. Supports reactive padding attribute (none, sm, md, lg).",
+   "attrs": {
+    "padding": {
+     "sources": [
+      "observed",
+      "read"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(PADDING)": [
+     "none",
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "card"
+  },
+  "card-footer": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-card-footer",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "card-footer",
+   "docPage": "components/card-footer/card-footer.html",
+   "summary": "<ui-card-footer> — the bottom section of a <ui-card>, separated from what came before by a thin divider. Typically action buttons.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "card"
+  },
+  "card-header": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-card-header",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "card-header",
+   "docPage": "components/card-header/card-header.html",
+   "summary": "<ui-card-header> — the top section of a <ui-card>, separated from what follows by a thin divider. Purely presentational (title/subtitle/actions, whatever you put inside) — the divider and spacing are automatic.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "card"
+  },
+  "carousel": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-carousel",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Datos y medios",
+   "label": "Carousel",
+   "docPage": "components/carousel/carousel.html",
+   "summary": "<ui-carousel> wrapping <ui-carousel-slide> children — horizontal scroll-snap carousel with prev/next buttons and dot indicators. Uses native CSS scroll-snap instead of reimplementing drag/swipe physics, so touch scrolling works for free.",
+   "attrs": {},
+   "events": {
+    "ui-carousel-change": {
+     "detail": "{ index }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "carousel"
+  },
+  "carousel-slide": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-carousel-slide",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "carousel-slide",
+   "docPage": "components/carousel-slide/carousel-slide.html",
+   "summary": "<ui-carousel-slide> — one slide inside <ui-carousel>. Plain custom element, no template — content stays exactly as authored.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "carousel"
+  },
+  "chart": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-chart",
+   "jsProps": {
+    "data": {
+     "type": "array",
+     "attributeWorks": true
+    }
+   },
+   "base": "Lit",
+   "category": "Datos y medios",
+   "label": "Chart",
+   "docPage": "components/chart/chart.html",
+   "summary": "<ui-chart type=\"bar\"> with .data = [{ label, value }, ...] set as a JS property — minimal inline-SVG chart with no external charting library. v1: bar and line, no legends/tooltips/animation yet.",
+   "attrs": {
+    "color": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "color",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Color de las barras/línea (cualquier valor CSS de color)."
+    },
+    "data": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "Array<{label, value}> (propiedad JS)",
+     "desc": "Puntos a graficar.",
+     "default": "[]"
+    },
+    "height": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "height",
+     "type": "number",
+     "default": "200",
+     "docType": "number",
+     "desc": "Alto en px."
+    },
+    "type": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "type",
+     "type": "string",
+     "default": "bar",
+     "docType": "\"bar\" | \"line\"",
+     "desc": "Tipo de gráfico.",
+     "enum": [
+      "bar",
+      "line"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "chart"
+  },
+  "checkbox": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-checkbox",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Checkbox",
+   "docPage": "components/checkbox/checkbox.html",
+   "summary": "<ui-checkbox name=\"tos\" checked>Acepto los términos</ui-checkbox> — wraps a real <input type=\"checkbox\"> so keyboard and form semantics work natively. Emits native change/input events from the inner control (bubbles).",
+   "attrs": {
+    "checked": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "checked",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado marcado."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre del campo en un <form>."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "on",
+     "docType": "string",
+     "desc": "Valor enviado cuando está marcado."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "checkbox"
+  },
+  "chip": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-chip",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Chip",
+   "docPage": "components/chip/chip.html",
+   "summary": "<ui-chip icon=\"star\" avatar=\"DP\" removable variant=\"primary\"> — pill with an optional leading icon or avatar (initials), and an optional dismiss control. Emits ui-chip-remove when dismissed.",
+   "attrs": {
+    "avatar": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "avatar",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Iniciales mostradas en un círculo antes del texto, en vez del ícono."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de un ícono del set de Icon, mostrado antes del texto."
+    },
+    "removable": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "removable",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra un botón \"×\" que emite ui-chip-remove."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "neutral",
+     "enum": [
+      "neutral",
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "purple",
+      "pink",
+      "indigo",
+      "cyan"
+     ],
+     "docType": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"purple\" | \"pink\" | \"indigo\" | \"cyan\"",
+     "desc": "Color semántico."
+    }
+   },
+   "events": {
+    "ui-chip-remove": {
+     "detail": "—"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "chip"
+  },
+  "color-picker": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-color-picker",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Color Picker",
+   "docPage": "components/color-picker/color-picker.html",
+   "summary": "<ui-color-picker label=\"Color de marca\" value=\"#18181b\"> — native color swatch paired with a synced hex text input. Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita ambos controles."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "#18181b",
+     "docType": "string",
+     "desc": "Color en formato hex (#rrggbb)."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "color-picker"
+  },
+  "command-palette": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-command-palette",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Overlay",
+   "label": "Command Palette",
+   "docPage": "components/command-palette/command-palette.html",
+   "summary": "<ui-command-palette> with <ui-command value=\"new-file\">Nuevo archivo</ui-command> children — global Cmd+K/Ctrl+K overlay with a search box that filters commands. Commands are parsed into a plain array at connect time (same reasoning as <ui-autocomplete>), so t",
+   "attrs": {
+    "value": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {
+    "ui-command-select": {
+     "detail": "{ value, label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "command-palette"
+  },
+  "composer": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-composer",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Composer",
+   "docPage": "components/composer/composer.html",
+   "summary": "<ui-composer placeholder=\"Escribí un mensaje...\"> — chat-style input: auto-growing textarea, Enter sends (Shift+Enter for a newline), optional attach button. Emits ui-composer-submit with { value } and clears itself.",
+   "attrs": {
+    "allow-attach": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "allowAttach",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra el botón de adjuntar (sin lógica de subida — emitir tu propio evento en su click)."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el campo y el envío."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Escribí un mensaje...",
+     "docType": "string",
+     "desc": "Placeholder del textarea."
+    },
+    "value": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": ""
+    }
+   },
+   "events": {
+    "ui-composer-submit": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "composer"
+  },
+  "context-menu": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": "[data-menu-items]",
+   "tag": "ui-context-menu",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Overlay",
+   "label": "Context Menu",
+   "docPage": "components/context-menu/context-menu.html",
+   "summary": "<ui-context-menu> wrapping a target area plus a <template data-menu-items> with <button data-value=\"...\">/<a data-value=\"...\"> items — right-click the target to open the menu at the cursor. Emits ui-context-menu-select with { value, label }.",
+   "attrs": {},
+   "events": {
+    "ui-context-menu-select": {
+     "detail": "{ value, label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": true,
+   "family": "context-menu"
+  },
+  "cropper": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-cropper",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Cropper",
+   "docPage": "components/cropper/cropper.html",
+   "summary": "<ui-cropper aspect-ratio=\"1\"> — pick an image via the upload button on the frame, then pan (drag) and zoom (wheel or the slider) it inside a fixed-aspect frame, and hit \"Recortar\" to apply. Emits ui-cropper-change on every pan/zoom, and ui-cropper-apply with {",
+   "attrs": {
+    "aspect-ratio": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "aspectRatio",
+     "type": "number",
+     "default": "1",
+     "docType": "number",
+     "desc": "Relación de aspecto del marco de recorte (1 = cuadrado, 1.78 ≈ 16:9)."
+    },
+    "output-size": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "outputSize",
+     "type": "number",
+     "default": "400",
+     "docType": "number",
+     "desc": "Ancho en px del canvas de salida."
+    },
+    "src": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "src",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Imagen inicial (URL) para recortar una foto ya guardada sin volver a subirla. Si es de otro origen, necesita CORS para getCroppedDataURL()."
+    }
+   },
+   "events": {
+    "ui-cropper-change": {
+     "detail": "Evento con { zoom, offsetX, offsetY } en cada pan/zoom."
+    },
+    "ui-cropper-apply": {
+     "detail": "Evento con { dataURL } al hacer click en \"Recortar\"."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "cropper"
+  },
+  "data-grid": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-data-grid",
+   "jsProps": {
+    "rows": {
+     "type": "array",
+     "attributeWorks": true
+    }
+   },
+   "base": "Lit",
+   "category": "Datos y medios",
+   "label": "Data Grid",
+   "docPage": "components/data-grid/data-grid.html",
+   "summary": "<ui-data-grid> with <ui-data-grid-column field=\"name\" label=\"Nombre\" sortable> children — columns are declared in HTML, but rows are set as a JS property (grid.rows = [...]) since tabular data normally comes from an API/backend, not markup. v1: client-side col",
+   "attrs": {
+    "field": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "rows": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "Array<object> (propiedad JS)",
+     "desc": "Filas, cada una un objeto con una key por field de columna.",
+     "default": "[]"
+    },
+    "sortable": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "data-grid"
+  },
+  "data-grid-column": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-data-grid-column",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "data-grid-column",
+   "docPage": "components/data-grid-column/data-grid-column.html",
+   "summary": "<ui-data-grid-column field=\"name\" label=\"Nombre\" sortable> — declares one column of a <ui-data-grid>. Never rendered directly; <ui-data-grid> reads its attributes once at connect time.",
+   "attrs": {
+    "field": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Key del objeto de fila a mostrar en esta columna."
+    },
+    "label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto del header. Si se omite, usa field."
+    },
+    "sortable": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Habilita ordenar al hacer click en el header."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "data-grid"
+  },
+  "date-picker": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-date-picker",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Date Picker",
+   "docPage": "components/date-picker/date-picker.html",
+   "summary": "<ui-date-picker label=\"Fecha de entrega\" value=\"2026-09-04\"> — text field that opens a <ui-calendar> popup on focus/click. Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Rango habilitado."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Rango habilitado."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si est&aacute;, renderiza un <input type=\"hidden\"> con el valor Y-m-d para enviarlo con un form / FormData."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Elegir fecha",
+     "docType": "string",
+     "desc": "Texto cuando no hay fecha."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Fecha en formato ISO."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "date-picker"
+  },
+  "details": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-details",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Details",
+   "docPage": "components/details/details.html",
+   "summary": "<ui-details summary=\"Ver más\">contenido</ui-details> — styled wrapper around a native <details>/<summary>, so expand/collapse is handled by the browser with zero JS. Emits native toggle (bubbles) from the inner <details>.",
+   "attrs": {
+    "open": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "open",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado expandido."
+    },
+    "summary": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "summary",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto del header, siempre visible."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "details"
+  },
+  "dialog": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": "",
+   "tag": "ui-dialog",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Overlay",
+   "label": "Dialog",
+   "docPage": "components/dialog/dialog.html",
+   "summary": "<ui-dialog> wrapping a <template> with the dialog's markup — built on a native <dialog> shown via showModal(), which gives focus trap, top-layer stacking and Escape-to-close for free. Using <template> (cloned once, not reparsed HTML) keeps any nested form/inte",
+   "attrs": {
+    "open": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean (atributo)",
+     "desc": "Refleja el estado abierto/cerrado."
+    }
+   },
+   "events": {
+    "ui-dialog-close": {
+     "detail": "Al cerrarse (Escape, click en el backdrop, o .close())."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": true,
+   "family": "dialog"
+  },
+  "divider": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-divider",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Divider",
+   "docPage": "components/divider/divider.html",
+   "summary": "<ui-divider> — horizontal or vertical separator, with an optional label.",
+   "attrs": {
+    "orientation": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "orientation",
+     "type": "string",
+     "default": "horizontal",
+     "docType": "\"horizontal\" | \"vertical\"",
+     "desc": "Dirección de la línea. En vertical, el elemento hereda el alto del contenedor (self-stretch).",
+     "enum": [
+      "horizontal",
+      "vertical"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "divider"
+  },
+  "drawer-form": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-drawer-form",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Drawer Form",
+   "docPage": "components/drawer-form/drawer-form.html",
+   "summary": "<ui-drawer-form heading=\"Nuevo cliente\" action=\"/clients\" method=\"post\"> — panel lateral (drawer) con\r formulario: header (título + X), body con scroll y footer fijo. Es el armado que cada MS repetía a mano\r con <ui-modal position=\"right\"> + card + header/body",
+   "attrs": {
+    "action": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Destino del formulario. Sin action no envía solo: escuchar ui-drawer-submit.",
+     "default": "post"
+    },
+    "heading": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Título del header.",
+     "default": ""
+    },
+    "method": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Destino del formulario. Sin action no envía solo: escuchar ui-drawer-submit.",
+     "default": "post"
+    },
+    "position": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "right | left",
+     "desc": "Borde desde el que entra.",
+     "default": "right"
+    },
+    "width": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "clases",
+     "desc": "Clases de ancho del panel, p. ej. w-[32rem].",
+     "default": "—"
+    }
+   },
+   "events": {
+    "ui-drawer-submit": {
+     "detail": ""
+    },
+    "ui-drawer-close": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "drawer-form"
+  },
+  "empty-state": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-empty-state",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Empty State",
+   "docPage": "components/empty-state/empty-state.html",
+   "summary": "<ui-empty-state icon=\"inbox\" title=\"Sin resultados\" desc=\"No encontramos nada.\"> — centered placeholder for an empty list/table/search. An optional default slot (e.g.",
+   "attrs": {
+    "desc": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "desc",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Descripción de una línea."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "folder",
+     "docType": "string",
+     "desc": "Nombre de un ícono del set de Icon."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Título corto.",
+     "default": ""
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "empty-state"
+  },
+  "fieldset": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-fieldset",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Fieldset",
+   "docPage": "components/fieldset/fieldset.html",
+   "summary": "<ui-fieldset legend=\"Datos de facturación\">...</ui-fieldset> — groups related form controls under a titled panel, using a real <fieldset>/<legend> pair.",
+   "attrs": {
+    "legend": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "legend",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título del grupo, renderizado como <legend>."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "fieldset"
+  },
+  "file-manager": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-file-manager",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Datos y medios",
+   "label": "File Manager",
+   "docPage": "components/file-manager/file-manager.html",
+   "summary": "<ui-file-manager path=\"Proyectos/2026\" view=\"list\"> + <ui-file-manager-item>\r children — a file browser UI with NO backend knowledge. The backend decides what's in\r the folder; you render those items as children and listen to events.",
+   "attrs": {
+    "danger": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "empty-label": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Mensaje cuando no hay items.",
+     "default": "Esta carpeta está vacía"
+    },
+    "ext": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "for": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "has-children": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "href": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "icon": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "item-id": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "loading": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Atenúa y bloquea mientras tu backend responde (aria-busy).",
+     "default": "—"
+    },
+    "name": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "no-preview": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Desactiva la vista previa incorporada (solo emite ui-fm-open).",
+     "default": "—"
+    },
+    "path": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Carpeta actual, separada por /. Dibuja la ruta; cada tramo es clickeable.",
+     "default": ""
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "root-label": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto del primer tramo (la raíz).",
+     "default": "Inicio"
+    },
+    "selected": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "single": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Solo un item seleccionable a la vez (útil como selector de archivo).",
+     "default": "—"
+    },
+    "type": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "value": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "view": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "\"list\" | \"grid\"",
+     "desc": "Lista (con tamaño y fecha) o cuadrícula (con miniatura si el item trae thumb).",
+     "default": "list",
+     "enum": [
+      "list",
+      "grid"
+     ]
+    }
+   },
+   "events": {
+    "ui-fm-select": {
+     "detail": "{ ids, items }"
+    },
+    "ui-fm-open": {
+     "detail": "{ itemId, type, name, item }"
+    },
+    "ui-fm-navigate": {
+     "detail": "{ path }"
+    },
+    "ui-fm-view": {
+     "detail": "{ view }"
+    },
+    "ui-fm-contextmenu": {
+     "detail": "{ itemId, ids, x, y }"
+    },
+    "ui-fm-action": {
+     "detail": "{ value, ids, itemId }"
+    },
+    "ui-fm-download": {
+     "detail": "{ ids, items }"
+    },
+    "ui-fm-preview": {
+     "detail": "{ itemId, name, kind }"
+    },
+    "ui-fm-expand": {
+     "detail": "{ path }"
+    },
+    "ui-fm-delete-request": {
+     "detail": "{ ids }"
+    },
+    "ui-fm-rename-request": {
+     "detail": "{ itemId }"
+    }
+   },
+   "otherEnums": {
+    "(KINDS)": [
+     "image",
+     "pdf",
+     "video",
+     "audio",
+     "md",
+     "text"
+    ]
+   },
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "file-manager"
+  },
+  "file-manager-action": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-file-manager-action",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "file-manager-action",
+   "docPage": "components/file-manager-action/file-manager-action.html",
+   "summary": "<ui-file-manager-action value=\"rename\" label=\"Renombrar\" icon=\"edit\" for=\"file folder\"> — DATA, not UI: one extra entry for <ui-file-manager>'s context menu (the manager already provides Abrir / Vista previa and Descargar). Hidden; the manager reads it and emi",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "file-manager"
+  },
+  "file-manager-folder": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-file-manager-folder",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "file-manager-folder",
+   "docPage": "components/file-manager-folder/file-manager-folder.html",
+   "summary": "<ui-file-manager-folder path=\"Proyectos/2026\" name=\"2026\"> — DATA, not UI: one entry of the folder tree shown in <ui-file-manager>'s left bar. It renders nothing itself (it's hidden); the manager reads these and draws the tree.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "file-manager"
+  },
+  "file-manager-item": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-file-manager-item",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "file-manager-item",
+   "docPage": "components/file-manager-item/file-manager-item.html",
+   "summary": "<ui-file-manager-item item-id=\"12\" name=\"Factura.pdf\" type=\"file\" size=\"1,2 MB\" modified=\"01/10/2026\"> — one file or folder row/tile inside <ui-file-manager>. Everything is data in attributes (the backend sends it; nothing is formatted here): name, type (file ",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Seleccionado / no interactivo."
+    },
+    "ext": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Extensión; las imágenes (png, jpg…) usan ícono de imagen."
+    },
+    "href": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "URL",
+     "desc": "Dónde está el archivo. Habilita Descargar y la vista previa. Sin href el item solo se selecciona y emite eventos."
+    },
+    "icon": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Ícono propio: nombre del set o clases de una fuente externa (\"pi pi-file-pdf\")."
+    },
+    "item-id": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Id que viaja en los eventos, tal cual (cae a id)."
+    },
+    "modified": {
+     "sources": [
+      "observed",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto ya formateado por tu backend."
+    },
+    "name": {
+     "sources": [
+      "observed",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Nombre a mostrar."
+    },
+    "selected": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Seleccionado / no interactivo."
+    },
+    "size": {
+     "sources": [
+      "observed",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto ya formateado por tu backend."
+    },
+    "thumb": {
+     "sources": [
+      "observed",
+      "docs"
+     ],
+     "docType": "URL",
+     "desc": "Miniatura para la vista cuadrícula."
+    },
+    "type": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "\"file\" | \"folder\"",
+     "desc": "Default file.",
+     "enum": [
+      "file",
+      "folder"
+     ]
+    },
+    "view": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "file-manager"
+  },
+  "file-upload": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-file-upload",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "File Upload",
+   "docPage": "components/file-upload/file-upload.html",
+   "summary": "<ui-file-upload accept=\"image/*\" multiple> — drag-and-drop dropzone over a hidden native file input, with a list of selected files and per-file remove. Emits ui-input with { files } (a File[]).",
+   "attrs": {
+    "accept": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "accept",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Filtro de tipos de archivo, formato nativo (\"image/*\", \".pdf\", etc)."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "Arrastrá archivos acá, o hacé click para elegir",
+     "docType": "string",
+     "desc": "Texto del dropzone."
+    },
+    "multiple": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "multiple",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Permite elegir/soltar varios archivos."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ files }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "file-upload"
+  },
+  "filter-bar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-filter-bar",
+   "jsProps": {
+    "fields": {
+     "type": "object",
+     "fromDocblock": true
+    }
+   },
+   "base": "HTMLElement",
+   "category": "Formularios",
+   "label": "Filter Bar",
+   "docPage": "components/filter-bar/filter-bar.html",
+   "summary": "<ui-filter-bar> — a row of filter fields built entirely out of existing library\r components (ui-input-search, ui-switch, ui-select/ui-multiselect in\r display=\"count\" mode, ui-button) — no styling API of its own, no runtime\r classes override; it's Tailwind-fixe",
+   "attrs": {
+    "apply-label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string (atributo)",
+     "desc": "Texto del botón \"Aplicar\" en modo submit=\"button\"."
+    },
+    "submit": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "\"auto\" | \"button\" (atributo)",
+     "desc": "\"auto\" (default): aplica en cada cambio. \"button\": agrega un botón \"Aplicar\", solo aplica al hacer click.",
+     "enum": [
+      "auto",
+      "button"
+     ]
+    }
+   },
+   "events": {
+    "ui-filter-change": {
+     "detail": "{ values, changed, applied }"
+    },
+    "ui-filter-apply": {
+     "detail": "{ values, changed }"
+    },
+    "ui-filter-clear": {
+     "detail": "{ values }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "filter-bar"
+  },
+  "flag": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-flag",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Flag",
+   "docPage": "components/flag/flag.html",
+   "summary": "<ui-flag country=\"AR\"> — country flag from an ISO 3166-1 alpha-2 code. Renders an inline SVG for countries in the built-in set (accurate, no font/OS dependency); falls back to the native emoji flag for everything else (works on most platforms, but shows as pla",
+   "attrs": {
+    "country": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "country",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Código ISO 3166-1 alpha-2 (\"AR\", \"BR\", etc). Case-insensitive."
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño del emoji."
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(FLAGS)": [
+     "AR"
+    ]
+   },
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "flag"
+  },
+  "hero-card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-hero-card",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Hero Card",
+   "docPage": "components/hero-card/hero-card.html",
+   "summary": "<ui-hero-card tone=\"indigo\" icon=\"pi pi-code\" heading=\"Desplegá una app\" text=\"...\" button-label=\"Instalar aplicación\" href=\"/apps\"> — big promo/CTA card: gradient background, blurred glow, icon badge, heading, text, button. tone picks the color family (indigo",
+   "attrs": {
+    "button-label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "buttonLabel",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto del botón visual. Sin href es solo decorativo — toda la card ya es el link."
+    },
+    "heading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "heading",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título."
+    },
+    "href": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "href",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si está presente, la card entera es un <a href>."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de ícono — funciona con el set incorporado o con clases de una fuente externa (ej. PrimeIcons: \"pi pi-code\")."
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "text",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Descripción, opcional."
+    },
+    "tone": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "tone",
+     "type": "string",
+     "default": "indigo",
+     "enum": [
+      "indigo",
+      "emerald",
+      "amber",
+      "rose"
+     ],
+     "docType": "\"indigo\" | \"emerald\" | \"amber\" | \"rose\"",
+     "desc": "Familia de color del degradado, ícono y botón."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "hero-card"
+  },
+  "icon": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-icon",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Icon",
+   "docPage": "components/icon/icon.html",
+   "summary": "<ui-icon name=\"check\"> — inline SVG icon from the built-in set.  If name doesn't match a built-in icon, it's treated as one or more CSS classes from a third-party icon font already loaded on the page — e.g.",
+   "attrs": {
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "info",
+     "docType": "string",
+     "desc": "Nombre del ícono del set incorporado (ver listado al final). Si no coincide con ninguno, se asume que son clases de una fuente de íconos externa y se renderiza un <i> con esas clases — ver \"Fuentes de íconos externas\" de"
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño del ícono. Con el set incorporado: 16px / 20px / 24px de SVG. Con una fuente externa: text-base / text-lg / text-xl.",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "icon"
+  },
+  "input": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-input",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Input",
+   "docPage": "components/input/input.html",
+   "summary": "<ui-input label=\"Email\" type=\"email\" placeholder=\"vos@ejemplo.com\" error=\"Requerido\" icon=\"mail\"> — text input with label, helper text and error state. Set icon for a decorative leading icon (or icon-position=\"end\" for trailing) — a plain hint like a unit or a",
+   "attrs": {
+    "autocomplete": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "autocomplete",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Se pasa al <input> (\"off\", \"one-time-code\", \"email\"…)."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el campo."
+    },
+    "error": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "error",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Mensaje de error — activa el estado visual inválido."
+    },
+    "help-text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "helpText",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto de ayuda debajo del campo. Se oculta si hay error."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de un ícono del set de Icon, decorativo dentro del campo."
+    },
+    "icon-position": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "iconPosition",
+     "type": "string",
+     "default": "start",
+     "docType": "\"start\" | \"end\"",
+     "desc": "Lado del ícono dentro del campo.",
+     "enum": [
+      "start",
+      "end"
+     ]
+    },
+    "inputmode": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "inputmode",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Se pasa al <input> nativo (p. ej. \"decimal\")."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible, asociada por id."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Se pasan al <input> nativo (n&uacute;meros/fechas)."
+    },
+    "maxlength": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "maxlength",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Largo máximo, nativo (p. ej. \"6\" para un código de verificación)."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Se pasan al <input> nativo (n&uacute;meros/fechas)."
+    },
+    "minlength": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "minlength",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Largo mínimo, nativo."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre del campo en un <form>."
+    },
+    "pattern": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "pattern",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Expresión regular de validación nativa."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Placeholder."
+    },
+    "readonly": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "readonly",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Solo lectura: se envía en el form pero no se edita."
+    },
+    "required": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "required",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Marca el campo como requerido (asterisco visual + atributo nativo)."
+    },
+    "step": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "step",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Se pasa al <input> nativo. Con type=\"number\": \"0.01\"/\"any\" permiten decimales (sin step el nativo solo acepta enteros)."
+    },
+    "type": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "type",
+     "type": "string",
+     "default": "text",
+     "docType": "string",
+     "desc": "Tipo nativo (text, email, password, number, etc)."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor del campo."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "input"
+  },
+  "input-file": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-input-file",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Input File",
+   "docPage": "components/input-file/input-file.html",
+   "summary": "<ui-input-file label=\"Currículum\" accept=\".pdf\"> — compact single-line file field: a button plus the chosen filename, for a form row. For a drag-and-drop area with a file list, use <ui-file-upload> instead.",
+   "attrs": {
+    "accept": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "accept",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Filtro de tipos, formato nativo (\"image/*\", \".pdf\")."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ file }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "input"
+  },
+  "input-password": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-input-password",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Input Password",
+   "docPage": "components/input-password/input-password.html",
+   "summary": "<ui-input-password label=\"Contraseña\"> — password field with a show/hide toggle. Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos."
+    },
+    "error": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "error",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Mensaje de error — activa el estado inválido."
+    },
+    "help-text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "helpText",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto de ayuda."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "placeholder": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": ""
+    },
+    "required": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "required",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor del campo."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "input"
+  },
+  "input-search": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-input-search",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Input Search",
+   "docPage": "components/input-search/input-search.html",
+   "summary": "<ui-input-search placeholder=\"Buscar...\"> — text input with a leading search icon and a clear button that appears once there's a value. Emits ui-input with { value } on every keystroke and on clear.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el campo."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Buscar...",
+     "docType": "string",
+     "desc": "Placeholder."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto de búsqueda."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "input"
+  },
+  "kanban": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-kanban",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Datos y medios",
+   "label": "Kanban",
+   "docPage": "components/kanban/kanban.html",
+   "summary": "<ui-kanban> — board + the whole drag engine. Framework-agnostic by construction:   - **Delegation.** Every listener lives on the board (which a framework doesn't    replace); cards/columns are found at event time, never wired one by one, so    cards added/repl",
+   "attrs": {
+    "card-id": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "column-id": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "controlled": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "Ver arriba.",
+     "desc": "Ver arriba."
+    },
+    "draggable": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "readonly": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "Deshabilita todo arrastre (mouse, touch y teclado).",
+     "desc": "Deshabilita todo arrastre (mouse, touch y teclado)."
+    }
+   },
+   "events": {
+    "ui-kanban-move": {
+     "detail": "{ cardId, card, fromColumnId, toColumnId, fromOrderedIds, toOrderedIds, index }"
+    },
+    "ui-kanban-sort": {
+     "detail": "{ cardId, card, columnId, orderedIds, index }"
+    },
+    "ui-kanban-card-click": {
+     "detail": "{ cardId, card }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "kanban"
+  },
+  "kanban-card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-kanban-card",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "kanban-card",
+   "docPage": "components/kanban-card/kanban-card.html",
+   "summary": "<ui-kanban-card card-id=\"42\" priority=\"high\" due=\"2026-10-12\" clickable> — a card in a <ui-kanban-column>. PRESENTATION ONLY: it never captures, wraps or moves its children, so whatever the server/framework renders inside stays exactly as rendered and survives",
+   "attrs": {
+    "card-id": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "Id que viaja en los eventos (cae a id; si no hay ninguno, se genera uno).",
+     "desc": "Id que viaja en los eventos (cae a id; si no hay ninguno, se genera uno)."
+    },
+    "clickable": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "Emite ui-kanban-card-click.",
+     "desc": "Emite ui-kanban-card-click."
+    },
+    "done": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "Título tachado.",
+     "desc": "Título tachado."
+    },
+    "draggable": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "Fija la tarjeta (no se puede arrastrar).",
+     "desc": "Fija la tarjeta (no se puede arrastrar)."
+    },
+    "due": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "YYYY-MM-DD. Badge: rojo si venció y no está done, ámbar si vence en ≤7 días, neutro si no.",
+     "desc": "YYYY-MM-DD. Badge: rojo si venció y no está done, ámbar si vence en ≤7 días, neutro si no."
+    },
+    "priority": {
+     "sources": [
+      "observed",
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "high",
+      "medium",
+      "low"
+     ],
+     "docType": "high | medium | low — borde izquierdo de color.",
+     "desc": "high | medium | low — borde izquierdo de color."
+    }
+   },
+   "events": {
+    "ui-kanban-card-click": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {
+    "(DUE_STATE)": [
+     "danger",
+     "warning",
+     "neutral"
+    ]
+   },
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "kanban"
+  },
+  "kanban-column": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-kanban-column",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "kanban-column",
+   "docPage": "components/kanban-column/kanban-column.html",
+   "summary": "<ui-kanban-column column-id=\"3\" label=\"En curso\" color=\"brand\" wip-limit=\"5\" progress> — a column of <ui-kanban-card>. Cards are plain direct children, in the order you render them; the column never moves, wraps or captures them, so server/framework re-renders",
+   "attrs": {
+    "color": {
+     "sources": [
+      "observed",
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "base",
+      "brand",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "base | brand | success | warning | danger | info — punto de color del encabezado.",
+     "desc": "base | brand | success | warning | danger | info — punto de color del encabezado."
+    },
+    "column-id": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "Id que viaja en los eventos (cae a id).",
+     "desc": "Id que viaja en los eventos (cae a id)."
+    },
+    "done": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "Título del encabezado. El contador de tarjetas es automático.",
+     "desc": "Título del encabezado. El contador de tarjetas es automático."
+    },
+    "progress": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "Barra de avance: tarjetas con done sobre el total.",
+     "desc": "Barra de avance: tarjetas con done sobre el total."
+    },
+    "wip-limit": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "Número. El contador pasa a n/límite y se pone rojo al superarlo.",
+     "desc": "Número. El contador pasa a n/límite y se pone rojo al superarlo."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "kanban"
+  },
+  "kanban-label": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-kanban-label",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Datos y medios",
+   "label": "Kanban Label",
+   "docPage": "components/kanban-label/kanban-label.html",
+   "summary": "<ui-kanban-label color=\"#7c3aed\">Diseño</ui-kanban-label> — chip whose color comes from data (any CSS color: a label colour a user picked, stored in a DB). Background is that colour at ~13% over transparent, text is the colour itself — works on light and dark ",
+   "attrs": {
+    "color": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string (color CSS)",
+     "desc": "Hex, rgb(), hsl(), nombre… Se aplica como variable CSS y se mezcla con color-mix.",
+     "default": "neutro"
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "kanban"
+  },
+  "knob": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-knob",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Knob",
+   "docPage": "components/knob/knob.html",
+   "summary": "<ui-knob value=\"40\" min=\"0\" max=\"100\" size=\"80\"> — circular drag-to-set control. Drag, or focus it and use arrow keys / Home / End.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita la interacción."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta debajo del control, y aria-label."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "number",
+     "default": "100",
+     "docType": "number",
+     "desc": "Rango."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Rango."
+    },
+    "readonly": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "readonly",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra el valor sin permitir cambiarlo (mouse ni teclado), sin atenuar el control."
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "number",
+     "default": "80",
+     "docType": "number",
+     "desc": "Diámetro en píxeles."
+    },
+    "suffix": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "suffix",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto fijo después del valor, p. ej. \"%\"."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Valor actual."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "knob"
+  },
+  "list": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-list",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "List",
+   "docPage": "components/list/list.html",
+   "summary": "<ui-list title=\"Servicios\" color=\"brand\" variant=\"right\"> — a <ul> where each <li> can take its own icon (renders a <ui-icon> instead of the bullet dot) and title (renders a <strong> alongside the item's text) — both optional:    <ui-list title=\"Mi título\">   ",
+   "attrs": {
+    "color": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "color",
+     "type": "string",
+     "default": "base",
+     "enum": [
+      "base",
+      "brand",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "\"base\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+     "desc": "Color de la línea divisoria y del ícono/bullet de cada fila."
+    },
+    "icon": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "Nombre de ícono — reemplaza el bullet. Funciona con el set incorporado o con clases de una fuente externa (ej. PrimeIcons: \"pi pi-server\").",
+     "desc": "Nombre de ícono — reemplaza el bullet. Funciona con el set incorporado o con clases de una fuente externa (ej. PrimeIcons: \"pi pi-server\")."
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño del texto de cada fila."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "Texto en <strong>, opcional. Posición según variant del ui-list.",
+     "desc": "Texto en <strong>, opcional. Posición según variant del ui-list."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "left",
+     "docType": "\"left\" | \"right\"",
+     "desc": "\"left\": <strong>título</strong> texto juntos a la izquierda. \"right\": texto a la izquierda, <strong> a la derecha.",
+     "enum": [
+      "left",
+      "right"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "list"
+  },
+  "main": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-main",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Main",
+   "docPage": "components/main/main.html",
+   "summary": "<ui-main> — the content column of the app shell: put a <ui-topbar> as its first child (sticky, scrolls with the rest) followed by your page content. Pairs with <ui-sidebar> — wrap both in a plain <div class=\"flex h-screen\"> and flexbox handles the side-by-side",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "main"
+  },
+  "menu": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-menu",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Navegación",
+   "label": "Menu",
+   "docPage": "components/menu/menu.html",
+   "summary": "<ui-menu> — generic vertical menu list: plain <a> links, a <hr> as a divider, and a direct child with class menu-section as a section heading — same child-class convention as <ui-card>'s card-header/card-footer. Distinct from <ui-navbar> (horizontal top bar): ",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "menu"
+  },
+  "menu-item": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-menu-item",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "menu-item",
+   "docPage": "components/menu-item/menu-item.html",
+   "summary": "<ui-menu-item href=\"/docs\" label=\"Docs\"> — a link in a <ui-navbar> or standalone menu. Nest more <ui-menu-item> inside for a dropdown submenu (opens on click, closes on outside click / Escape) — nesting further builds a mega-menu.",
+   "attrs": {
+    "href": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Destino, si no tiene submenú (se renderiza como <a>). Con submenú siempre es un <button>."
+    },
+    "label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto del link."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "menu"
+  },
+  "metergroup": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-metergroup",
+   "jsProps": {
+    "segments": {
+     "type": "array",
+     "attributeWorks": true
+    }
+   },
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Metergroup",
+   "docPage": "components/metergroup/metergroup.html",
+   "summary": "<ui-metergroup> — set .segments = [{ label, value, variant }] (percentages, ideally summing to ~100) as a JS property. Renders a single stacked bar plus a legend below, one dot+label per segment.",
+   "attrs": {
+    "segments": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "{ label, value, variant }[]",
+     "desc": "value en porcentaje (0-100). variant: \"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"purple\".",
+     "default": "[]"
+    },
+    "variant": {
+     "sources": [
+      "code-map"
+     ],
+     "enum": [
+      "neutral",
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "purple"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "metergroup"
+  },
+  "modal": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": "",
+   "tag": "ui-modal",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Overlay",
+   "label": "Modal",
+   "docPage": "components/modal/modal.html",
+   "summary": "<ui-modal position=\"right\"> wrapping a <template> with WHATEVER markup you\r want — a form, a video, another component, arbitrary HTML. Unlike <ui-dialog>\r (fixed \"message box\" shape, for confirmations and small forms), the modal defines\r no title/body/footer s",
+   "attrs": {
+    "open": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean (atributo)",
+     "desc": "Refleja el estado abierto/cerrado."
+    },
+    "position": {
+     "sources": [
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "center",
+      "left",
+      "right"
+     ],
+     "docType": "\"center\" | \"left\" | \"right\" (atributo)",
+     "desc": "\"center\" (default): panel centrado. \"left\"/\"right\": drawer. Las tres van pantalla completa en mobile."
+    }
+   },
+   "events": {
+    "ui-modal-close": {
+     "detail": "Al cerrarse (Escape, click en el backdrop, o .close(result)). detail: { result }."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": true,
+   "family": "modal"
+  },
+  "multiselect": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-multiselect",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "MultiSelect",
+   "docPage": "components/multiselect/multiselect.html",
+   "summary": "<ui-multiselect placeholder=\"Elegí tags\"> with <ui-option value=\"js\">JavaScript</ui-option>\r children — like <ui-select> but keeps multiple selections (shown as chips in the\r trigger) and stays open after each pick. Emits ui-change with { values }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "display": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "display",
+     "type": "string",
+     "default": "value",
+     "docType": "\"value\" | \"count\"",
+     "desc": "\"value\": el trigger muestra chips por cada elegido. \"count\": muestra label + badge con la cantidad — look de \"chip de filtro\".",
+     "enum": [
+      "value",
+      "count"
+     ]
+    },
+    "empty-label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "emptyLabel",
+     "type": "string",
+     "default": "Sin resultados",
+     "docType": "string",
+     "desc": "Texto cuando ninguna opción coincide con la búsqueda."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Con display=\"value\" se dibuja como label del campo (encima del trigger). Con display=\"count\" es el texto fijo del trigger."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si se define, renderiza un <input type=\"hidden\" name=\"name[]\"> por valor elegido, así viaja en un <form> nativo."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Seleccionar...",
+     "docType": "string",
+     "desc": "Texto cuando no hay selección (modo display=\"value\")."
+    },
+    "search-placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "searchPlaceholder",
+     "type": "string",
+     "default": "Buscar...",
+     "docType": "string",
+     "desc": "Placeholder (y nombre accesible) del campo de búsqueda."
+    },
+    "searchable": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "searchable",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Agrega un campo de búsqueda arriba del listado que filtra las opciones al escribir (sin distinguir mayúsculas ni acentos). Pensado para listas largas."
+    },
+    "value": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "values": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string[]",
+     "desc": "Propiedad (no atributo) para precargar o leer la selección: el.values = ['a', 'b']. También se precarga con <ui-option selected>.",
+     "default": "[]"
+    }
+   },
+   "events": {
+    "ui-change": {
+     "detail": "{ values }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "multiselect"
+  },
+  "nav-card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-nav-card",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Nav Card",
+   "docPage": "components/nav-card/nav-card.html",
+   "summary": "<ui-nav-card icon=\"users\" heading=\"Gestionar equipo\" text=\"Invitá personas y asigná roles\" href=\"/team\" layout=\"center\" tone=\"info\"> — clickable icon+title+text card for CTA/nav grids: shortcut tiles, a settings menu, a feature list. Wraps a real <a> (if href)",
+   "attrs": {
+    "cta": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "cta",
+     "type": "string",
+     "default": "Ver más",
+     "docType": "string",
+     "desc": "Texto del link inferior — solo aplica a layout=\"inline\"."
+    },
+    "heading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "heading",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título."
+    },
+    "href": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "href",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si está, la card es un <a href>; si no, es un <button> que dispara ui-nav-card-action."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de ícono. Sin esto, no se renderiza la caja de ícono."
+    },
+    "layout": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "layout",
+     "type": "string",
+     "default": "row",
+     "docType": "\"row\" | \"center\" | \"inline\" | \"tile\" | \"accent\"",
+     "desc": "Cómo se acomodan ícono/título/texto.",
+     "enum": [
+      "row",
+      "center",
+      "inline",
+      "tile",
+      "accent"
+     ]
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "text",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Descripción. Ignorado en layout=\"tile\"."
+    },
+    "tone": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "tone",
+     "type": "string",
+     "default": "base",
+     "enum": [
+      "base",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "violet",
+      "rose"
+     ],
+     "docType": "\"base\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"violet\" | \"rose\"",
+     "desc": "Color del ícono (y del borde en \"accent\")."
+    }
+   },
+   "events": {
+    "ui-nav-card-action": {
+     "detail": "Al hacer click, solo si no hay href (si lo hay, navega normal)."
+    }
+   },
+   "otherEnums": {
+    "(ACCENT_BORDER)": [
+     "base",
+     "success",
+     "warning",
+     "danger",
+     "info",
+     "violet",
+     "rose"
+    ]
+   },
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "nav-card"
+  },
+  "nav-tabs": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-nav-tabs",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Nav Tabs",
+   "docPage": "components/nav-tabs/nav-tabs.html",
+   "summary": "<ui-nav-tabs><a href=\"/a\">Uno</a><a href=\"/b\">Dos</a></ui-nav-tabs> — pestañas que son LINKS (navegan entre rutas), con el mismo aspecto que <ui-tabs>. La pestaña activa es la que tenga el atributo active (o aria-current); si ninguna lo tiene, la que coincida ",
+   "attrs": {
+    "active": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "cada <a>",
+     "desc": "Marca la pestaña activa a mano (si no, se deduce de la URL)."
+    },
+    "href": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "nav-tabs"
+  },
+  "navbar": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-navbar",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Navegación",
+   "label": "Navbar",
+   "docPage": "components/navbar/navbar.html",
+   "summary": "<ui-navbar> — horizontal top bar. Put a brand/logo and <ui-menu-item> links inside; layout is justify-between so the first child and the rest naturally end up on opposite sides if you wrap the links in their own container.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "navbar"
+  },
+  "number-input": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-number-input",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Number Input",
+   "docPage": "components/number-input/number-input.html",
+   "summary": "<ui-number-input label=\"Cantidad\" value=\"1\" min=\"0\" max=\"10\"> — number field with +/- stepper buttons, on top of a real <input type=\"number\">. Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "number",
+     "default": "Infinity",
+     "docType": "number",
+     "desc": "Límites; deshabilitan el botón correspondiente al llegar."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "number",
+     "default": "-Infinity",
+     "docType": "number",
+     "desc": "Límites; deshabilitan el botón correspondiente al llegar."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "step": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "step",
+     "type": "number",
+     "default": "1",
+     "docType": "number",
+     "desc": "Incremento/decremento por click."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Valor actual."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "number-input"
+  },
+  "option": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-option",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "option",
+   "docPage": "components/option/option.html",
+   "summary": "<ui-option value=\"ar\">Argentina</ui-option> — a single row inside <ui-select>/<ui-multiselect>. Purely presentational; the parent reads value and text content via event delegation, since Light DOM can't preserve listeners attached to reparsed markup.",
+   "attrs": {
+    "selected": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "selected",
+     "type": "boolean",
+     "default": "false"
+    },
+    "value": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": ""
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "select"
+  },
+  "otp-input": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-otp-input",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "OTP Input",
+   "docPage": "components/otp-input/otp-input.html",
+   "summary": "<ui-otp-input length=\"6\"> — one input box per digit, auto-advances focus and supports pasting the full code. Emits ui-input on every change and ui-otp-complete with { value } once all boxes are filled.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita todas las cajas."
+    },
+    "length": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "length",
+     "type": "number",
+     "default": "6",
+     "docType": "number",
+     "desc": "Cantidad de dígitos/cajas."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    },
+    "ui-otp-complete": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "otp-input"
+  },
+  "pagination": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-pagination",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Navegación",
+   "label": "Pagination",
+   "docPage": "components/pagination/pagination.html",
+   "summary": "<ui-pagination page=\"1\" total-pages=\"12\"> — page number navigation with a windowed range around the current page. Emits ui-page-change with { page }.",
+   "attrs": {
+    "page": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "page",
+     "type": "number",
+     "default": "1",
+     "docType": "number",
+     "desc": "Página actual."
+    },
+    "total-pages": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "totalPages",
+     "type": "number",
+     "default": "1",
+     "docType": "number",
+     "desc": "Cantidad total de páginas."
+    }
+   },
+   "events": {
+    "ui-page-change": {
+     "detail": "{ page }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "pagination"
+  },
+  "pillbox": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-pillbox",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Pillbox",
+   "docPage": "components/pillbox/pillbox.html",
+   "summary": "<ui-pillbox placeholder=\"Agregar tag...\"> — free-text multi-value input. Enter or , adds a pill from the typed text; Backspace on an empty field removes the last pill.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Agregar...",
+     "docType": "string",
+     "desc": "Placeholder del campo, solo visible sin valores."
+    },
+    "value": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Lista separada por comas para precargar valores (solo se lee al conectar, no reactivo después).",
+     "default": ""
+    }
+   },
+   "events": {
+    "ui-pillbox-change": {
+     "detail": "{ values }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "pillbox"
+  },
+  "popover": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": "[data-popover-content]",
+   "tag": "ui-popover",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Overlay",
+   "label": "Popover",
+   "docPage": "components/popover/popover.html",
+   "summary": "<ui-popover placement=\"bottom\"> wrapping a trigger element plus a <template data-popover-content> with the panel's markup — click the trigger to toggle it. Using <template> (inert until cloned) instead of capturing/reparsing an HTML string keeps any nested int",
+   "attrs": {
+    "placement": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "\"bottom\" | \"top\" | \"bottom-end\" | \"top-end\"",
+     "desc": "Posición del panel respecto al trigger.",
+     "default": "bottom",
+     "enum": [
+      "bottom",
+      "top",
+      "bottom-end",
+      "top-end"
+     ]
+    }
+   },
+   "events": {
+    "ui-popover-open": {
+     "detail": "Al abrirse."
+    },
+    "ui-popover-close": {
+     "detail": "Al cerrarse (click afuera, Escape, o click en el trigger de nuevo)."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": true,
+   "family": "popover"
+  },
+  "profile-card": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-profile-card",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Profile Card",
+   "docPage": "components/profile-card/profile-card.html",
+   "summary": "<ui-profile-card avatar-src=\"\" avatar-text=\"DP\" title=\"Dante Piazza\" subtitle=\"Frontend\"> — avatar + title + subtitle row, generic on purpose: a person, a workspace, a product, a team — anything with a picture, a name and one line of context. A default slot re",
+   "attrs": {
+    "avatar-src": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "avatarSrc",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "URL de la imagen del avatar. Sin ella, cae a iniciales."
+    },
+    "avatar-text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "avatarText",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto para las iniciales del avatar. Sin él, se derivan de title."
+    },
+    "subtitle": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "subtitle",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Línea de contexto debajo del título."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Nombre/título principal.",
+     "default": ""
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "profile-card"
+  },
+  "progress-bar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-progress-bar",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Progress Bar",
+   "docPage": "components/progress-bar/progress-bar.html",
+   "summary": "<ui-progress-bar value=\"60\" max=\"100\" variant=\"primary\"> — determinate progress bar. Add indeterminate for an unknown-duration loading state.",
+   "attrs": {
+    "indeterminate": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "indeterminate",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Anima una barra corta en loop, ignorando value."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "number",
+     "default": "100",
+     "docType": "number",
+     "desc": "Valor máximo."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Valor actual, entre 0 y max."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "primary",
+     "enum": [
+      "primary",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "docType": "\"primary\" | \"success\" | \"warning\" | \"danger\"",
+     "desc": "Color de la barra."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "progress-bar"
+  },
+  "pull-refresh": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-pull-refresh",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Utilidades",
+   "label": "Pull to Refresh",
+   "docPage": "components/pull-refresh/pull-refresh.html",
+   "summary": "<ui-pull-refresh> — wrap scrollable content; on touch devices, dragging down from the very top reveals a spinner and, past a threshold, fires a ui-refresh event (bubbles). The spinner stays until you call .complete() on the element — same flow as Ionic's ion-r",
+   "attrs": {},
+   "events": {
+    "ui-refresh": {
+     "detail": "Se dispara al soltar tras pasar el umbral de arrastre. Burbujea. En el handler recargá los datos y llamá event.target.complete() al terminar."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "pull-refresh"
+  },
+  "radio": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-radio",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Radio / Radio Group",
+   "docPage": "components/radio/radio.html",
+   "summary": "<ui-radio name=\"plan\" value=\"pro\">Plan Pro</ui-radio> — wraps a real <input type=\"radio\">. Group several under <ui-radio-group name=\"plan\"> to have the group manage name and emit a single change event for the selected value.",
+   "attrs": {
+    "checked": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "checked",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado marcado."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Grupo nativo. Si está dentro de ui-radio-group, se sobrescribe automáticamente."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor de esta opción."
+    }
+   },
+   "events": {
+    "ui-radio-group-change": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "radio-group"
+  },
+  "radio-group": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-radio-group",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "radio-group",
+   "docPage": "components/radio-group/radio-group.html",
+   "summary": "<ui-radio-group name=\"plan\" value=\"pro\"> — wraps <ui-radio> children, assigning them all the same name and syncing which one is checked from value. Emits ui-radio-group-change with { value } when the selection changes.",
+   "attrs": {
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre asignado a todos los ui-radio hijos."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor seleccionado actualmente."
+    }
+   },
+   "events": {
+    "ui-radio-group-change": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "radio"
+  },
+  "rail": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-rail",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Rail",
+   "docPage": "components/rail/rail.html",
+   "summary": "<ui-rail> — the narrow icon strip next to <ui-sidebar> (workspace switcher, theme toggle, logout — one icon-sized control per action). Wraps two children, <ui-rail-first> and <ui-rail-last>, which split the rail into a group pinned to the start and one pinned ",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "rail"
+  },
+  "rail-first": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-rail-first",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Rail First",
+   "docPage": "components/rail-first/rail-first.html",
+   "summary": "<ui-rail-first> — the group pinned to the start of <ui-rail> (top on desktop, left on mobile). Put icon-only <ui-button>s inside.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "rail"
+  },
+  "rail-last": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-rail-last",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Rail Last",
+   "docPage": "components/rail-last/rail-last.html",
+   "summary": "<ui-rail-last> — the group pinned to the end of <ui-rail> (bottom on desktop, right on mobile). Put icon-only <ui-button>s inside.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "rail"
+  },
+  "rating": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-rating",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Rating",
+   "docPage": "components/rating/rating.html",
+   "summary": "<ui-rating value=\"3\" max=\"5\"> — star rating. Click (or Enter/Space while focused, with arrow-key adjustment) to change.",
+   "attrs": {
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "number",
+     "default": "5",
+     "docType": "number",
+     "desc": "Cantidad de estrellas."
+    },
+    "readonly": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "readonly",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita la interacción (para mostrar un promedio, por ejemplo)."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Calificación actual."
+    }
+   },
+   "events": {
+    "ui-change": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "rating"
+  },
+  "register": {
+   "kind": "helper",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-register",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "register",
+   "docPage": "components/register/register.html",
+   "summary": "",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "register"
+  },
+  "repeatable": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": "",
+   "tag": "ui-repeatable",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Repeatable",
+   "docPage": "components/repeatable/repeatable.html",
+   "summary": "<ui-repeatable add-label=\"Agregar ítem\" min=\"1\"> — filas repetibles con agregar / quitar (ítems de una factura, experiencia/educación/idiomas, etapas de un pipeline…).  Estructura: html <ui-repeatable add-label=\"Agregar ítem\" min=\"1\">   <template>     <input n",
+   "attrs": {
+    "add-label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto del botón de agregar.",
+     "default": "Agregar"
+    },
+    "max": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "number",
+     "desc": "Filas máximas (deshabilita el botón de agregar).",
+     "default": "sin tope"
+    },
+    "min": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "number",
+     "desc": "Filas mínimas (se crean al conectar; al llegar a ese número no se puede quitar).",
+     "default": "0"
+    },
+    "name": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {
+    "ui-repeatable-remove": {
+     "detail": ""
+    },
+    "ui-repeatable-change": {
+     "detail": ""
+    },
+    "ui-repeatable-add": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": true,
+   "family": "repeatable"
+  },
+  "rich-text-editor": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-rich-text-editor",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Rich Text Editor",
+   "docPage": "components/rich-text-editor/rich-text-editor.html",
+   "summary": "<ui-rich-text-editor>initial &lt;b&gt;HTML&lt;/b&gt;</ui-rich-text-editor> — minimal WYSIWYG editor: a contenteditable region with a formatting toolbar built on document.execCommand. It's deprecated-but-still-broadly-supported and the simplest thing that works",
+   "attrs": {
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si se define, renderiza un <textarea hidden name> sincronizado con el HTML, para enviarlo en un form."
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Escribí acá...",
+     "docType": "string",
+     "desc": "Texto cuando el editor está vacío."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "Evento con { value } (el HTML actual) en cada tecleo."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "rich-text-editor"
+  },
+  "select": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-select",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Select",
+   "docPage": "components/select/select.html",
+   "summary": "<ui-select placeholder=\"Elegí un país\"> with <ui-option value=\"ar\">Argentina</ui-option>\r children — custom dropdown select. Emits ui-change with { value, label }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "display": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "display",
+     "type": "string",
+     "default": "value",
+     "docType": "\"value\" | \"count\"",
+     "desc": "\"value\": el trigger muestra el texto elegido. \"count\": muestra label + badge de cantidad (0/1) — look de \"chip de filtro\".",
+     "enum": [
+      "value",
+      "count"
+     ]
+    },
+    "empty-label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "emptyLabel",
+     "type": "string",
+     "default": "Sin resultados",
+     "docType": "string",
+     "desc": "Texto cuando ninguna opción coincide con la búsqueda."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Con display=\"value\" se dibuja como label del campo (encima del bot&oacute;n, igual que ui-input). Con display=\"count\" es el texto fijo del trigger."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Si está definido, el valor viaja con el <form> que lo contiene (se renderiza un <input type=\"hidden\">). Un select disabled no se envía. Sin name no se renderiza ningún input. required no está soportado: validá en el serv"
+    },
+    "placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": "Seleccionar...",
+     "docType": "string",
+     "desc": "Texto cuando no hay selección (modo display=\"value\")."
+    },
+    "search-placeholder": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "searchPlaceholder",
+     "type": "string",
+     "default": "Buscar...",
+     "docType": "string",
+     "desc": "Placeholder (y nombre accesible) del campo de búsqueda."
+    },
+    "searchable": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "searchable",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Agrega un campo de búsqueda arriba del listado que filtra las opciones al escribir (sin distinguir mayúsculas ni acentos). Pensado para listas largas."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "read",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor seleccionado (coincide con el value de algún ui-option)."
+    }
+   },
+   "events": {
+    "ui-change": {
+     "detail": "{ value, label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "select"
+  },
+  "sidebar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-sidebar",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Navegación",
+   "label": "Sidebar",
+   "docPage": "components/sidebar/sidebar.html",
+   "summary": "<ui-sidebar> — vertical app-navigation sidebar: an optional <ui-sidebar-header> (logo, workspace switcher, whatever) and <ui-sidebar-footer> — either or both omittable — around a navigation tree.  Children follow the same convention as <ui-menu> — <a> links (c",
+   "attrs": {
+    "open": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Solo debajo de 768px: muestra el overlay. Ignorado en desktop."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "sidebar"
+  },
+  "sidebar-footer": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-sidebar-footer",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "sidebar-footer",
+   "docPage": "components/sidebar-footer/sidebar-footer.html",
+   "summary": "<ui-sidebar-footer> — the bottom area of a <ui-sidebar> (a \"back to plan\" link, a version number, whatever — any content). Optional: omit it and the sidebar has no footer at all.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "sidebar"
+  },
+  "sidebar-group": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-sidebar-group",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Navegación",
+   "label": "Sidebar Group",
+   "docPage": "components/sidebar-group/sidebar-group.html",
+   "summary": "<ui-sidebar-group label=\"Configuración\" icon=\"settings\"> — expandable node inside <ui-sidebar> (or standalone): a toggle button + a collapsible list of <a> links (same convention as <ui-sidebar> itself — class=\"active\", <hr>, nested <ui-sidebar-group> for anot",
+   "attrs": {
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Ícono del set de Icon, antes del label."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto del botón trigger."
+    },
+    "open": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "open",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado inicial expandido/colapsado."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "sidebar"
+  },
+  "sidebar-header": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-sidebar-header",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "sidebar-header",
+   "docPage": "components/sidebar-header/sidebar-header.html",
+   "summary": "<ui-sidebar-header> — the top area of a <ui-sidebar> (logo, workspace switcher, whatever — any content). Optional: omit it and the sidebar has no header at all.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "sidebar"
+  },
+  "sidebar-section": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-sidebar-section",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "sidebar-section",
+   "docPage": "components/sidebar-section/sidebar-section.html",
+   "summary": "<ui-sidebar-section>Infraestructura</ui-sidebar-section> — a small uppercase group label between <a> links inside <ui-sidebar> (or <ui-sidebar-group>). Plain text content, no capture needed — it just styles itself.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "sidebar"
+  },
+  "skeleton": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-skeleton",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Skeleton",
+   "docPage": "components/skeleton/skeleton.html",
+   "summary": "<ui-skeleton variant=\"text\" width=\"12rem\" height=\"1rem\"> — loading placeholder block.",
+   "attrs": {
+    "height": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "height",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Alto CSS explícito. variant=\"text\" ya trae un alto de línea por defecto."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "text",
+     "enum": [
+      "text",
+      "circle",
+      "rect"
+     ],
+     "docType": "\"text\" | \"circle\" | \"rect\"",
+     "desc": "Forma del placeholder."
+    },
+    "width": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "width",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Ancho CSS explícito (ej. \"3rem\"). Sin esto, ocupa el 100% del contenedor."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "skeleton"
+  },
+  "slider": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-slider",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Slider",
+   "docPage": "components/slider/slider.html",
+   "summary": "<ui-slider label=\"Volumen\" value=\"50\" min=\"0\" max=\"100\"> — wraps a native <input type=\"range\"> for free keyboard support (arrows, Home/End, PageUp/Down). Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false"
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "max": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "max",
+     "type": "number",
+     "default": "100",
+     "docType": "number",
+     "desc": "Rango."
+    },
+    "min": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "min",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Rango."
+    },
+    "show-value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "showValue",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra el valor numérico junto a la etiqueta."
+    },
+    "step": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "step",
+     "type": "number",
+     "default": "1",
+     "docType": "number",
+     "desc": "Incremento por paso de teclado/arrastre."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "number",
+     "default": "0",
+     "docType": "number",
+     "desc": "Valor actual."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "slider"
+  },
+  "speeddial": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-speeddial",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Botones",
+   "label": "Speeddial",
+   "docPage": "components/speeddial/speeddial.html",
+   "summary": "<ui-speeddial> wrapping <ui-speeddial-item icon=\"...\" label=\"...\"> children — a floating \"+\" button that reveals a column of action buttons above it. Fixed to the viewport's bottom-right corner by default; add the inline attribute to render as a static block i",
+   "attrs": {
+    "icon": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "inline": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Renderiza como bloque estático en vez de position:fixed en la esquina inferior derecha del viewport.",
+     "default": "false"
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {
+    "ui-speeddial-select": {
+     "detail": "{ index }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "speeddial"
+  },
+  "speeddial-item": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-speeddial-item",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "speeddial-item",
+   "docPage": "components/speeddial-item/speeddial-item.html",
+   "summary": "<ui-speeddial-item icon=\"user-plus\" label=\"Nuevo postulante\"> — one action inside a <ui-speeddial>. Plain data holder: <ui-speeddial> reads its icon/label attributes and builds the visible button itself, then hides the original element.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "speeddial"
+  },
+  "spinner": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-spinner",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Spinner",
+   "docPage": "components/spinner/spinner.html",
+   "summary": "<ui-spinner size=\"md\" label=\"Cargando\"> — indeterminate loading indicator.",
+   "attrs": {
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "Cargando",
+     "docType": "string",
+     "desc": "Texto accesible (visualmente oculto, vía sr-only) leído por lectores de pantalla."
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño del anillo."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "spinner"
+  },
+  "split-pane": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-split-pane",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "split-pane",
+   "docPage": "components/split-pane/split-pane.html",
+   "summary": "<ui-split-pane> — one side of a <ui-split-panel>. Plain custom element with no template of its own; its content stays live, and <ui-split-panel> controls its size.",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "split-panel"
+  },
+  "split-panel": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-split-panel",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Split Panel",
+   "docPage": "components/split-panel/split-panel.html",
+   "summary": "<ui-split-panel split=\"40\" orientation=\"horizontal\"> wrapping exactly two <ui-split-pane> children — resizable two-pane layout with a draggable divider. Plain custom element: panes keep their live content, only sizes are managed.",
+   "attrs": {
+    "orientation": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "\"horizontal\" | \"vertical\" (atributo)",
+     "desc": "Lado a lado, o apilado.",
+     "default": "horizontal",
+     "enum": [
+      "horizontal",
+      "vertical"
+     ]
+    },
+    "split": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "number (atributo)",
+     "desc": "Porcentaje inicial del primer pane, clampeado entre 10 y 90.",
+     "default": "50"
+    }
+   },
+   "events": {
+    "ui-split-resize": {
+     "detail": "{ split }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "split-panel"
+  },
+  "splitbutton": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-splitbutton",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Botones",
+   "label": "Splitbutton",
+   "docPage": "components/splitbutton/splitbutton.html",
+   "summary": "<ui-splitbutton label=\"Guardar\"> — a primary action button plus a caret that opens a menu of secondary actions. Menu items are authored as the default slot content (e.g.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita ambos botones."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto del botón principal."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "primary",
+     "docType": "\"primary\" | \"secondary\"",
+     "desc": "Estilo visual.",
+     "enum": [
+      "primary",
+      "secondary"
+     ]
+    }
+   },
+   "events": {
+    "ui-splitbutton-action": {
+     "detail": "—"
+    },
+    "ui-splitbutton-select": {
+     "detail": "{ value, label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "splitbutton"
+  },
+  "stat-card": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-stat-card",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Stat Card",
+   "docPage": "components/stat-card/stat-card.html",
+   "summary": "<ui-stat-card icon=\"users\" label=\"Postulantes\" value=\"1.284\" trend=\"+12%\" trend-dir=\"up\" tone=\"accent\"> — dashboard KPI tile: icon badge + trend pill on top, big value, label below. Migrated from panel-assets' .stat-card (candidate #1 from the comparison pass)",
+   "attrs": {
+    "href": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "href",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Convierte la tarjeta en un link (renderiza <a>) con estado hover y foco."
+    },
+    "icon": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "icon",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre de un ícono del set de Icon."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto bajo el valor."
+    },
+    "target": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "target",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Destino del link (_blank agrega rel=\"noopener noreferrer\"). Requiere href."
+    },
+    "tone": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "tone",
+     "type": "string",
+     "default": "neutral",
+     "enum": [
+      "neutral",
+      "accent",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "\"neutral\" | \"accent\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+     "desc": "Color de fondo del ícono."
+    },
+    "trend": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "trend",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto de tendencia (ej. \"+12%\"). Vacío lo oculta."
+    },
+    "trend-dir": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "trendDir",
+     "type": "string",
+     "default": "up",
+     "docType": "\"up\" | \"down\"",
+     "desc": "Color del texto de tendencia.",
+     "enum": [
+      "up",
+      "down"
+     ]
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "El número/valor grande."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "stat-card"
+  },
+  "step": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-step",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "step",
+   "docPage": "components/step/step.html",
+   "summary": "<ui-step label=\"Datos\">contenido</ui-step> — one step inside <ui-stepper>. Plain custom element (no Lit template) so its content stays live between steps.",
+   "attrs": {
+    "active": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean",
+     "desc": "Cuál paso arranca visible."
+    },
+    "label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto junto al círculo."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "stepper"
+  },
+  "stepper": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-stepper",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Stepper",
+   "docPage": "components/stepper/stepper.html",
+   "summary": "<ui-stepper><ui-step label=\"Datos\" active>...</ui-step><ui-step label=\"Pago\">...</ui-step></ui-stepper> — numbered step indicator + content panels, same \"don't capture live children\" reasoning as <ui-tabs>. Steps before the active one show a checkmark.",
+   "attrs": {
+    "active": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {
+    "ui-stepper-change": {
+     "detail": "Evento con { index } al cambiar de paso."
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "stepper"
+  },
+  "switch": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-switch",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Switch",
+   "docPage": "components/switch/switch.html",
+   "summary": "<ui-switch checked>Notificaciones por email</ui-switch> — boolean toggle, built on a real (visually-hidden) <input type=\"checkbox\"> for native keyboard support. Add loading while waiting for an async confirmation (e.g.",
+   "attrs": {
+    "checked": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "checked",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estado activado."
+    },
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Deshabilita el control."
+    },
+    "loading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "loading",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra un spinner adentro del círculo y bloquea el input — para cuando activar el switch dispara una llamada async y hay que esperar la respuesta antes de confirmar visualmente el nuevo estado."
+    },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Nombre del campo en un <form>."
+    }
+   },
+   "events": {
+    "ui-change": {
+     "detail": "{ checked }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "switch"
+  },
+  "tab-panel": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-tab-panel",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "tab-panel",
+   "docPage": "components/tab-panel/tab-panel.html",
+   "summary": "<ui-tab-panel label=\"General\">contenido</ui-tab-panel> — a single tab's content. Used inside <ui-tabs>, which builds the tab list from each panel's label and toggles panels via the active attribute.",
+   "attrs": {
+    "active": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "boolean (atributo)",
+     "desc": "Cuál panel arranca visible. ui-tabs lo gestiona después.",
+     "default": "false"
+    },
+    "label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto de la pestaña.",
+     "default": ""
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tabs"
+  },
+  "table": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-table",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Datos y medios",
+   "label": "Table",
+   "docPage": "components/table/table.html",
+   "summary": "<ui-table striped> — wraps a real <table> you author inside (thead/tbody/etc), applying consistent styling. Doesn't reinvent table semantics — v1 is a styling layer, not a data grid.",
+   "attrs": {
+    "compact": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "compact",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Padding de celda reducido."
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases del wrapper (border, rounded...) — típico al meter la tabla adentro de un Card, para no duplicar el borde. Convención de toda la librería.",
+     "default": "—"
+    },
+    "striped": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "striped",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Filas alternadas."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "table"
+  },
+  "tabs": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-tabs",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Tabs",
+   "docPage": "components/tabs/tabs.html",
+   "summary": "<ui-tabs><ui-tab-panel label=\"General\">...</ui-tab-panel><ui-tab-panel label=\"Avanzado\">...</ui-tab-panel></ui-tabs> — builds a tab list from each <ui-tab-panel>'s label and shows one at a time. Plain custom element (no Lit template): it never captures/reparse",
+   "attrs": {
+    "active": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "label": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {
+    "ui-tabs-change": {
+     "detail": "{ label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tabs"
+  },
+  "tag": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-tag",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Indicadores",
+   "label": "Tag",
+   "docPage": "components/tag/tag.html",
+   "summary": "<ui-tag variant=\"primary\" removable> — like a badge, with an optional dismiss control. Emits ui-tag-remove (bubbles, composed) when the remove button is clicked.",
+   "attrs": {
+    "removable": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "removable",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Muestra un botón \"×\" que emite ui-tag-remove al hacer click."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "neutral",
+     "enum": [
+      "neutral",
+      "primary",
+      "success",
+      "warning",
+      "danger",
+      "info",
+      "purple",
+      "pink",
+      "indigo",
+      "cyan"
+     ],
+     "docType": "\"neutral\" | \"primary\" | \"success\" | \"warning\" | \"danger\" | \"info\" | \"purple\" | \"pink\" | \"indigo\" | \"cyan\"",
+     "desc": "Color semántico del tag."
+    }
+   },
+   "events": {
+    "ui-tag-remove": {
+     "detail": "—"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tag"
+  },
+  "text": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-text",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "General",
+   "label": "Text",
+   "docPage": "components/text/text.html",
+   "summary": "<ui-text as=\"h2\" size=\"xl\" weight=\"semibold\" color=\"danger\"> — renders the semantic tag given in as (h1-h4, p, span, label) with a size/weight scale independent of the tag chosen, so heading level (semantics) and visual size (design) can vary independently. co",
+   "attrs": {
+    "as": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "as",
+     "type": "string",
+     "default": "p",
+     "docType": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"p\" | \"span\" | \"label\"",
+     "desc": "Tag HTML real que se renderiza.",
+     "enum": [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "p",
+      "span",
+      "label"
+     ]
+    },
+    "color": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "color",
+     "type": "string",
+     "default": "",
+     "enum": [
+      "base",
+      "muted",
+      "brand",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "\"base\" | \"muted\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+     "desc": "Color del texto, con los tokens del tema (sigue light/dark y tus --ui-*)."
+    },
+    "muted": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "muted",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Atajo de color=\"muted\". Si ambos están, gana color."
+    },
+    "size": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "size",
+     "type": "string",
+     "default": "md",
+     "enum": [
+      "xs",
+      "sm",
+      "md",
+      "lg",
+      "xl",
+      "2xl",
+      "3xl"
+     ],
+     "docType": "\"xs\" | \"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\"",
+     "desc": "Escala tipográfica, independiente de as."
+    },
+    "weight": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "weight",
+     "type": "string",
+     "default": "normal",
+     "enum": [
+      "normal",
+      "medium",
+      "semibold",
+      "bold"
+     ],
+     "docType": "\"normal\" | \"medium\" | \"semibold\" | \"bold\"",
+     "desc": "Peso de fuente."
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(TAGS)": [
+     "h1",
+     "h2",
+     "h3",
+     "h4",
+     "p",
+     "span",
+     "label"
+    ]
+   },
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "text"
+  },
+  "textarea": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-textarea",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Textarea",
+   "docPage": "components/textarea/textarea.html",
+   "summary": "<ui-textarea label=\"Comentario\" rows=\"4\" error=\"Requerido\"> — multiline text field with label, helper text and error state. Emits native input/change (bubbles), plus ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos del campo."
+    },
+    "error": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "error",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Mensaje de error — activa el estado inválido."
+    },
+    "help-text": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "helpText",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Texto de ayuda debajo del campo."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "placeholder": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "placeholder",
+     "type": "string",
+     "default": ""
+    },
+    "required": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "required",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos del campo."
+    },
+    "rows": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "rows",
+     "type": "number",
+     "default": "3",
+     "docType": "number",
+     "desc": "Alto en filas de texto."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Valor del campo."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "textarea"
+  },
+  "theme-toggle": {
+   "kind": "global-attribute",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-theme-toggle",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Utilidades",
+   "label": "Theme Toggle",
+   "docPage": "components/theme-toggle/theme-toggle.html",
+   "summary": "",
+   "attrs": {
+    "ui-theme-toggle": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "flag",
+     "desc": "Presente = el elemento togglea el tema al hacer click. El valor se ignora. Sigue el prefijo en runtime como el resto de la librería (wc-theme-toggle con defineComponents('wc'))."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "theme-toggle"
+  },
+  "thumb": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-thumb",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "General",
+   "label": "Thumb",
+   "docPage": "components/thumb/thumb.html",
+   "summary": "<ui-thumb color=\"brand\" size=\"md\"><ui-icon name=\"users\"></ui-icon></ui-thumb> — fixed-size tinted box. Unlike <ui-avatar> (owns src/initials-fallback logic for a *person*), Thumb doesn't know or care what's inside — an icon, initials typed by hand, an <img>, a",
+   "attrs": {
+    "color": {
+     "sources": [
+      "observed",
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "base",
+      "brand",
+      "success",
+      "warning",
+      "danger",
+      "info"
+     ],
+     "docType": "\"base\" | \"brand\" | \"success\" | \"warning\" | \"danger\" | \"info\"",
+     "desc": "Tono de fondo + texto, sobre los tokens semánticos de la librería.",
+     "default": "base"
+    },
+    "remove-class": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Saca clases propias puntuales — convención de toda la librería.",
+     "default": "—"
+    },
+    "shape": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "\"square\" | \"circle\"",
+     "desc": "\"square\" usa el radio estándar de la librería (no full-rounded); \"circle\" para un thumb redondo.",
+     "default": "square",
+     "enum": [
+      "square",
+      "circle"
+     ]
+    },
+    "size": {
+     "sources": [
+      "observed",
+      "read",
+      "code-map",
+      "docs"
+     ],
+     "enum": [
+      "sm",
+      "md",
+      "lg"
+     ],
+     "docType": "\"sm\" | \"md\" | \"lg\"",
+     "desc": "Tamaño de la caja (28px / 36px / 44px).",
+     "default": "md"
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "thumb"
+  },
+  "time-picker": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-time-picker",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Formularios",
+   "label": "Time Picker",
+   "docPage": "components/time-picker/time-picker.html",
+   "summary": "<ui-time-picker label=\"Hora de inicio\" value=\"09:00\"> — wraps a native <input type=\"time\">, so the browser's own time UI and keyboard support apply. Emits ui-input with { value }.",
+   "attrs": {
+    "disabled": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "disabled",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos."
+    },
+    "label": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "label",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Etiqueta visible."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "required": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "required",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Estados nativos."
+    },
+    "value": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Hora en formato HH:mm."
+    }
+   },
+   "events": {
+    "ui-input": {
+     "detail": "{ value }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "time-picker"
+  },
+  "timeline": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-timeline",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Datos y medios",
+   "label": "Timeline",
+   "docPage": "components/timeline/timeline.html",
+   "summary": "<ui-timeline> — wraps <ui-timeline-item> children as-is (no content capture).",
+   "attrs": {},
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "timeline"
+  },
+  "timeline-item": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-timeline-item",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "timeline-item",
+   "docPage": "components/timeline-item/timeline-item.html",
+   "summary": "<ui-timeline-item date=\"Hoy\" title=\"Pedido enviado\">contenido</ui-timeline-item> — one entry in a <ui-timeline>, with a dot connected to the next item by a line.",
+   "attrs": {
+    "date": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "date",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Fecha/hora, junto al título."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Título del evento.",
+     "default": ""
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "default",
+     "docType": "\"default\" | \"success\" | \"danger\"",
+     "desc": "Color del punto.",
+     "enum": [
+      "default",
+      "success",
+      "danger"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "timeline"
+  },
+  "toast": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-toast",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Overlay",
+   "label": "Toast",
+   "docPage": "components/toast/toast.html",
+   "summary": "<ui-toast variant=\"success\" duration=\"4000\">Guardado</ui-toast> — self-dismissing notification. Append it to the page (e.g.",
+   "attrs": {
+    "duration": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "duration",
+     "type": "number",
+     "default": "4000",
+     "docType": "number",
+     "desc": "Milisegundos antes de autodescartarse. 0 lo deja abierto hasta que lo cierren manualmente."
+    },
+    "heading": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "heading",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Título opcional, en negrita, arriba del mensaje."
+    },
+    "variant": {
+     "sources": [
+      "properties",
+      "code-map",
+      "docs"
+     ],
+     "prop": "variant",
+     "type": "string",
+     "default": "info",
+     "enum": [
+      "info",
+      "success",
+      "warning",
+      "danger"
+     ],
+     "docType": "\"info\" | \"success\" | \"warning\" | \"danger\"",
+     "desc": "Ícono y color asociado."
+    }
+   },
+   "events": {
+    "ui-toast-dismiss": {
+     "detail": "—"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "toast"
+  },
+  "toolbar": {
+   "kind": "component",
+   "capturesContent": true,
+   "requiresTemplate": null,
+   "tag": "ui-toolbar",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Layout",
+   "label": "Toolbar",
+   "docPage": "components/toolbar/toolbar.html",
+   "summary": "<ui-toolbar justify=\"between\"> — flex row for grouping actions/controls.",
+   "attrs": {
+    "justify": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "justify",
+     "type": "string",
+     "default": "start",
+     "docType": "\"start\" | \"between\" | \"end\"",
+     "desc": "Distribución horizontal del contenido.",
+     "enum": [
+      "start",
+      "between",
+      "end"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {
+    "(JUSTIFY)": [
+     "start",
+     "between",
+     "end"
+    ]
+   },
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "toolbar"
+  },
+  "tooltip": {
+   "kind": "global-attribute",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-tooltip",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Overlay",
+   "label": "Tooltip",
+   "docPage": "components/tooltip/tooltip.html",
+   "summary": "",
+   "attrs": {
+    "ui-tooltip": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto a mostrar. Sin este atributo, el elemento no hace nada — no hay componente que instanciar.",
+     "default": "—"
+    },
+    "ui-tooltip-placement": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+     "desc": "Posición relativa al elemento.",
+     "default": "top",
+     "enum": [
+      "top",
+      "bottom",
+      "left",
+      "right"
+     ]
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tooltip"
+  },
+  "topbar": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-topbar",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Layout",
+   "label": "Topbar",
+   "docPage": "components/topbar/topbar.html",
+   "summary": "<ui-topbar heading=\"Postulantes\" subheading=\"36 vacantes activas\"> — the app's fixed page header: a mobile hamburger (toggles <ui-sidebar> via window.__uiwc.sidebarToggle()), a title/subtitle, and a slot for actions on the right. This is the difference from <u",
+   "attrs": {
+    "heading": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Título de la página.",
+     "default": ""
+    },
+    "sidebar-toggle-display": {
+     "sources": [
+      "observed",
+      "read"
+     ]
+    },
+    "subheading": {
+     "sources": [
+      "observed",
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Línea de contexto debajo del título.",
+     "default": ""
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": true,
+   "selfStyling": true,
+   "usesTemplate": false,
+   "family": "topbar"
+  },
+  "tree": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-tree",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": "Navegación",
+   "label": "Tree",
+   "docPage": "components/tree/tree.html",
+   "summary": "<ui-tree> — wraps <ui-tree-item> children, applying tree styling and keeping selection single (deselects the previous item when a new one is selected).",
+   "attrs": {},
+   "events": {
+    "ui-tree-select": {
+     "detail": "{ label }"
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tree"
+  },
+  "tree-item": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-tree-item",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "tree-item",
+   "docPage": "components/tree-item/tree-item.html",
+   "summary": "<ui-tree-item label=\"Carpeta\"><ui-tree-item label=\"Archivo\"></ui-tree-item></ui-tree-item> — recursive tree node. Plain custom element (no Lit template): it builds its header row imperatively and leaves any nested <ui-tree-item> children exactly where they are",
+   "attrs": {
+    "label": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto del nodo. El chevron de expandir aparece solo si tiene ui-tree-item anidados."
+    }
+   },
+   "events": {
+    "ui-tree-select": {
+     "detail": ""
+    }
+   },
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "tree"
+  },
+  "video": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-video",
+   "jsProps": {},
+   "base": "Lit",
+   "category": "Datos y medios",
+   "label": "Video",
+   "docPage": "components/video/video.html",
+   "summary": "<ui-video src=\"movie.mp4\" poster=\"thumb.jpg\"> — styled wrapper around a native <video controls>. v1 keeps the browser's own control bar (captions, fullscreen, volume, scrubbing all work out of the box) rather than rebuilding custom chrome.",
+   "attrs": {
+    "autoplay": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "autoplay",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Comportamiento nativo del elemento <video>."
+    },
+    "loop": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "loop",
+     "type": "boolean",
+     "default": "false",
+     "docType": "boolean",
+     "desc": "Comportamiento nativo del elemento <video>."
+    },
+    "poster": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "poster",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Miniatura antes de reproducir."
+    },
+    "src": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "src",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "URL del video."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "video"
+  },
+  "video-playlist": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-video-playlist",
+   "jsProps": {},
+   "base": "Lit",
+   "category": null,
+   "label": "video-playlist",
+   "docPage": "components/video-playlist/video-playlist.html",
+   "summary": "<ui-video-playlist> with <ui-video-playlist-item> children — a <ui-video> player plus a thumbnail list below it; clicking a thumbnail switches the source.",
+   "attrs": {
+    "poster": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    },
+    "src": {
+     "sources": [
+      "read"
+     ],
+     "readOnlyHint": true
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "video"
+  },
+  "video-playlist-item": {
+   "kind": "component",
+   "capturesContent": false,
+   "requiresTemplate": null,
+   "tag": "ui-video-playlist-item",
+   "jsProps": {},
+   "base": "HTMLElement",
+   "category": null,
+   "label": "video-playlist-item",
+   "docPage": "components/video-playlist-item/video-playlist-item.html",
+   "summary": "<ui-video-playlist-item src=\"clip.mp4\" poster=\"thumb.jpg\" title=\"Intro\"> — one entry in a <ui-video-playlist>. Not rendered by itself; the playlist reads its attributes to build its thumbnail list.",
+   "attrs": {
+    "poster": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Miniatura mostrada en la lista y como poster al reproducirse."
+    },
+    "src": {
+     "sources": [
+      "read",
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "URL del clip."
+    },
+    "title": {
+     "sources": [
+      "docs"
+     ],
+     "docType": "string",
+     "desc": "Texto accesible de la miniatura."
+    }
+   },
+   "events": {},
+   "otherEnums": {},
+   "removeClass": false,
+   "selfStyling": false,
+   "usesTemplate": false,
+   "family": "video-playlist"
+  }
+ }
+}

@@ -1,11 +1,14 @@
 {
   "name": "ui-web-components",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "main": "index.js",
   "scripts": {
-    "build": "node scripts/build-components.mjs && npm run build:css",
+    "build": "node scripts/build-components.mjs && npm run build:css && npm run skill:manifest",
     "build:css": "tailwindcss -c scripts/tailwind.config.cjs -i scripts/tailwind-input.css -o components/dist/ui-web-components.css --minify",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "skill:manifest": "node skills/ui-screens/scripts/build-manifest.mjs",
+    "skill:test": "node skills/ui-screens/scripts/selftest.mjs",
+    "skill:audit": "node skills/ui-screens/scripts/audit.mjs"
   },
   "keywords": [],
   "author": "",

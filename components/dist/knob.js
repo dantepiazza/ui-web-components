@@ -695,7 +695,9 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       min: { type: Number },
       max: { type: Number },
       size: { type: Number },
-      disabled: { type: Boolean, reflect: true }
+      disabled: { type: Boolean, reflect: true },
+      readonly: { type: Boolean, reflect: true },
+      suffix: { type: String }
     };
     createRenderRoot() {
       return this;
@@ -708,6 +710,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.max = 100;
       this.size = 80;
       this.disabled = false;
+      this.readonly = false;
+      this.suffix = "";
       this._id = `ui-knob-${++idCounter}`;
     }
     #setFromPercent(pct) {
@@ -718,7 +722,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: this.value } }));
     }
     #handlePointerDown(e4) {
-      if (this.disabled) return;
+      if (this.disabled || this.readonly) return;
       e4.preventDefault();
       const track = e4.currentTarget;
       track.setPointerCapture(e4.pointerId);
@@ -744,7 +748,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       track.addEventListener("pointerup", onUp);
     }
     #handleKeydown(e4) {
-      if (this.disabled) return;
+      if (this.disabled || this.readonly) return;
       const step = (this.max - this.min) / 100 || 1;
       if (e4.key === "ArrowUp" || e4.key === "ArrowRight") {
         e4.preventDefault();
@@ -770,10 +774,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return b2`
       <div class="${window.__uiwc.prefix}-knob inline-flex flex-col items-center gap-1.5">
         <div
-          class="relative cursor-pointer touch-none"
+          class="relative touch-none ${this.readonly ? "cursor-default" : "cursor-pointer"}"
           style="width:${this.size}px;height:${this.size}px"
           role="slider"
           tabindex=${this.disabled ? -1 : 0}
+          aria-readonly=${this.readonly}
           aria-label=${this.label || "Knob"}
           aria-valuemin=${this.min}
           aria-valuemax=${this.max}
@@ -793,7 +798,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
               transform="rotate(${startAngle} 50 50)"
               stroke-linecap="round" />`}
           </svg>
-          <div class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-base-900">${this.value}</div>
+          <div class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-base-900">${this.value}${this.suffix}</div>
         </div>
         ${this.label ? b2`<span class="text-xs text-base-500">${this.label}</span>` : ""}
       </div>

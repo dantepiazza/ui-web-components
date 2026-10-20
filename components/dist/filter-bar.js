@@ -325,6 +325,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         el2.setAttribute("display", "count");
         el2.setAttribute("label", f.label || "");
         el2.setAttribute("placeholder", f.label || "Elegir...");
+        if (f.searchable) el2.setAttribute("searchable", "");
+        if (f.searchable && f.searchPlaceholder) el2.setAttribute("search-placeholder", f.searchPlaceholder);
         this.#buildOptions(el2, prefix, f.options);
         el2.addEventListener("ui-change", (e) => {
           this.#values[f.name] = e.detail.values;
@@ -336,6 +338,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       el.setAttribute("display", "count");
       el.setAttribute("label", f.label || "");
       el.setAttribute("placeholder", f.label || "Elegir...");
+      if (f.searchable) el.setAttribute("searchable", "");
+      if (f.searchable && f.searchPlaceholder) el.setAttribute("search-placeholder", f.searchPlaceholder);
       this.#buildOptions(el, prefix, f.options);
       if (this.#values[f.name]) el.value = this.#values[f.name];
       el.addEventListener("ui-change", (e) => {

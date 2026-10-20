@@ -28,6 +28,7 @@ export class UiMultiselect extends LitElement {
     label: { type: String },
     display: { type: String },
     disabled: { type: Boolean, reflect: true },
+    name: { type: String },
     searchable: { type: Boolean },
     searchPlaceholder: { type: String, attribute: 'search-placeholder' },
     emptyLabel: { type: String, attribute: 'empty-label' },
@@ -46,6 +47,7 @@ export class UiMultiselect extends LitElement {
     this.label = '';
     this.display = 'value';
     this.disabled = false;
+    this.name = '';
     this.searchable = false;
     this.searchPlaceholder = 'Buscar...';
     this.emptyLabel = 'Sin resultados';
@@ -63,6 +65,10 @@ export class UiMultiselect extends LitElement {
     if (this._content === undefined) {
       this._content = this.innerHTML;
       this.innerHTML = '';
+      const tpl = document.createElement('template');
+      tpl.innerHTML = this._content;
+      const initial = [...tpl.content.querySelectorAll(`${window.__uiwc.prefix}-option[selected]`)].map((o) => o.getAttribute('value') ?? o.textContent.trim());
+      if (initial.length && !this._values.length) this._values = initial;
     }
     document.addEventListener('click', this._onDocClick);
   }
@@ -74,6 +80,11 @@ export class UiMultiselect extends LitElement {
 
   get values() {
     return this._values;
+  }
+
+  /** Precarga los valores por JS: `el.values = ['a', 'b']`. No emite `ui-change`. */
+  set values(list) {
+    this._values = Array.isArray(list) ? list.map(String) : [];
   }
 
   willUpdate(changed) {
@@ -166,6 +177,7 @@ export class UiMultiselect extends LitElement {
 
     return html`
       <div class="${window.__uiwc.prefix}-multiselect relative" @keydown=${this.#onSearchKey}>
+        ${this.name ? this._values.map((v) => html`<input type="hidden" name="${this.name}[]" .value=${v} ?disabled=${this.disabled} />`) : ''}
         ${this.label && !isCount
           ? html`<label for=${this._id} class="mb-1.5 block text-sm font-medium text-base-900">${this.label}</label>`
           : ''}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawer form · UI Web Components</title>
+  <link rel="stylesheet" href="../../docs/css/docs.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../docs/js/uiwc-tailwind.js"></script>
+  <script src="../dist/drawer-form.js" defer></script>
+  <script src="../dist/modal.js" defer></script>
+  <script src="../dist/button.js" defer></script>
+  <script src="../dist/input.js" defer></script>
+</head>
+<body>
+  <main class="doc-main">
+    <p class="doc-eyebrow">Overlays</p>
+    <h1>Drawer form</h1>
+    <p class="doc-lede"><code>ui-drawer-form</code> es un panel lateral con formulario: header (título + X), body con scroll y footer fijo. Reemplaza el armado a mano de <code>ui-modal position="right"</code> + card + header/body/footer.</p>
+
+    <h2>Uso básico</h2>
+    <div class="doc-demo">
+      <ui-button onclick="document.getElementById('demo-drawer').show()">Abrir drawer</ui-button>
+      <ui-drawer-form id="demo-drawer" heading="Nuevo cliente" width="w-[28rem]">
+        <ui-input label="Nombre" name="name"></ui-input>
+        <ui-input label="Email" name="email" type="email"></ui-input>
+        <ui-button slot="footer" type="button" variant="ghost" onclick="document.getElementById('demo-drawer').close()">Cancelar</ui-button>
+        <ui-button slot="footer" type="submit">Guardar</ui-button>
+      </ui-drawer-form>
+    </div>
+    <pre class="doc-code">&lt;<span class="tag">ui-drawer-form</span> <span class="attr">id</span>=<span class="str">"d"</span> <span class="attr">heading</span>=<span class="str">"Nuevo cliente"</span> <span class="attr">action</span>=<span class="str">"/clients"</span> <span class="attr">method</span>=<span class="str">"post"</span>&gt;
+  &lt;<span class="tag">ui-input</span> <span class="attr">label</span>=<span class="str">"Nombre"</span> <span class="attr">name</span>=<span class="str">"name"</span>&gt;&lt;/<span class="tag">ui-input</span>&gt;
+  &lt;<span class="tag">ui-button</span> <span class="attr">slot</span>=<span class="str">"footer"</span> <span class="attr">type</span>=<span class="str">"submit"</span>&gt;Guardar&lt;/<span class="tag">ui-button</span>&gt;
+&lt;/<span class="tag">ui-drawer-form</span>&gt;</pre>
+
+    <h2>Props</h2>
+    <table class="doc-table">
+      <thead><tr><th>Prop</th><th>Tipo</th><th>Default</th><th class="desc">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>heading</code></td><td>string</td><td><code>""</code></td><td class="desc">Título del header.</td></tr>
+        <tr><td><code>position</code></td><td>right | left</td><td><code>right</code></td><td class="desc">Borde desde el que entra.</td></tr>
+        <tr><td><code>width</code></td><td>clases</td><td>—</td><td class="desc">Clases de ancho del panel, p. ej. <code>w-[32rem]</code>.</td></tr>
+        <tr><td><code>action</code> / <code>method</code></td><td>string</td><td><code>post</code></td><td class="desc">Destino del formulario. Sin <code>action</code> no envía solo: escuchar <code>ui-drawer-submit</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Métodos y eventos</h2>
+    <table class="doc-table">
+      <thead><tr><th>Nombre</th><th class="desc">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>show(data)</code> / <code>close(result)</code></td><td class="desc">Abre y cierra. <code>data</code> queda en <code>.data</code>.</td></tr>
+        <tr><td><code>ui-drawer-close</code></td><td class="desc">Al cerrar, con <code>{ result }</code>.</td></tr>
+        <tr><td><code>ui-drawer-submit</code></td><td class="desc">Al enviar el formulario, con <code>{ form }</code>.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Slots</h2>
+    <p>Lo que no lleve <code>slot</code> va al body; <code>slot="footer"</code> va al footer.</p>
+  </main>
+</body>
+</html>

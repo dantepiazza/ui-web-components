@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nav tabs · UI Web Components</title>
+  <link rel="stylesheet" href="../../docs/css/docs.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../docs/js/uiwc-tailwind.js"></script>
+  <script src="../dist/nav-tabs.js" defer></script>
+</head>
+<body>
+  <main class="doc-main">
+    <p class="doc-eyebrow">Navegación</p>
+    <h1>Nav tabs</h1>
+    <p class="doc-lede"><code>ui-nav-tabs</code> son pestañas que son <strong>links</strong> (navegan entre rutas), con el mismo aspecto que <code>ui-tabs</code>. La activa es la que tenga <code>active</code> / <code>aria-current</code>; si ninguna lo tiene, la que coincida con la URL actual (gana el href más largo).</p>
+
+    <h2>Uso básico</h2>
+    <div class="doc-demo stacked">
+      <ui-nav-tabs style="width:100%">
+        <a href="#usuarios" active>Usuarios</a>
+        <a href="#ventas">Ventas</a>
+        <a href="#soporte">Soporte</a>
+      </ui-nav-tabs>
+    </div>
+    <pre class="doc-code">&lt;<span class="tag">ui-nav-tabs</span>&gt;
+  &lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="str">"/stats/users"</span>&gt;Usuarios&lt;/<span class="tag">a</span>&gt;
+  &lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="str">"/stats/sales"</span>&gt;Ventas&lt;/<span class="tag">a</span>&gt;
+&lt;/<span class="tag">ui-nav-tabs</span>&gt;</pre>
+
+    <h2>Props</h2>
+    <table class="doc-table">
+      <thead><tr><th>Atributo</th><th>En</th><th class="desc">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>active</code></td><td>cada <code>&lt;a&gt;</code></td><td class="desc">Marca la pestaña activa a mano (si no, se deduce de la URL).</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

@@ -13,6 +13,8 @@ window.__uiwc = window.__uiwc || { prefix: 'ui' };
 export class UiRichTextEditor extends LitElement {
   static properties = {
     placeholder: { type: String },
+    name: { type: String },
+    _html: { state: true },
   };
 
   createRenderRoot() {
@@ -22,12 +24,15 @@ export class UiRichTextEditor extends LitElement {
   constructor() {
     super();
     this.placeholder = 'Escribí acá...';
+    this.name = '';
+    this._html = '';
   }
 
   connectedCallback() {
     super.connectedCallback();
     if (this._content === undefined) {
       this._content = this.innerHTML.trim();
+      this._html = this._content;
       this.innerHTML = '';
     }
   }
@@ -48,6 +53,7 @@ export class UiRichTextEditor extends LitElement {
   }
 
   #handleInput(e) {
+    this._html = e.target.innerHTML;
     this.dispatchEvent(new CustomEvent('ui-input', { bubbles: true, composed: true, detail: { value: e.target.innerHTML } }));
   }
 
@@ -67,6 +73,7 @@ export class UiRichTextEditor extends LitElement {
 
     return html`
       <div class="${window.__uiwc.prefix}-rich-text-editor rounded border border-base-300">
+        ${this.name ? html`<textarea hidden name=${this.name} .value=${this._html}></textarea>` : ''}
         <div class="flex items-center gap-0.5 border-b border-base-200 px-1 py-1">
           ${toolbarBtn('bold', 'Negrita', 'bold')}
           ${toolbarBtn('italic', 'Cursiva', 'italic')}

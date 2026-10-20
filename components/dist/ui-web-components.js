@@ -977,6 +977,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       disabled: { type: Boolean, reflect: true },
       name: { type: String },
       clearOnSelect: { type: Boolean, attribute: "clear-on-select" },
+      remote: { type: Boolean },
       _query: { state: true },
       _open: { state: true },
       _activeIndex: { state: true }
@@ -991,6 +992,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.disabled = false;
       this.name = "";
       this.clearOnSelect = false;
+      this.remote = false;
       this._options = [];
       this._query = "";
       this._open = false;
@@ -1021,14 +1023,29 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
     get #filtered() {
       const q = this._query.trim().toLowerCase();
-      if (!q) return this._options;
+      if (!q || this.remote) return this._options;
       return this._options.filter((o7) => o7.label.toLowerCase().includes(q));
+    }
+    /** Opciones actuales como `[{ value, label }]`. Setearlas reemplaza la lista (búsqueda remota). */
+    get options() {
+      return this._options;
+    }
+    set options(list) {
+      this._options = (list || []).map((o7) => ({ value: String(o7.value ?? o7.label), label: String(o7.label ?? o7.value) }));
+      this.requestUpdate();
     }
     #handleInput(e6) {
       this._query = e6.target.value;
       this._open = true;
       this._activeIndex = -1;
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: this._query } }));
+      if (this.remote) {
+        const query = this._query;
+        const resolve = (items) => {
+          if (query === this._query) this.options = items;
+        };
+        this.dispatchEvent(new CustomEvent("ui-search", { bubbles: true, composed: true, detail: { query, resolve } }));
+      }
     }
     #select(option) {
       this.value = option.value;
@@ -2400,6 +2417,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     static properties = {
       aspectRatio: { type: Number, attribute: "aspect-ratio" },
       outputSize: { type: Number, attribute: "output-size" },
+      src: { type: String },
       _imgSrc: { state: true },
       _zoom: { state: true },
       _offsetX: { state: true },
@@ -2412,11 +2430,20 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       super();
       this.aspectRatio = 1;
       this.outputSize = 400;
+      this.src = "";
       this._imgSrc = "";
       this._zoom = 1;
       this._offsetX = 0;
       this._offsetY = 0;
       this._dragging = false;
+    }
+    willUpdate(changed) {
+      if (changed.has("src") && this.src) {
+        this._imgSrc = this.src;
+        this._zoom = 1;
+        this._offsetX = 0;
+        this._offsetY = 0;
+      }
     }
     #handleFile(e6) {
       const file = e6.target.files?.[0];
@@ -2508,6 +2535,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
                 <img
                   class="ui-cropper-img absolute left-1/2 top-1/2 max-w-none select-none"
                   src=${this._imgSrc}
+                  crossorigin=${this.src && this._imgSrc === this.src ? "anonymous" : A}
                   style="transform:translate(-50%,-50%) translate(${this._offsetX}px,${this._offsetY}px) scale(${this._zoom});width:100%"
                   draggable="false"
                   alt="Imagen a recortar"
@@ -2978,6 +3006,98 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
   };
   window.__uiwc.register("divider", UiDivider);
+
+  // components/drawer-form/drawer-form.js
+  window.__uiwc = window.__uiwc || { prefix: "ui" };
+  var UiDrawerForm = class extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return;
+      this._built = true;
+      const prefix = window.__uiwc.prefix;
+      const position = this.getAttribute("position") === "left" ? "left" : "right";
+      const bodyNodes = [];
+      const footerNodes = [];
+      [...this.childNodes].forEach((node) => {
+        if (node.nodeType === 1 && node.getAttribute("slot") === "footer") {
+          node.removeAttribute("slot");
+          footerNodes.push(node);
+        } else {
+          bodyNodes.push(node);
+        }
+      });
+      const form = document.createElement("form");
+      form.className = "flex h-full flex-col";
+      form.method = this.getAttribute("method") || "post";
+      if (this.hasAttribute("action")) form.action = this.getAttribute("action");
+      form.addEventListener("submit", (event) => {
+        if (!this.hasAttribute("action")) event.preventDefault();
+        this.dispatchEvent(new CustomEvent("ui-drawer-submit", { bubbles: true, composed: true, detail: { form } }));
+      });
+      const header = document.createElement("div");
+      header.className = "flex items-center justify-between gap-4 border-b border-base-200 px-5 py-4";
+      const title = document.createElement("h3");
+      title.className = "text-base font-semibold text-base-900";
+      title.textContent = this.getAttribute("heading") || "";
+      const close = document.createElement(`${prefix}-button`);
+      close.setAttribute("type", "button");
+      close.setAttribute("variant", "ghost");
+      close.setAttribute("icon", "x");
+      close.setAttribute("label", "Cerrar");
+      close.addEventListener("click", () => this.close());
+      header.append(title, close);
+      const body = document.createElement("div");
+      body.className = `${prefix}-drawer-form-body flex-1 overflow-y-auto p-5 flex flex-col gap-4`;
+      body.append(...bodyNodes);
+      form.append(header, body);
+      if (footerNodes.length) {
+        const footer = document.createElement("div");
+        footer.className = "flex justify-end gap-2 border-t border-base-200 px-5 py-4";
+        footer.append(...footerNodes);
+        form.append(footer);
+      }
+      const template = document.createElement("template");
+      template.content.append(form);
+      const modal = document.createElement(`${prefix}-modal`);
+      modal.setAttribute("position", position);
+      modal.setAttribute("remove-class", "p-6");
+      modal.appendChild(template);
+      modal.addEventListener("ui-modal-close", (event) => {
+        event.stopPropagation();
+        this.dispatchEvent(new CustomEvent("ui-drawer-close", { bubbles: true, composed: true, detail: { result: event.detail.result } }));
+      });
+      this._modal = modal;
+      this._title = title;
+      this.appendChild(modal);
+      const width = this.getAttribute("width");
+      if (width) {
+        queueMicrotask(() => {
+          const dialog = modal.querySelector("dialog");
+          dialog?.classList.remove("w-96");
+          dialog?.classList.add(...width.split(/\s+/).filter(Boolean));
+        });
+      }
+    }
+    static get observedAttributes() {
+      return ["heading"];
+    }
+    attributeChangedCallback(name, _old, value) {
+      if (name === "heading" && this._title) this._title.textContent = value || "";
+    }
+    /** El formulario del drawer (ya dentro del <dialog>). */
+    get form() {
+      return this._modal?.querySelector("form") ?? null;
+    }
+    get data() {
+      return this._modal?.data ?? null;
+    }
+    show(data) {
+      this._modal?.show(data);
+    }
+    close(result) {
+      this._modal?.close(result);
+    }
+  };
+  window.__uiwc.register("drawer-form", UiDrawerForm);
 
   // components/empty-state/empty-state.js
   window.__uiwc = window.__uiwc || { prefix: "ui" };
@@ -4279,6 +4399,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         el2.setAttribute("display", "count");
         el2.setAttribute("label", f3.label || "");
         el2.setAttribute("placeholder", f3.label || "Elegir...");
+        if (f3.searchable) el2.setAttribute("searchable", "");
+        if (f3.searchable && f3.searchPlaceholder) el2.setAttribute("search-placeholder", f3.searchPlaceholder);
         this.#buildOptions(el2, prefix, f3.options);
         el2.addEventListener("ui-change", (e6) => {
           this.#values[f3.name] = e6.detail.values;
@@ -4290,6 +4412,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       el.setAttribute("display", "count");
       el.setAttribute("label", f3.label || "");
       el.setAttribute("placeholder", f3.label || "Elegir...");
+      if (f3.searchable) el.setAttribute("searchable", "");
+      if (f3.searchable && f3.searchPlaceholder) el.setAttribute("search-placeholder", f3.searchPlaceholder);
       this.#buildOptions(el, prefix, f3.options);
       if (this.#values[f3.name]) el.value = this.#values[f3.name];
       el.addEventListener("ui-change", (e6) => {
@@ -4586,7 +4710,12 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       step: { type: String },
       min: { type: String },
       max: { type: String },
-      inputmode: { type: String }
+      inputmode: { type: String },
+      maxlength: { type: String },
+      minlength: { type: String },
+      pattern: { type: String },
+      autocomplete: { type: String },
+      readonly: { type: Boolean, reflect: true }
     };
     createRenderRoot() {
       return this;
@@ -4608,6 +4737,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.min = "";
       this.max = "";
       this.inputmode = "";
+      this.maxlength = "";
+      this.minlength = "";
+      this.pattern = "";
+      this.autocomplete = "";
+      this.readonly = false;
       this._id = `ui-input-${++idCounter7}`;
     }
     #handleInput(e6) {
@@ -4634,7 +4768,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           <input
             id=${this._id}
             type=${this.type}
-            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 ${borderClass} ${this.icon && this.iconPosition === "end" ? "pr-8" : ""} ${this.icon && this.iconPosition !== "end" ? "pl-8" : ""}"
+            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 read-only:bg-base-50 ${borderClass} ${this.icon && this.iconPosition === "end" ? "pr-8" : ""} ${this.icon && this.iconPosition !== "end" ? "pl-8" : ""}"
             name=${this.name || ""}
             .value=${this.value}
             placeholder=${this.placeholder || ""}
@@ -4642,6 +4776,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             min=${this.min || A}
             max=${this.max || A}
             inputmode=${this.inputmode || A}
+            maxlength=${this.maxlength || A}
+            minlength=${this.minlength || A}
+            pattern=${this.pattern || A}
+            autocomplete=${this.autocomplete || A}
+            ?readonly=${this.readonly}
             ?disabled=${this.disabled}
             ?required=${this.required}
             aria-invalid=${hasError}
@@ -5502,7 +5641,9 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       min: { type: Number },
       max: { type: Number },
       size: { type: Number },
-      disabled: { type: Boolean, reflect: true }
+      disabled: { type: Boolean, reflect: true },
+      readonly: { type: Boolean, reflect: true },
+      suffix: { type: String }
     };
     createRenderRoot() {
       return this;
@@ -5515,6 +5656,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.max = 100;
       this.size = 80;
       this.disabled = false;
+      this.readonly = false;
+      this.suffix = "";
       this._id = `ui-knob-${++idCounter11}`;
     }
     #setFromPercent(pct) {
@@ -5525,7 +5668,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: this.value } }));
     }
     #handlePointerDown(e6) {
-      if (this.disabled) return;
+      if (this.disabled || this.readonly) return;
       e6.preventDefault();
       const track = e6.currentTarget;
       track.setPointerCapture(e6.pointerId);
@@ -5551,7 +5694,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       track.addEventListener("pointerup", onUp);
     }
     #handleKeydown(e6) {
-      if (this.disabled) return;
+      if (this.disabled || this.readonly) return;
       const step = (this.max - this.min) / 100 || 1;
       if (e6.key === "ArrowUp" || e6.key === "ArrowRight") {
         e6.preventDefault();
@@ -5577,10 +5720,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return b2`
       <div class="${window.__uiwc.prefix}-knob inline-flex flex-col items-center gap-1.5">
         <div
-          class="relative cursor-pointer touch-none"
+          class="relative touch-none ${this.readonly ? "cursor-default" : "cursor-pointer"}"
           style="width:${this.size}px;height:${this.size}px"
           role="slider"
           tabindex=${this.disabled ? -1 : 0}
+          aria-readonly=${this.readonly}
           aria-label=${this.label || "Knob"}
           aria-valuemin=${this.min}
           aria-valuemax=${this.max}
@@ -5600,7 +5744,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
               transform="rotate(${startAngle} 50 50)"
               stroke-linecap="round" />`}
           </svg>
-          <div class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-base-900">${this.value}</div>
+          <div class="absolute inset-0 flex items-center justify-center text-sm font-semibold text-base-900">${this.value}${this.suffix}</div>
         </div>
         ${this.label ? b2`<span class="text-xs text-base-500">${this.label}</span>` : ""}
       </div>
@@ -5845,8 +5989,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var POSITION_CLASSES = {
     center: "rounded-md max-w-lg w-[90vw] max-md:fixed max-md:inset-0 max-md:m-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:max-w-none max-md:rounded-none",
-    left: "fixed inset-y-0 left-0 m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none",
-    right: "fixed inset-y-0 right-0 m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none"
+    left: "fixed inset-y-0 left-0 right-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none",
+    right: "fixed inset-y-0 right-0 left-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none"
   };
   var UiModal = class extends HTMLElement {
     static get observedAttributes() {
@@ -5903,6 +6047,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       label: { type: String },
       display: { type: String },
       disabled: { type: Boolean, reflect: true },
+      name: { type: String },
       searchable: { type: Boolean },
       searchPlaceholder: { type: String, attribute: "search-placeholder" },
       emptyLabel: { type: String, attribute: "empty-label" },
@@ -5919,6 +6064,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.label = "";
       this.display = "value";
       this.disabled = false;
+      this.name = "";
       this.searchable = false;
       this.searchPlaceholder = "Buscar...";
       this.emptyLabel = "Sin resultados";
@@ -5935,6 +6081,10 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       if (this._content === void 0) {
         this._content = this.innerHTML;
         this.innerHTML = "";
+        const tpl = document.createElement("template");
+        tpl.innerHTML = this._content;
+        const initial = [...tpl.content.querySelectorAll(`${window.__uiwc.prefix}-option[selected]`)].map((o7) => o7.getAttribute("value") ?? o7.textContent.trim());
+        if (initial.length && !this._values.length) this._values = initial;
       }
       document.addEventListener("click", this._onDocClick);
     }
@@ -5944,6 +6094,10 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
     get values() {
       return this._values;
+    }
+    /** Precarga los valores por JS: `el.values = ['a', 'b']`. No emite `ui-change`. */
+    set values(list) {
+      this._values = Array.isArray(list) ? list.map(String) : [];
     }
     willUpdate(changed) {
       if (changed.has("_open") && !this._open) this._query = "";
@@ -6023,6 +6177,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       const noMatch = this.searchable && this._query.trim() && !this.#labels().some((l4) => this.#matches(l4));
       return b2`
       <div class="${window.__uiwc.prefix}-multiselect relative" @keydown=${this.#onSearchKey}>
+        ${this.name ? this._values.map((v2) => b2`<input type="hidden" name="${this.name}[]" .value=${v2} ?disabled=${this.disabled} />`) : ""}
         ${this.label && !isCount ? b2`<label for=${this._id} class="mb-1.5 block text-sm font-medium text-base-900">${this.label}</label>` : ""}
         <button
           id=${this._id}
@@ -6246,6 +6401,49 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
   };
   window.__uiwc.register("nav-card", UiNavCard);
+
+  // components/nav-tabs/nav-tabs.js
+  window.__uiwc = window.__uiwc || { prefix: "ui" };
+  var UiNavTabs = class extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return;
+      this._built = true;
+      this.className = `${window.__uiwc.prefix}-nav-tabs flex gap-1 border-b border-base-200 overflow-x-auto`;
+      this.setAttribute("role", "navigation");
+      const links = [...this.querySelectorAll("a")];
+      const explicit = links.find((a4) => a4.hasAttribute("active") || a4.hasAttribute("aria-current"));
+      const active = explicit || this.#matchByPath(links);
+      links.forEach((a4) => {
+        const isActive = a4 === active;
+        a4.className = this.#linkClass(isActive);
+        if (isActive) a4.setAttribute("aria-current", "page");
+        else a4.removeAttribute("aria-current");
+      });
+    }
+    #matchByPath(links) {
+      const path = window.location.pathname.replace(/\/+$/, "") || "/";
+      let best = null;
+      let bestLength = -1;
+      for (const a4 of links) {
+        let hrefPath;
+        try {
+          hrefPath = new URL(a4.getAttribute("href") || "", window.location.href).pathname.replace(/\/+$/, "") || "/";
+        } catch {
+          continue;
+        }
+        const matches = path === hrefPath || hrefPath !== "/" && path.startsWith(`${hrefPath}/`);
+        if (matches && hrefPath.length > bestLength) {
+          best = a4;
+          bestLength = hrefPath.length;
+        }
+      }
+      return best;
+    }
+    #linkClass(active) {
+      return active ? "whitespace-nowrap border-b-2 border-brand-900 px-6 py-3 text-sm font-medium text-base-900 -mb-px no-underline" : "whitespace-nowrap border-b-2 border-transparent px-6 py-3 text-sm font-medium text-base-500 hover:text-base-900 -mb-px no-underline";
+    }
+  };
+  window.__uiwc.register("nav-tabs", UiNavTabs);
 
   // components/navbar/navbar.js
   window.__uiwc = window.__uiwc || { prefix: "ui" };
@@ -7166,11 +7364,112 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   };
   window.__uiwc.register("rating", UiRating);
 
+  // components/repeatable/repeatable.js
+  window.__uiwc = window.__uiwc || { prefix: "ui" };
+  var UiRepeatable = class extends HTMLElement {
+    connectedCallback() {
+      if (this._built) return;
+      this._built = true;
+      const prefix = window.__uiwc.prefix;
+      this._template = this.querySelector("template");
+      this._rows = document.createElement("div");
+      this._rows.className = `${prefix}-repeatable-rows flex flex-col gap-3`;
+      const existing = [...this.querySelectorAll(":scope > [data-repeatable-row]")];
+      existing.forEach((row) => this.#decorate(row));
+      this._rows.append(...existing);
+      this._next = this.#highestIndex(existing) + 1;
+      this._addButton = document.createElement(`${prefix}-button`);
+      this._addButton.setAttribute("type", "button");
+      this._addButton.setAttribute("variant", "secondary");
+      this._addButton.setAttribute("size", "sm");
+      this._addButton.setAttribute("icon", "plus");
+      this._addButton.textContent = this.getAttribute("add-label") || "Agregar";
+      this._addButton.addEventListener("click", () => this.add());
+      const footer = document.createElement("div");
+      footer.append(this._addButton);
+      this.classList.add("flex", "flex-col", "gap-3");
+      this.append(this._rows, footer);
+      while (this.#count() < this.#min()) this.add();
+      this.#refresh();
+    }
+    #min() {
+      return Math.max(0, parseInt(this.getAttribute("min") || "0", 10) || 0);
+    }
+    #max() {
+      const max = parseInt(this.getAttribute("max") || "", 10);
+      return Number.isFinite(max) ? max : Infinity;
+    }
+    #count() {
+      return this._rows.children.length;
+    }
+    #highestIndex(rows) {
+      let highest = -1;
+      rows.forEach((row) => {
+        row.querySelectorAll("[name]").forEach((field) => {
+          const match = /\[(\d+)\]/.exec(field.getAttribute("name"));
+          if (match) highest = Math.max(highest, parseInt(match[1], 10));
+        });
+      });
+      return Math.max(highest, rows.length - 1);
+    }
+    #decorate(row) {
+      row.classList.add("flex", "items-start", "gap-2");
+      const remove = document.createElement(`${window.__uiwc.prefix}-button`);
+      remove.setAttribute("type", "button");
+      remove.setAttribute("variant", "ghost");
+      remove.setAttribute("size", "sm");
+      remove.setAttribute("icon", "trash");
+      remove.setAttribute("label", "Quitar");
+      remove.dataset.repeatableRemove = "";
+      remove.addEventListener("click", () => this.#remove(row));
+      row.append(remove);
+    }
+    #refresh() {
+      const atMin = this.#count() <= this.#min();
+      this._rows.querySelectorAll("[data-repeatable-remove]").forEach((button) => button.toggleAttribute("disabled", atMin));
+      this._addButton.toggleAttribute("disabled", this.#count() >= this.#max());
+    }
+    #remove(row) {
+      if (this.#count() <= this.#min()) return;
+      const index = [...this._rows.children].indexOf(row);
+      row.remove();
+      this.#refresh();
+      this.dispatchEvent(new CustomEvent("ui-repeatable-remove", { bubbles: true, composed: true, detail: { row, index } }));
+      this.dispatchEvent(new CustomEvent("ui-repeatable-change", { bubbles: true, composed: true }));
+    }
+    /** Agrega una fila (opcionalmente con valores iniciales). Devuelve la fila, o null si se llegó a `max`. */
+    add(values = {}) {
+      if (!this._template || this.#count() >= this.#max()) return null;
+      const html = this._template.innerHTML.replaceAll("__i__", String(this._next++));
+      const row = document.createElement("div");
+      row.dataset.repeatableRow = "";
+      row.innerHTML = html;
+      Object.entries(values || {}).forEach(([key, value]) => {
+        const field = row.querySelector(`[name$="[${key}]"]`);
+        if (!field) return;
+        field.value = value ?? "";
+        if (field.tagName.includes("-")) field.setAttribute("value", String(value ?? ""));
+      });
+      this.#decorate(row);
+      this._rows.append(row);
+      this.#refresh();
+      this.dispatchEvent(new CustomEvent("ui-repeatable-add", { bubbles: true, composed: true, detail: { row, index: this.#count() - 1 } }));
+      this.dispatchEvent(new CustomEvent("ui-repeatable-change", { bubbles: true, composed: true }));
+      return row;
+    }
+    get rows() {
+      return [...this._rows.children];
+    }
+  };
+  window.__uiwc.register("repeatable", UiRepeatable);
+
   // components/rich-text-editor/rich-text-editor.js
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var UiRichTextEditor = class extends i4 {
     static properties = {
-      placeholder: { type: String }
+      placeholder: { type: String },
+      name: { type: String },
+      _html: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -7178,11 +7477,14 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     constructor() {
       super();
       this.placeholder = "Escrib\xED ac\xE1...";
+      this.name = "";
+      this._html = "";
     }
     connectedCallback() {
       super.connectedCallback();
       if (this._content === void 0) {
         this._content = this.innerHTML.trim();
+        this._html = this._content;
         this.innerHTML = "";
       }
     }
@@ -7200,6 +7502,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.querySelector("[contenteditable]")?.focus();
     }
     #handleInput(e6) {
+      this._html = e6.target.innerHTML;
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: e6.target.innerHTML } }));
     }
     render() {
@@ -7217,6 +7520,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     `;
       return b2`
       <div class="${window.__uiwc.prefix}-rich-text-editor rounded border border-base-300">
+        ${this.name ? b2`<textarea hidden name=${this.name} .value=${this._html}></textarea>` : ""}
         <div class="flex items-center gap-0.5 border-b border-base-200 px-1 py-1">
           ${toolbarBtn("bold", "Negrita", "bold")}
           ${toolbarBtn("italic", "Cursiva", "italic")}
@@ -8124,6 +8428,36 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   };
   window.__uiwc.register("splitbutton", UiSplitbutton);
 
+  // node_modules/lit-html/static.js
+  var a3 = /* @__PURE__ */ Symbol.for("");
+  var o6 = (t4) => {
+    if (t4?.r === a3) return t4?._$litStatic$;
+  };
+  var i6 = (t4, ...r4) => ({ _$litStatic$: r4.reduce((r5, e6, a4) => r5 + ((t5) => {
+    if (void 0 !== t5._$litStatic$) return t5._$litStatic$;
+    throw Error(`Value passed to 'literal' function must be a 'literal' result: ${t5}. Use 'unsafeStatic' to pass non-literal values, but
+            take care to ensure page security.`);
+  })(e6) + t4[a4 + 1], t4[0]), r: a3 });
+  var l3 = /* @__PURE__ */ new Map();
+  var n4 = (t4) => (r4, ...e6) => {
+    const a4 = e6.length;
+    let s4, i7;
+    const n5 = [], u4 = [];
+    let c5, $3 = 0, f3 = false;
+    for (; $3 < a4; ) {
+      for (c5 = r4[$3]; $3 < a4 && void 0 !== (i7 = e6[$3], s4 = o6(i7)); ) c5 += s4 + r4[++$3], f3 = true;
+      $3 !== a4 && u4.push(i7), n5.push(c5), $3++;
+    }
+    if ($3 === a4 && n5.push(r4[a4]), f3) {
+      const t5 = n5.join("$$lit$$");
+      void 0 === (r4 = l3.get(t5)) && (n5.raw = n5, l3.set(t5, r4 = n5)), e6 = u4;
+    }
+    return t4(r4, ...e6);
+  };
+  var u3 = n4(b2);
+  var c4 = n4(w);
+  var $2 = n4(T);
+
   // components/stat-card/stat-card.js
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var TONES3 = {
@@ -8141,7 +8475,9 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       value: { type: String },
       trend: { type: String },
       trendDir: { type: String, attribute: "trend-dir" },
-      tone: { type: String, reflect: true }
+      tone: { type: String, reflect: true },
+      href: { type: String },
+      target: { type: String }
     };
     createRenderRoot() {
       return this;
@@ -8154,19 +8490,26 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.trend = "";
       this.trendDir = "up";
       this.tone = "neutral";
+      this.href = "";
+      this.target = "";
     }
     render() {
       const toneClass = TONES3[this.tone] || TONES3.neutral;
       const trendClass = this.trendDir === "down" ? "text-danger" : "text-success";
-      return b2`
-      <div class="${window.__uiwc.prefix}-stat-card rounded border border-base-200 bg-surface p-4">
+      const tag = this.href ? i6`a` : i6`div`;
+      return u3`
+      <${tag}
+        href=${this.href || A}
+        target=${this.href && this.target ? this.target : A}
+        rel=${this.href && this.target === "_blank" ? "noopener noreferrer" : A}
+        class="${window.__uiwc.prefix}-stat-card block rounded border border-base-200 bg-surface p-4 ${this.href ? "transition-colors hover:border-base-300 hover:bg-base-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-900" : ""}">
         <div class="mb-3 flex items-center justify-between">
-          ${this.icon ? b2`<span class="flex h-9 w-9 items-center justify-center rounded-lg ${toneClass}"><uiwc-icon name=${this.icon} size="sm"></uiwc-icon></span>` : b2`<span></span>`}
-          ${this.trend ? b2`<span class="text-xs font-semibold ${trendClass}">${this.trend}</span>` : ""}
+          ${this.icon ? u3`<span class="flex h-9 w-9 items-center justify-center rounded-lg ${toneClass}"><uiwc-icon name=${this.icon} size="sm"></uiwc-icon></span>` : u3`<span></span>`}
+          ${this.trend ? u3`<span class="text-xs font-semibold ${trendClass}">${this.trend}</span>` : ""}
         </div>
         <div class="text-2xl font-semibold text-base-900">${this.value}</div>
         <div class="text-sm text-base-500">${this.label}</div>
-      </div>
+      </${tag}>
     `;
     }
   };
@@ -8499,36 +8842,6 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
   };
   window.__uiwc.register("tag", UiTag);
-
-  // node_modules/lit-html/static.js
-  var a3 = /* @__PURE__ */ Symbol.for("");
-  var o6 = (t4) => {
-    if (t4?.r === a3) return t4?._$litStatic$;
-  };
-  var i6 = (t4, ...r4) => ({ _$litStatic$: r4.reduce((r5, e6, a4) => r5 + ((t5) => {
-    if (void 0 !== t5._$litStatic$) return t5._$litStatic$;
-    throw Error(`Value passed to 'literal' function must be a 'literal' result: ${t5}. Use 'unsafeStatic' to pass non-literal values, but
-            take care to ensure page security.`);
-  })(e6) + t4[a4 + 1], t4[0]), r: a3 });
-  var l3 = /* @__PURE__ */ new Map();
-  var n4 = (t4) => (r4, ...e6) => {
-    const a4 = e6.length;
-    let s4, i7;
-    const n5 = [], u4 = [];
-    let c5, $3 = 0, f3 = false;
-    for (; $3 < a4; ) {
-      for (c5 = r4[$3]; $3 < a4 && void 0 !== (i7 = e6[$3], s4 = o6(i7)); ) c5 += s4 + r4[++$3], f3 = true;
-      $3 !== a4 && u4.push(i7), n5.push(c5), $3++;
-    }
-    if ($3 === a4 && n5.push(r4[a4]), f3) {
-      const t5 = n5.join("$$lit$$");
-      void 0 === (r4 = l3.get(t5)) && (n5.raw = n5, l3.set(t5, r4 = n5)), e6 = u4;
-    }
-    return t4(r4, ...e6);
-  };
-  var u3 = n4(b2);
-  var c4 = n4(w);
-  var $2 = n4(T);
 
   // components/text/text.js
   window.__uiwc = window.__uiwc || { prefix: "ui" };

@@ -704,7 +704,12 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       step: { type: String },
       min: { type: String },
       max: { type: String },
-      inputmode: { type: String }
+      inputmode: { type: String },
+      maxlength: { type: String },
+      minlength: { type: String },
+      pattern: { type: String },
+      autocomplete: { type: String },
+      readonly: { type: Boolean, reflect: true }
     };
     createRenderRoot() {
       return this;
@@ -726,6 +731,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.min = "";
       this.max = "";
       this.inputmode = "";
+      this.maxlength = "";
+      this.minlength = "";
+      this.pattern = "";
+      this.autocomplete = "";
+      this.readonly = false;
       this._id = `ui-input-${++idCounter}`;
     }
     #handleInput(e4) {
@@ -752,7 +762,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           <input
             id=${this._id}
             type=${this.type}
-            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 ${borderClass} ${this.icon && this.iconPosition === "end" ? "pr-8" : ""} ${this.icon && this.iconPosition !== "end" ? "pl-8" : ""}"
+            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 read-only:bg-base-50 ${borderClass} ${this.icon && this.iconPosition === "end" ? "pr-8" : ""} ${this.icon && this.iconPosition !== "end" ? "pl-8" : ""}"
             name=${this.name || ""}
             .value=${this.value}
             placeholder=${this.placeholder || ""}
@@ -760,6 +770,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             min=${this.min || A}
             max=${this.max || A}
             inputmode=${this.inputmode || A}
+            maxlength=${this.maxlength || A}
+            minlength=${this.minlength || A}
+            pattern=${this.pattern || A}
+            autocomplete=${this.autocomplete || A}
+            ?readonly=${this.readonly}
             ?disabled=${this.disabled}
             ?required=${this.required}
             aria-invalid=${hasError}

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repeatable · UI Web Components</title>
+  <link rel="stylesheet" href="../../docs/css/docs.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="../../docs/js/uiwc-tailwind.js"></script>
+  <script src="../dist/repeatable.js" defer></script>
+  <script src="../dist/button.js" defer></script>
+</head>
+<body>
+  <main class="doc-main">
+    <p class="doc-eyebrow">Formularios</p>
+    <h1>Repeatable</h1>
+    <p class="doc-lede"><code>ui-repeatable</code> maneja filas repetibles con agregar y quitar (ítems de una factura, experiencia, idiomas…). No captura ni reprocesa las filas: las que dibuje el servidor conservan texto y valores.</p>
+
+    <h2>Uso básico</h2>
+    <div class="doc-demo stacked">
+      <ui-repeatable add-label="Agregar ítem" min="1" style="width:100%">
+        <template>
+          <input name="items[__i__][concept]" placeholder="Concepto" class="rounded border border-base-300 px-2 py-1.5 text-sm flex-1">
+          <input name="items[__i__][price]" type="number" placeholder="Precio" class="rounded border border-base-300 px-2 py-1.5 text-sm w-28">
+        </template>
+      </ui-repeatable>
+    </div>
+    <pre class="doc-code">&lt;<span class="tag">ui-repeatable</span> <span class="attr">add-label</span>=<span class="str">"Agregar ítem"</span> <span class="attr">min</span>=<span class="str">"1"</span>&gt;
+  &lt;<span class="tag">template</span>&gt;
+    &lt;<span class="tag">input</span> <span class="attr">name</span>=<span class="str">"items[__i__][concept]"</span>&gt;
+  &lt;/<span class="tag">template</span>&gt;
+  &lt;<span class="tag">div</span> <span class="attr">data-repeatable-row</span>&gt;&lt;<span class="tag">input</span> <span class="attr">name</span>=<span class="str">"items[0][concept]"</span> <span class="attr">value</span>=<span class="str">"Soporte"</span>&gt;&lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">ui-repeatable</span>&gt;</pre>
+
+    <h2>Props</h2>
+    <table class="doc-table">
+      <thead><tr><th>Prop</th><th>Tipo</th><th>Default</th><th class="desc">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>add-label</code></td><td>string</td><td><code>Agregar</code></td><td class="desc">Texto del botón de agregar.</td></tr>
+        <tr><td><code>min</code></td><td>number</td><td><code>0</code></td><td class="desc">Filas mínimas (se crean al conectar; al llegar a ese número no se puede quitar).</td></tr>
+        <tr><td><code>max</code></td><td>number</td><td>sin tope</td><td class="desc">Filas máximas (deshabilita el botón de agregar).</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Notas</h2>
+    <p><code>__i__</code> dentro del <code>&lt;template&gt;</code> se reemplaza por un índice que continúa tras las filas existentes y nunca se reutiliza. Las filas ya dibujadas por el servidor llevan <code>data-repeatable-row</code>.</p>
+
+    <h2>Métodos y eventos</h2>
+    <table class="doc-table">
+      <thead><tr><th>Nombre</th><th class="desc">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><code>add(values?)</code></td><td class="desc">Agrega una fila; <code>values</code> rellena los campos cuyo <code>name</code> termina en <code>[clave]</code>.</td></tr>
+        <tr><td><code>ui-repeatable-add</code> / <code>ui-repeatable-remove</code></td><td class="desc">Con <code>{ row, index }</code>.</td></tr>
+        <tr><td><code>ui-repeatable-change</code></td><td class="desc">En cualquiera de los dos.</td></tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

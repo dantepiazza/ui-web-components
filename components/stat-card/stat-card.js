@@ -1,4 +1,5 @@
-import { LitElement, html } from 'lit';
+import { LitElement, nothing } from 'lit';
+import { html, literal } from 'lit/static-html.js';
 
 window.__uiwc = window.__uiwc || { prefix: 'ui' };
 
@@ -24,6 +25,8 @@ export class UiStatCard extends LitElement {
     trend: { type: String },
     trendDir: { type: String, attribute: 'trend-dir' },
     tone: { type: String, reflect: true },
+    href: { type: String },
+    target: { type: String },
   };
 
   createRenderRoot() {
@@ -38,14 +41,21 @@ export class UiStatCard extends LitElement {
     this.trend = '';
     this.trendDir = 'up';
     this.tone = 'neutral';
+    this.href = '';
+    this.target = '';
   }
 
   render() {
     const toneClass = TONES[this.tone] || TONES.neutral;
     const trendClass = this.trendDir === 'down' ? 'text-danger' : 'text-success';
 
+    const tag = this.href ? literal`a` : literal`div`;
     return html`
-      <div class="${window.__uiwc.prefix}-stat-card rounded border border-base-200 bg-surface p-4">
+      <${tag}
+        href=${this.href || nothing}
+        target=${this.href && this.target ? this.target : nothing}
+        rel=${this.href && this.target === '_blank' ? 'noopener noreferrer' : nothing}
+        class="${window.__uiwc.prefix}-stat-card block rounded border border-base-200 bg-surface p-4 ${this.href ? 'transition-colors hover:border-base-300 hover:bg-base-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-900' : ''}">
         <div class="mb-3 flex items-center justify-between">
           ${this.icon
             ? html`<span class="flex h-9 w-9 items-center justify-center rounded-lg ${toneClass}"><uiwc-icon name=${this.icon} size="sm"></uiwc-icon></span>`
@@ -54,7 +64,7 @@ export class UiStatCard extends LitElement {
         </div>
         <div class="text-2xl font-semibold text-base-900">${this.value}</div>
         <div class="text-sm text-base-500">${this.label}</div>
-      </div>
+      </${tag}>
     `;
   }
 }

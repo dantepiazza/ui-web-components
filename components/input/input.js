@@ -29,6 +29,11 @@ export class UiInput extends LitElement {
     min: { type: String },
     max: { type: String },
     inputmode: { type: String },
+    maxlength: { type: String },
+    minlength: { type: String },
+    pattern: { type: String },
+    autocomplete: { type: String },
+    readonly: { type: Boolean, reflect: true },
   };
 
   createRenderRoot() {
@@ -52,6 +57,11 @@ export class UiInput extends LitElement {
     this.min = '';
     this.max = '';
     this.inputmode = '';
+    this.maxlength = '';
+    this.minlength = '';
+    this.pattern = '';
+    this.autocomplete = '';
+    this.readonly = false;
     this._id = `ui-input-${++idCounter}`;
   }
 
@@ -87,7 +97,7 @@ export class UiInput extends LitElement {
           <input
             id=${this._id}
             type=${this.type}
-            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 ${borderClass} ${this.icon && this.iconPosition === 'end' ? 'pr-8' : ''} ${this.icon && this.iconPosition !== 'end' ? 'pl-8' : ''}"
+            class="w-full rounded border bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 disabled:bg-base-50 disabled:opacity-60 read-only:bg-base-50 ${borderClass} ${this.icon && this.iconPosition === 'end' ? 'pr-8' : ''} ${this.icon && this.iconPosition !== 'end' ? 'pl-8' : ''}"
             name=${this.name || ''}
             .value=${this.value}
             placeholder=${this.placeholder || ''}
@@ -95,6 +105,11 @@ export class UiInput extends LitElement {
             min=${this.min || nothing}
             max=${this.max || nothing}
             inputmode=${this.inputmode || nothing}
+            maxlength=${this.maxlength || nothing}
+            minlength=${this.minlength || nothing}
+            pattern=${this.pattern || nothing}
+            autocomplete=${this.autocomplete || nothing}
+            ?readonly=${this.readonly}
             ?disabled=${this.disabled}
             ?required=${this.required}
             aria-invalid=${hasError}

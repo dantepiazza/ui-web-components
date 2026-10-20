@@ -695,6 +695,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       disabled: { type: Boolean, reflect: true },
       name: { type: String },
       clearOnSelect: { type: Boolean, attribute: "clear-on-select" },
+      remote: { type: Boolean },
       _query: { state: true },
       _open: { state: true },
       _activeIndex: { state: true }
@@ -709,6 +710,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.disabled = false;
       this.name = "";
       this.clearOnSelect = false;
+      this.remote = false;
       this._options = [];
       this._query = "";
       this._open = false;
@@ -739,14 +741,29 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
     get #filtered() {
       const q = this._query.trim().toLowerCase();
-      if (!q) return this._options;
+      if (!q || this.remote) return this._options;
       return this._options.filter((o5) => o5.label.toLowerCase().includes(q));
+    }
+    /** Opciones actuales como `[{ value, label }]`. Setearlas reemplaza la lista (búsqueda remota). */
+    get options() {
+      return this._options;
+    }
+    set options(list) {
+      this._options = (list || []).map((o5) => ({ value: String(o5.value ?? o5.label), label: String(o5.label ?? o5.value) }));
+      this.requestUpdate();
     }
     #handleInput(e4) {
       this._query = e4.target.value;
       this._open = true;
       this._activeIndex = -1;
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: this._query } }));
+      if (this.remote) {
+        const query = this._query;
+        const resolve = (items) => {
+          if (query === this._query) this.options = items;
+        };
+        this.dispatchEvent(new CustomEvent("ui-search", { bubbles: true, composed: true, detail: { query, resolve } }));
+      }
     }
     #select(option) {
       this.value = option.value;

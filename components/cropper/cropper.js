@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 
 window.__uiwc = window.__uiwc || { prefix: 'ui' };
 
@@ -13,6 +13,7 @@ export class UiCropper extends LitElement {
   static properties = {
     aspectRatio: { type: Number, attribute: 'aspect-ratio' },
     outputSize: { type: Number, attribute: 'output-size' },
+    src: { type: String },
     _imgSrc: { state: true },
     _zoom: { state: true },
     _offsetX: { state: true },
@@ -27,11 +28,21 @@ export class UiCropper extends LitElement {
     super();
     this.aspectRatio = 1;
     this.outputSize = 400;
+    this.src = '';
     this._imgSrc = '';
     this._zoom = 1;
     this._offsetX = 0;
     this._offsetY = 0;
     this._dragging = false;
+  }
+
+  willUpdate(changed) {
+    if (changed.has('src') && this.src) {
+      this._imgSrc = this.src;
+      this._zoom = 1;
+      this._offsetX = 0;
+      this._offsetY = 0;
+    }
   }
 
   #handleFile(e) {
@@ -136,6 +147,7 @@ export class UiCropper extends LitElement {
                 <img
                   class="ui-cropper-img absolute left-1/2 top-1/2 max-w-none select-none"
                   src=${this._imgSrc}
+                  crossorigin=${this.src && this._imgSrc === this.src ? 'anonymous' : nothing}
                   style="transform:translate(-50%,-50%) translate(${this._offsetX}px,${this._offsetY}px) scale(${this._zoom});width:100%"
                   draggable="false"
                   alt="Imagen a recortar"
