@@ -1,7 +1,7 @@
 {
  "generatedFrom": {
   "library": "ui-web-components",
-  "version": "0.0.3"
+  "version": "0.0.4"
  },
  "count": 120,
  "globalAttributes": {
@@ -166,7 +166,7 @@
    "category": "Formularios",
    "label": "AutoComplete",
    "docPage": "components/autocomplete/autocomplete.html",
-   "summary": "<ui-autocomplete placeholder=\"Buscar país...\"> with <ui-option value=\"ar\">Argentina</ui-option> children — text input that filters the option list as you type (client-side substring match). Options are parsed into a plain array at connect time, so filtering re",
+   "summary": "<ui-autocomplete placeholder=\"Buscar país...\"> with <ui-option value=\"ar\">Argentina</ui-option>\r children — text input that filters the option list as you type (client-side substring\r match). Options are parsed into a plain array at connect time, so filtering ",
    "attrs": {
     "clear-on-select": {
      "sources": [
@@ -797,7 +797,7 @@
    "category": "Datos y medios",
    "label": "Calendar",
    "docPage": "components/calendar/calendar.html",
-   "summary": "<ui-calendar value=\"2026-09-04\"> — month grid, click a day to select. Also used internally by <ui-date-picker>.",
+   "summary": "<ui-calendar value=\"2026-09-04\"> — month grid, click a day to select. Also used\r internally by <ui-date-picker>.",
    "attrs": {
     "max": {
      "sources": [
@@ -3200,7 +3200,7 @@
    "category": "Datos y medios",
    "label": "Kanban",
    "docPage": "components/kanban/kanban.html",
-   "summary": "<ui-kanban> — board + the whole drag engine. Framework-agnostic by construction:   - **Delegation.** Every listener lives on the board (which a framework doesn't    replace); cards/columns are found at event time, never wired one by one, so    cards added/repl",
+   "summary": "Convierte un clon en HTML estático: cada custom element (tag con \"-\") pasa a\r <div>/<span> con las mismas clases, estilos y atributos, conservando su contenido\r ya renderizado. Sin esto, al insertar el clon los componentes Lit (light DOM) se\r vuelven a renderi",
    "attrs": {
     "card-id": {
      "sources": [
@@ -4956,7 +4956,7 @@
    "category": "Formularios",
    "label": "Rich Text Editor",
    "docPage": "components/rich-text-editor/rich-text-editor.html",
-   "summary": "<ui-rich-text-editor>initial &lt;b&gt;HTML&lt;/b&gt;</ui-rich-text-editor> — minimal WYSIWYG editor: a contenteditable region with a formatting toolbar built on document.execCommand. It's deprecated-but-still-broadly-supported and the simplest thing that works",
+   "summary": "<ui-rich-text-editor>initial &lt;b&gt;HTML&lt;/b&gt;</ui-rich-text-editor> — minimal\r WYSIWYG editor: a contenteditable region with a formatting toolbar built on\r document.execCommand. It's deprecated-but-still-broadly-supported and the simplest\r thing that wo",
    "attrs": {
     "name": {
      "sources": [
@@ -4979,6 +4979,22 @@
      "default": "Escribí acá...",
      "docType": "string",
      "desc": "Texto cuando el editor está vacío."
+    },
+    "variables": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "variables",
+     "type": "string",
+     "default": ""
+    },
+    "variables-label": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "variablesLabel",
+     "type": "string",
+     "default": "Variable"
     }
    },
    "events": {

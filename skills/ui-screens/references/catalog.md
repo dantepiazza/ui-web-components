@@ -1,6 +1,6 @@
 # Catálogo de componentes (generado — no editar a mano)
 
-Fuente: `ui-web-components@0.0.3` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
+Fuente: `ui-web-components@0.0.4` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
 
 Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x)` default · booleanos se escriben solos (`<ui-x disabled>`) · todos los self-styling aceptan `remove-class` (marcados ✂) · ⏺captura = lee su contenido UNA vez al conectarse (cambios posteriores del HTML interno no se reflejan) · ⧉<template> = el contenido va dentro de ese <template>.
 
@@ -179,7 +179,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 ## Formularios
 
 ### `<ui-autocomplete>`
-<ui-autocomplete placeholder="Buscar país..."> with <ui-option value="ar">Argentina</ui-option> children — text input that filters the option list as you type (client-side substring match). Options are parsed into a plain array at connect time, so filtering re
+<ui-autocomplete placeholder="Buscar país..."> with <ui-option value="ar">Argentina</ui-option> children — text input that filters the option list as you type (client-side substring match). Options are parsed into a plain array at connect time, so filtering 
 - `clear-on-select` (bool) (=false)
 - `disabled` (bool) (=false)
 - `name`
@@ -359,9 +359,11 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-radio-group-change` { value }
 
 ### `<ui-rich-text-editor>` ⏺captura
-<ui-rich-text-editor>initial &lt;b&gt;HTML&lt;/b&gt;</ui-rich-text-editor> — minimal WYSIWYG editor: a contenteditable region with a formatting toolbar built on document.execCommand. It's deprecated-but-still-broadly-supported and the simplest thing that works
+<ui-rich-text-editor>initial &lt;b&gt;HTML&lt;/b&gt;</ui-rich-text-editor> — minimal WYSIWYG editor: a contenteditable region with a formatting toolbar built on document.execCommand. It's deprecated-but-still-broadly-supported and the simplest thing that wo
 - `name`
 - `placeholder` (=Escribí acá...)
+- `variables`
+- `variables-label` (=Variable)
 - eventos: `ui-input` Evento con { value } (el HTML actual) en cada tecleo.
 
 ### `<ui-select>` ⏺captura
@@ -591,7 +593,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 ## Datos y medios
 
 ### `<ui-calendar>`
-<ui-calendar value="2026-09-04"> — month grid, click a day to select. Also used internally by <ui-date-picker>.
+<ui-calendar value="2026-09-04"> — month grid, click a day to select. Also used internally by <ui-date-picker>.
 - `max`
 - `min`
 - `value`
@@ -627,7 +629,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-fm-select` { ids, items } · `ui-fm-open` { itemId, type, name, item } · `ui-fm-navigate` { path } · `ui-fm-view` { view } · `ui-fm-contextmenu` { itemId, ids, x, y } · `ui-fm-action` { value, ids, itemId } · `ui-fm-download` { ids, items } · `ui-fm-preview` { itemId, name, kind } · `ui-fm-expand` { path } · `ui-fm-delete-request` { ids } · `ui-fm-rename-request` { itemId }
 
 ### `<ui-kanban>` ✂
-<ui-kanban> — board + the whole drag engine. Framework-agnostic by construction:   - **Delegation.** Every listener lives on the board (which a framework doesn't    replace); cards/columns are found at event time, never wired one by one, so    cards added/repl
+Convierte un clon en HTML estático: cada custom element (tag con "-") pasa a <div>/<span> con las mismas clases, estilos y atributos, conservando su contenido ya renderizado. Sin esto, al insertar el clon los componentes Lit (light DOM) se vuelven a renderi
 - `controlled`
 - `readonly`
 - eventos: `ui-kanban-move` { cardId, card, fromColumnId, toColumnId, fromOrderedIds, toOrderedIds, index } · `ui-kanban-sort` { cardId, card, columnId, orderedIds, index } · `ui-kanban-card-click` { cardId, card }

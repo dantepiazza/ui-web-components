@@ -797,7 +797,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return this._labels;
     }
     #visibleOptions() {
-      return [...this.querySelectorAll(`-option`)].filter((o6) => o6.style.display !== "none");
+      return [...this.querySelectorAll(`${window.__uiwc.prefix}-option`)].filter((o6) => o6.style.display !== "none");
     }
     #activeOption() {
       const visible = this.#visibleOptions();
@@ -855,8 +855,16 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       });
       if (changed.has("_open") && this._open && this.searchable) this.querySelector("[data-search]")?.focus();
     }
+    /** Etiqueta de un valor desde el contenido original: las <ui-option> solo existen en el DOM con el panel abierto. */
     #labelFor(value) {
-      return this.querySelector(`ui-option[value="${value}"]`)?.textContent.trim() || value;
+      if (!this._labelMap) {
+        const template = document.createElement("template");
+        template.innerHTML = this._content || "";
+        this._labelMap = new Map(
+          [...template.content.querySelectorAll(`${window.__uiwc.prefix}-option`)].map((o6) => [o6.getAttribute("value") ?? o6.textContent.trim(), o6.textContent.trim()])
+        );
+      }
+      return this._labelMap.get(String(value)) || value;
     }
     render() {
       const isCount = this.display === "count";

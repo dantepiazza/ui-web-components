@@ -101,7 +101,7 @@ export class UiMultiselect extends LitElement {
   }
 
   #visibleOptions() {
-    return [...this.querySelectorAll(`-option`)].filter((o) => o.style.display !== 'none');
+    return [...this.querySelectorAll(`${window.__uiwc.prefix}-option`)].filter((o) => o.style.display !== 'none');
   }
 
   #activeOption() {
@@ -167,8 +167,16 @@ export class UiMultiselect extends LitElement {
     if (changed.has('_open') && this._open && this.searchable) this.querySelector('[data-search]')?.focus();
   }
 
+  /** Etiqueta de un valor desde el contenido original: las <ui-option> solo existen en el DOM con el panel abierto. */
   #labelFor(value) {
-    return this.querySelector(`ui-option[value="${value}"]`)?.textContent.trim() || value;
+    if (!this._labelMap) {
+      const template = document.createElement('template');
+      template.innerHTML = this._content || '';
+      this._labelMap = new Map(
+        [...template.content.querySelectorAll(`${window.__uiwc.prefix}-option`)].map((o) => [o.getAttribute('value') ?? o.textContent.trim(), o.textContent.trim()])
+      );
+    }
+    return this._labelMap.get(String(value)) || value;
   }
 
   render() {

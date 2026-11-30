@@ -4,11 +4,14 @@ window.__uiwc = window.__uiwc || { prefix: 'ui' };
 // mantiene el foco atrapado / top-layer / Escape-to-close nativos también para el
 // caso "drawer". En mobile SIEMPRE pasa a pantalla completa, sea cual sea `position`
 // — es la diferencia central con `<ui-dialog>`, que nunca cambia de forma.
+// Drawers: `max-h-full` pisa el max-height del UA del <dialog> (100% - 2em) y el
+// contenido (y su primer wrapper, típicamente un <form>) se estira a todo el alto,
+// así un footer al final de una card llega al borde inferior.
 const POSITION_CLASSES = {
   center:
     'rounded-md max-w-lg w-[90vw] max-md:fixed max-md:inset-0 max-md:m-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:max-w-none max-md:rounded-none',
-  left: 'fixed inset-y-0 left-0 right-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
-  right: 'fixed inset-y-0 right-0 left-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
+  left: 'fixed inset-y-0 left-0 right-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
+  right: 'fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
 };
 
 /**

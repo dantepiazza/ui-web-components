@@ -147,6 +147,17 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var CARD = "[data-uiwc-kanban-card]";
   var COL = "[data-uiwc-kanban-column]";
+  function freeze(node) {
+    [...node.children].forEach(freeze);
+    if (!node.tagName || !node.tagName.includes("-")) return node;
+    const inline = /^(UI|UIWC)-(ICON|BADGE|AVATAR|TEXT|TAG)$/.test(node.tagName);
+    const plain = document.createElement(inline ? "span" : "div");
+    if (inline) plain.style.display = "inline-flex";
+    [...node.attributes].forEach((a) => plain.setAttribute(a.name, a.value));
+    while (node.firstChild) plain.appendChild(node.firstChild);
+    node.replaceWith?.(plain);
+    return plain;
+  }
   var INTERACTIVE = "a[href],button,input,select,textarea,label,[contenteditable],[data-no-drag]";
   var MOUSE_THRESHOLD = 5;
   var TOUCH_HOLD_MS = 220;
@@ -277,7 +288,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       const rect = d.card.getBoundingClientRect();
       d.offsetX = d.startX - rect.left;
       d.offsetY = d.startY - rect.top;
-      const ghost = d.card.cloneNode(true);
+      const ghost = freeze(d.card.cloneNode(true));
       ghost.removeAttribute("id");
       ghost.removeAttribute("card-id");
       ghost.removeAttribute("tabindex");

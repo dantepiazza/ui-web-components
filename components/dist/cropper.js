@@ -798,7 +798,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return b2`
       <div class="${window.__uiwc.prefix}-cropper flex flex-col gap-3" style="width:16rem">
         <div
-          class="ui-cropper-frame relative overflow-hidden rounded bg-base-900 touch-none"
+          class="ui-cropper-frame relative overflow-hidden rounded border border-base-200 bg-base-50 touch-none"
           style="aspect-ratio:${this.aspectRatio};cursor:${this._imgSrc ? this._dragging ? "grabbing" : "grab" : "default"}"
           @wheel=${this._imgSrc ? this.#handleWheel : null}
           @pointerdown=${this._imgSrc ? this.#handlePointerDown : null}

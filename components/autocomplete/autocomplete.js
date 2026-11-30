@@ -22,6 +22,7 @@ export class UiAutocomplete extends LitElement {
     _query: { state: true },
     _open: { state: true },
     _activeIndex: { state: true },
+    _loading: { state: true },
   };
 
   createRenderRoot() {
@@ -40,6 +41,7 @@ export class UiAutocomplete extends LitElement {
     this._query = '';
     this._open = false;
     this._activeIndex = -1;
+    this._loading = false;
     this._id = `ui-autocomplete-${++idCounter}`;
     this._onDocClick = (e) => {
       if (!this.contains(e.target)) this._open = false;
@@ -90,8 +92,15 @@ export class UiAutocomplete extends LitElement {
     this.dispatchEvent(new CustomEvent('ui-input', { bubbles: true, composed: true, detail: { value: this._query } }));
     if (this.remote) {
       const query = this._query;
+      if (!query.trim()) {
+        this._loading = false;
+        return;
+      }
+      this._loading = true;
       const resolve = (items) => {
-        if (query === this._query) this.options = items;
+        if (query !== this._query) return;
+        this._loading = false;
+        this.options = items;
       };
       this.dispatchEvent(new CustomEvent('ui-search', { bubbles: true, composed: true, detail: { query, resolve } }));
     }
@@ -134,7 +143,7 @@ export class UiAutocomplete extends LitElement {
           role="combobox"
           aria-expanded=${this._open}
           aria-autocomplete="list"
-          class="w-full rounded border border-base-300 bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 focus:ring-brand-900 focus:border-brand-900 disabled:bg-base-50 disabled:opacity-60"
+          class="w-full rounded border ${this.remote ? 'pr-9' : ''} border-base-300 bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 focus:ring-brand-900 focus:border-brand-900 disabled:bg-base-50 disabled:opacity-60"
           placeholder=${this.placeholder}
           .value=${this._query}
           ?disabled=${this.disabled}
@@ -142,6 +151,9 @@ export class UiAutocomplete extends LitElement {
           @focus=${() => (this._open = true)}
           @keydown=${this.#handleKeydown}
         />
+        ${this._loading
+          ? html`<span class="pointer-events-none absolute right-3 top-1/2 -mt-2 size-4 animate-spin rounded-full border-2 border-base-300 border-t-brand-900" role="status" aria-label="Buscando"></span>`
+          : ''}
         ${this._open && results.length
           ? html`
               <div class="absolute z-10 mt-1 w-full max-h-60 overflow-y-auto rounded border border-base-200 bg-surface py-1 shadow-lg" role="listbox">

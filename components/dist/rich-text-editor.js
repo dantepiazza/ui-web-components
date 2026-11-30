@@ -729,7 +729,10 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     static properties = {
       placeholder: { type: String },
       name: { type: String },
-      _html: { state: true }
+      variables: { type: String },
+      variablesLabel: { type: String, attribute: "variables-label" },
+      _html: { state: true },
+      _varsOpen: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -739,9 +742,43 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.placeholder = "Escrib\xED ac\xE1...";
       this.name = "";
       this._html = "";
+      this.variables = "";
+      this.variablesLabel = "Variable";
+      this._varsOpen = false;
+      this._onDocClick = (e6) => {
+        if (this._varsOpen && !e6.target.closest?.("[data-rte-vars]")) this._varsOpen = false;
+      };
+    }
+    disconnectedCallback() {
+      super.disconnectedCallback();
+      document.removeEventListener("click", this._onDocClick);
+    }
+    get #variableList() {
+      const raw = (this.variables || "").trim();
+      if (!raw) return [];
+      let list;
+      try {
+        list = JSON.parse(raw);
+      } catch {
+        list = raw.split(",").map((v2) => v2.trim()).filter(Boolean);
+      }
+      return (Array.isArray(list) ? list : []).map(
+        (v2) => typeof v2 === "string" ? { label: v2, value: v2 } : { label: String(v2.label ?? v2.value), value: String(v2.value ?? v2.label) }
+      );
+    }
+    #insertVariable(value) {
+      const editor = this.querySelector("[contenteditable]");
+      editor?.focus();
+      document.execCommand("insertText", false, value);
+      this._varsOpen = false;
+      if (editor) {
+        this._html = editor.innerHTML;
+        this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: editor.innerHTML } }));
+      }
     }
     connectedCallback() {
       super.connectedCallback();
+      document.addEventListener("click", this._onDocClick);
       if (this._content === void 0) {
         this._content = this.innerHTML.trim();
         this._html = this._content;
@@ -750,6 +787,13 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
     get value() {
       return this.querySelector("[contenteditable]")?.innerHTML ?? "";
+    }
+    /** Reemplaza el contenido (HTML) — p. ej. al elegir una plantilla. */
+    set value(html) {
+      this._content = html ?? "";
+      this._html = this._content;
+      const editor = this.querySelector("[contenteditable]");
+      if (editor) editor.innerHTML = this._content;
     }
     #exec(command, value) {
       if (command === "createLink") {
@@ -778,6 +822,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         <uiwc-icon name=${icon} size="sm"></uiwc-icon>
       </button>
     `;
+      const vars = this.#variableList;
       return b2`
       <div class="${window.__uiwc.prefix}-rich-text-editor rounded border border-base-300">
         ${this.name ? b2`<textarea hidden name=${this.name} .value=${this._html}></textarea>` : ""}
@@ -790,6 +835,35 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           ${toolbarBtn("list", "Lista numerada", "insertOrderedList")}
           <span class="mx-1 h-4 w-px bg-base-200"></span>
           ${toolbarBtn("link", "Insertar link", "createLink")}
+          ${vars.length ? b2`
+                <span class="mx-1 h-4 w-px bg-base-200"></span>
+                <div class="relative" data-rte-vars>
+                  <button
+                    type="button"
+                    class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-base-600 hover:bg-base-100 hover:text-base-900"
+                    @mousedown=${(e6) => e6.preventDefault()}
+                    @click=${() => this._varsOpen = !this._varsOpen}
+                    aria-haspopup="listbox"
+                    aria-expanded=${this._varsOpen}
+                  >
+                    <uiwc-icon name="plus" size="sm"></uiwc-icon>${this.variablesLabel}
+                  </button>
+                  ${this._varsOpen ? b2`
+                        <div class="absolute left-0 z-20 mt-1 max-h-60 min-w-[10rem] overflow-y-auto rounded border border-base-200 bg-surface py-1 shadow-lg" role="listbox">
+                          ${vars.map(
+        (v2) => b2`
+                              <div
+                                role="option"
+                                class="cursor-pointer px-3 py-1.5 text-sm text-base-900 hover:bg-base-50"
+                                @mousedown=${(e6) => e6.preventDefault()}
+                                @click=${() => this.#insertVariable(v2.value)}
+                              >${v2.label}</div>
+                            `
+      )}
+                        </div>
+                      ` : ""}
+                </div>
+              ` : ""}
         </div>
         <div
           contenteditable="true"

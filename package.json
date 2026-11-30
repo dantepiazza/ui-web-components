@@ -1,6 +1,6 @@
 {
   "name": "ui-web-components",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "main": "index.js",
   "scripts": {
     "build": "node scripts/build-components.mjs && npm run build:css && npm run skill:manifest",

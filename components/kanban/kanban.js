@@ -2,6 +2,24 @@ window.__uiwc = window.__uiwc || { prefix: 'ui' };
 
 const CARD = '[data-uiwc-kanban-card]';
 const COL = '[data-uiwc-kanban-column]';
+/**
+ * Convierte un clon en HTML estático: cada custom element (tag con "-") pasa a
+ * <div>/<span> con las mismas clases, estilos y atributos, conservando su contenido
+ * ya renderizado. Sin esto, al insertar el clon los componentes Lit (light DOM) se
+ * vuelven a renderizar encima de lo clonado y se ven íconos/botones duplicados.
+ */
+function freeze(node) {
+  [...node.children].forEach(freeze);
+  if (!node.tagName || !node.tagName.includes('-')) return node;
+  const inline = /^(UI|UIWC)-(ICON|BADGE|AVATAR|TEXT|TAG)$/.test(node.tagName);
+  const plain = document.createElement(inline ? 'span' : 'div');
+  if (inline) plain.style.display = 'inline-flex';
+  [...node.attributes].forEach((a) => plain.setAttribute(a.name, a.value));
+  while (node.firstChild) plain.appendChild(node.firstChild);
+  node.replaceWith?.(plain);
+  return plain;
+}
+
 const INTERACTIVE = 'a[href],button,input,select,textarea,label,[contenteditable],[data-no-drag]';
 const MOUSE_THRESHOLD = 5;
 const TOUCH_HOLD_MS = 220;
@@ -176,7 +194,7 @@ export class UiKanban extends HTMLElement {
     const rect = d.card.getBoundingClientRect();
     d.offsetX = d.startX - rect.left;
     d.offsetY = d.startY - rect.top;
-    const ghost = d.card.cloneNode(true);
+    const ghost = freeze(d.card.cloneNode(true));
     ghost.removeAttribute('id');
     ghost.removeAttribute('card-id');
     ghost.removeAttribute('tabindex');

@@ -980,7 +980,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       remote: { type: Boolean },
       _query: { state: true },
       _open: { state: true },
-      _activeIndex: { state: true }
+      _activeIndex: { state: true },
+      _loading: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -997,6 +998,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this._query = "";
       this._open = false;
       this._activeIndex = -1;
+      this._loading = false;
       this._id = `ui-autocomplete-${++idCounter2}`;
       this._onDocClick = (e6) => {
         if (!this.contains(e6.target)) this._open = false;
@@ -1041,8 +1043,15 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: this._query } }));
       if (this.remote) {
         const query = this._query;
+        if (!query.trim()) {
+          this._loading = false;
+          return;
+        }
+        this._loading = true;
         const resolve = (items) => {
-          if (query === this._query) this.options = items;
+          if (query !== this._query) return;
+          this._loading = false;
+          this.options = items;
         };
         this.dispatchEvent(new CustomEvent("ui-search", { bubbles: true, composed: true, detail: { query, resolve } }));
       }
@@ -1081,7 +1090,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           role="combobox"
           aria-expanded=${this._open}
           aria-autocomplete="list"
-          class="w-full rounded border border-base-300 bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 focus:ring-brand-900 focus:border-brand-900 disabled:bg-base-50 disabled:opacity-60"
+          class="w-full rounded border ${this.remote ? "pr-9" : ""} border-base-300 bg-surface px-3 py-2 text-sm text-base-900 placeholder:text-base-400 focus:outline-none focus:ring-2 focus:ring-brand-900 focus:border-brand-900 disabled:bg-base-50 disabled:opacity-60"
           placeholder=${this.placeholder}
           .value=${this._query}
           ?disabled=${this.disabled}
@@ -1089,6 +1098,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           @focus=${() => this._open = true}
           @keydown=${this.#handleKeydown}
         />
+        ${this._loading ? b2`<span class="pointer-events-none absolute right-3 top-1/2 -mt-2 size-4 animate-spin rounded-full border-2 border-base-300 border-t-brand-900" role="status" aria-label="Buscando"></span>` : ""}
         ${this._open && results.length ? b2`
               <div class="absolute z-10 mt-1 w-full max-h-60 overflow-y-auto rounded border border-base-200 bg-surface py-1 shadow-lg" role="listbox">
                 ${results.map(
@@ -1625,6 +1635,16 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     #isDisabled(iso) {
       return this.min && iso < this.min || this.max && iso > this.max;
     }
+    /** Años del selector: acotados por min/max si existen; si no, 100 años atrás y 10 adelante (cubre fechas de nacimiento). */
+    #years() {
+      const now = (/* @__PURE__ */ new Date()).getFullYear();
+      const from = this.min ? Number(this.min.slice(0, 4)) : now - 100;
+      const to = this.max ? Number(this.max.slice(0, 4)) : now + 10;
+      const years = [];
+      for (let y3 = to; y3 >= from; y3--) years.push(y3);
+      if (!years.includes(this._viewYear)) years.push(this._viewYear);
+      return years.sort((a4, b3) => b3 - a4);
+    }
     render() {
       const first = new Date(this._viewYear, this._viewMonth, 1);
       const startOffset = (first.getDay() + 6) % 7;
@@ -1639,7 +1659,24 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           <button type="button" class="rounded p-1 text-base-500 hover:bg-base-50" aria-label="Mes anterior" @click=${() => this.#changeMonth(-1)}>
             <uiwc-icon name="chevron-down" size="sm" style="transform:rotate(90deg)"></uiwc-icon>
           </button>
-          <span class="text-sm font-medium text-base-900 capitalize">${MONTHS[this._viewMonth]} ${this._viewYear}</span>
+          <div class="flex items-center gap-1">
+            <select
+              class="rounded border-0 bg-transparent py-0.5 pl-1 pr-6 text-sm font-medium capitalize text-base-900 hover:bg-base-50 focus:outline-none focus:ring-2 focus:ring-brand-900"
+              aria-label="Mes"
+              .value=${String(this._viewMonth)}
+              @change=${(e6) => this._viewMonth = Number(e6.target.value)}
+            >
+              ${MONTHS.map((m2, i7) => b2`<option value=${i7} ?selected=${i7 === this._viewMonth}>${m2}</option>`)}
+            </select>
+            <select
+              class="rounded border-0 bg-transparent py-0.5 pl-1 pr-6 text-sm font-medium text-base-900 hover:bg-base-50 focus:outline-none focus:ring-2 focus:ring-brand-900"
+              aria-label="Año"
+              .value=${String(this._viewYear)}
+              @change=${(e6) => this._viewYear = Number(e6.target.value)}
+            >
+              ${this.#years().map((y3) => b2`<option value=${y3} ?selected=${y3 === this._viewYear}>${y3}</option>`)}
+            </select>
+          </div>
           <button type="button" class="rounded p-1 text-base-500 hover:bg-base-50" aria-label="Mes siguiente" @click=${() => this.#changeMonth(1)}>
             <uiwc-icon name="chevron-down" size="sm" style="transform:rotate(-90deg)"></uiwc-icon>
           </button>
@@ -2524,7 +2561,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return b2`
       <div class="${window.__uiwc.prefix}-cropper flex flex-col gap-3" style="width:16rem">
         <div
-          class="ui-cropper-frame relative overflow-hidden rounded bg-base-900 touch-none"
+          class="ui-cropper-frame relative overflow-hidden rounded border border-base-200 bg-base-50 touch-none"
           style="aspect-ratio:${this.aspectRatio};cursor:${this._imgSrc ? this._dragging ? "grabbing" : "grab" : "default"}"
           @wheel=${this._imgSrc ? this.#handleWheel : null}
           @pointerdown=${this._imgSrc ? this.#handlePointerDown : null}
@@ -4997,6 +5034,17 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var CARD = "[data-uiwc-kanban-card]";
   var COL = "[data-uiwc-kanban-column]";
+  function freeze(node) {
+    [...node.children].forEach(freeze);
+    if (!node.tagName || !node.tagName.includes("-")) return node;
+    const inline2 = /^(UI|UIWC)-(ICON|BADGE|AVATAR|TEXT|TAG)$/.test(node.tagName);
+    const plain = document.createElement(inline2 ? "span" : "div");
+    if (inline2) plain.style.display = "inline-flex";
+    [...node.attributes].forEach((a4) => plain.setAttribute(a4.name, a4.value));
+    while (node.firstChild) plain.appendChild(node.firstChild);
+    node.replaceWith?.(plain);
+    return plain;
+  }
   var INTERACTIVE = "a[href],button,input,select,textarea,label,[contenteditable],[data-no-drag]";
   var MOUSE_THRESHOLD = 5;
   var TOUCH_HOLD_MS = 220;
@@ -5127,7 +5175,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       const rect = d3.card.getBoundingClientRect();
       d3.offsetX = d3.startX - rect.left;
       d3.offsetY = d3.startY - rect.top;
-      const ghost = d3.card.cloneNode(true);
+      const ghost = freeze(d3.card.cloneNode(true));
       ghost.removeAttribute("id");
       ghost.removeAttribute("card-id");
       ghost.removeAttribute("tabindex");
@@ -5989,8 +6037,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
   window.__uiwc = window.__uiwc || { prefix: "ui" };
   var POSITION_CLASSES = {
     center: "rounded-md max-w-lg w-[90vw] max-md:fixed max-md:inset-0 max-md:m-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:max-w-none max-md:rounded-none",
-    left: "fixed inset-y-0 left-0 right-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none",
-    right: "fixed inset-y-0 right-0 left-auto m-0 h-full w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none"
+    left: "fixed inset-y-0 left-0 right-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none",
+    right: "fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none"
   };
   var UiModal = class extends HTMLElement {
     static get observedAttributes() {
@@ -6111,7 +6159,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       return this._labels;
     }
     #visibleOptions() {
-      return [...this.querySelectorAll(`-option`)].filter((o7) => o7.style.display !== "none");
+      return [...this.querySelectorAll(`${window.__uiwc.prefix}-option`)].filter((o7) => o7.style.display !== "none");
     }
     #activeOption() {
       const visible = this.#visibleOptions();
@@ -6169,8 +6217,16 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       });
       if (changed.has("_open") && this._open && this.searchable) this.querySelector("[data-search]")?.focus();
     }
+    /** Etiqueta de un valor desde el contenido original: las <ui-option> solo existen en el DOM con el panel abierto. */
     #labelFor(value) {
-      return this.querySelector(`ui-option[value="${value}"]`)?.textContent.trim() || value;
+      if (!this._labelMap) {
+        const template = document.createElement("template");
+        template.innerHTML = this._content || "";
+        this._labelMap = new Map(
+          [...template.content.querySelectorAll(`${window.__uiwc.prefix}-option`)].map((o7) => [o7.getAttribute("value") ?? o7.textContent.trim(), o7.textContent.trim()])
+        );
+      }
+      return this._labelMap.get(String(value)) || value;
     }
     render() {
       const isCount = this.display === "count";
@@ -7469,7 +7525,10 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     static properties = {
       placeholder: { type: String },
       name: { type: String },
-      _html: { state: true }
+      variables: { type: String },
+      variablesLabel: { type: String, attribute: "variables-label" },
+      _html: { state: true },
+      _varsOpen: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -7479,9 +7538,43 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.placeholder = "Escrib\xED ac\xE1...";
       this.name = "";
       this._html = "";
+      this.variables = "";
+      this.variablesLabel = "Variable";
+      this._varsOpen = false;
+      this._onDocClick = (e6) => {
+        if (this._varsOpen && !e6.target.closest?.("[data-rte-vars]")) this._varsOpen = false;
+      };
+    }
+    disconnectedCallback() {
+      super.disconnectedCallback();
+      document.removeEventListener("click", this._onDocClick);
+    }
+    get #variableList() {
+      const raw = (this.variables || "").trim();
+      if (!raw) return [];
+      let list;
+      try {
+        list = JSON.parse(raw);
+      } catch {
+        list = raw.split(",").map((v2) => v2.trim()).filter(Boolean);
+      }
+      return (Array.isArray(list) ? list : []).map(
+        (v2) => typeof v2 === "string" ? { label: v2, value: v2 } : { label: String(v2.label ?? v2.value), value: String(v2.value ?? v2.label) }
+      );
+    }
+    #insertVariable(value) {
+      const editor = this.querySelector("[contenteditable]");
+      editor?.focus();
+      document.execCommand("insertText", false, value);
+      this._varsOpen = false;
+      if (editor) {
+        this._html = editor.innerHTML;
+        this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { value: editor.innerHTML } }));
+      }
     }
     connectedCallback() {
       super.connectedCallback();
+      document.addEventListener("click", this._onDocClick);
       if (this._content === void 0) {
         this._content = this.innerHTML.trim();
         this._html = this._content;
@@ -7490,6 +7583,13 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     }
     get value() {
       return this.querySelector("[contenteditable]")?.innerHTML ?? "";
+    }
+    /** Reemplaza el contenido (HTML) — p. ej. al elegir una plantilla. */
+    set value(html) {
+      this._content = html ?? "";
+      this._html = this._content;
+      const editor = this.querySelector("[contenteditable]");
+      if (editor) editor.innerHTML = this._content;
     }
     #exec(command, value) {
       if (command === "createLink") {
@@ -7518,6 +7618,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         <uiwc-icon name=${icon} size="sm"></uiwc-icon>
       </button>
     `;
+      const vars = this.#variableList;
       return b2`
       <div class="${window.__uiwc.prefix}-rich-text-editor rounded border border-base-300">
         ${this.name ? b2`<textarea hidden name=${this.name} .value=${this._html}></textarea>` : ""}
@@ -7530,6 +7631,35 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           ${toolbarBtn("list", "Lista numerada", "insertOrderedList")}
           <span class="mx-1 h-4 w-px bg-base-200"></span>
           ${toolbarBtn("link", "Insertar link", "createLink")}
+          ${vars.length ? b2`
+                <span class="mx-1 h-4 w-px bg-base-200"></span>
+                <div class="relative" data-rte-vars>
+                  <button
+                    type="button"
+                    class="flex items-center gap-1 rounded px-2 py-1 text-xs font-medium text-base-600 hover:bg-base-100 hover:text-base-900"
+                    @mousedown=${(e6) => e6.preventDefault()}
+                    @click=${() => this._varsOpen = !this._varsOpen}
+                    aria-haspopup="listbox"
+                    aria-expanded=${this._varsOpen}
+                  >
+                    <uiwc-icon name="plus" size="sm"></uiwc-icon>${this.variablesLabel}
+                  </button>
+                  ${this._varsOpen ? b2`
+                        <div class="absolute left-0 z-20 mt-1 max-h-60 min-w-[10rem] overflow-y-auto rounded border border-base-200 bg-surface py-1 shadow-lg" role="listbox">
+                          ${vars.map(
+        (v2) => b2`
+                              <div
+                                role="option"
+                                class="cursor-pointer px-3 py-1.5 text-sm text-base-900 hover:bg-base-50"
+                                @mousedown=${(e6) => e6.preventDefault()}
+                                @click=${() => this.#insertVariable(v2.value)}
+                              >${v2.label}</div>
+                            `
+      )}
+                        </div>
+                      ` : ""}
+                </div>
+              ` : ""}
         </div>
         <div
           contenteditable="true"

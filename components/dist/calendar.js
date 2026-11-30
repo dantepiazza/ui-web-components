@@ -732,6 +732,16 @@ window.__uiwc.register = window.__uiwc.register || (function () {
     #isDisabled(iso) {
       return this.min && iso < this.min || this.max && iso > this.max;
     }
+    /** Años del selector: acotados por min/max si existen; si no, 100 años atrás y 10 adelante (cubre fechas de nacimiento). */
+    #years() {
+      const now = (/* @__PURE__ */ new Date()).getFullYear();
+      const from = this.min ? Number(this.min.slice(0, 4)) : now - 100;
+      const to = this.max ? Number(this.max.slice(0, 4)) : now + 10;
+      const years = [];
+      for (let y3 = to; y3 >= from; y3--) years.push(y3);
+      if (!years.includes(this._viewYear)) years.push(this._viewYear);
+      return years.sort((a3, b3) => b3 - a3);
+    }
     render() {
       const first = new Date(this._viewYear, this._viewMonth, 1);
       const startOffset = (first.getDay() + 6) % 7;
@@ -746,7 +756,24 @@ window.__uiwc.register = window.__uiwc.register || (function () {
           <button type="button" class="rounded p-1 text-base-500 hover:bg-base-50" aria-label="Mes anterior" @click=${() => this.#changeMonth(-1)}>
             <uiwc-icon name="chevron-down" size="sm" style="transform:rotate(90deg)"></uiwc-icon>
           </button>
-          <span class="text-sm font-medium text-base-900 capitalize">${MONTHS[this._viewMonth]} ${this._viewYear}</span>
+          <div class="flex items-center gap-1">
+            <select
+              class="rounded border-0 bg-transparent py-0.5 pl-1 pr-6 text-sm font-medium capitalize text-base-900 hover:bg-base-50 focus:outline-none focus:ring-2 focus:ring-brand-900"
+              aria-label="Mes"
+              .value=${String(this._viewMonth)}
+              @change=${(e4) => this._viewMonth = Number(e4.target.value)}
+            >
+              ${MONTHS.map((m2, i5) => b2`<option value=${i5} ?selected=${i5 === this._viewMonth}>${m2}</option>`)}
+            </select>
+            <select
+              class="rounded border-0 bg-transparent py-0.5 pl-1 pr-6 text-sm font-medium text-base-900 hover:bg-base-50 focus:outline-none focus:ring-2 focus:ring-brand-900"
+              aria-label="Año"
+              .value=${String(this._viewYear)}
+              @change=${(e4) => this._viewYear = Number(e4.target.value)}
+            >
+              ${this.#years().map((y3) => b2`<option value=${y3} ?selected=${y3 === this._viewYear}>${y3}</option>`)}
+            </select>
+          </div>
           <button type="button" class="rounded p-1 text-base-500 hover:bg-base-50" aria-label="Mes siguiente" @click=${() => this.#changeMonth(1)}>
             <uiwc-icon name="chevron-down" size="sm" style="transform:rotate(-90deg)"></uiwc-icon>
           </button>
