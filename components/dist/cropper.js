@@ -692,10 +692,17 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       aspectRatio: { type: Number, attribute: "aspect-ratio" },
       outputSize: { type: Number, attribute: "output-size" },
       src: { type: String },
+      name: { type: String },
+      removeName: { type: String, attribute: "remove-name" },
       _imgSrc: { state: true },
       _zoom: { state: true },
       _offsetX: { state: true },
-      _offsetY: { state: true }
+      _offsetY: { state: true },
+      _locked: { state: true },
+      _dataURL: { state: true },
+      _removed: { state: true },
+      _nat: { state: true },
+      _frame: { state: true }
     };
     createRenderRoot() {
       return this;
@@ -705,19 +712,54 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.aspectRatio = 1;
       this.outputSize = 400;
       this.src = "";
+      this.name = "";
+      this.removeName = "";
       this._imgSrc = "";
       this._zoom = 1;
       this._offsetX = 0;
       this._offsetY = 0;
+      this._locked = false;
+      this._dataURL = "";
+      this._removed = false;
+      this._nat = null;
+      this._frame = null;
       this._dragging = false;
+    }
+    connectedCallback() {
+      super.connectedCallback();
+      this._ro = new ResizeObserver(() => this.#measure());
+    }
+    disconnectedCallback() {
+      this._ro?.disconnect();
+      super.disconnectedCallback();
+    }
+    firstUpdated() {
+      const frame = this.querySelector(".ui-cropper-frame");
+      if (frame) this._ro.observe(frame);
+      this.#measure();
+    }
+    #measure() {
+      const frame = this.querySelector(".ui-cropper-frame");
+      if (!frame) return;
+      const r4 = frame.getBoundingClientRect();
+      if (r4.width && (!this._frame || this._frame.w !== r4.width || this._frame.h !== r4.height)) {
+        this._frame = { w: r4.width, h: r4.height };
+      }
     }
     willUpdate(changed) {
       if (changed.has("src") && this.src) {
         this._imgSrc = this.src;
-        this._zoom = 1;
-        this._offsetX = 0;
-        this._offsetY = 0;
+        this._locked = true;
+        this._removed = false;
+        this._dataURL = "";
+        this.#reset();
       }
+    }
+    #reset() {
+      this._zoom = 1;
+      this._offsetX = 0;
+      this._offsetY = 0;
+      this._nat = null;
     }
     #handleFile(e4) {
       const file = e4.target.files?.[0];
@@ -725,16 +767,43 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       const reader = new FileReader();
       reader.onload = () => {
         this._imgSrc = reader.result;
-        this._zoom = 1;
-        this._offsetX = 0;
-        this._offsetY = 0;
+        this._locked = false;
+        this._dataURL = "";
+        this.#reset();
       };
       reader.readAsDataURL(file);
+      e4.target.value = "";
+    }
+    #clear() {
+      const hadSrc = !!this.src;
+      this._imgSrc = "";
+      this._locked = false;
+      this._dataURL = "";
+      this._removed = hadSrc;
+      this.#reset();
+      this.dispatchEvent(new CustomEvent("ui-cropper-clear", { bubbles: true, composed: true }));
+    }
+    /** Escala base: la imagen cubre el marco a zoom 1. */
+    get #cover() {
+      if (!this._nat || !this._frame) return 1;
+      return Math.max(this._frame.w / this._nat.w, this._frame.h / this._nat.h);
+    }
+    #clamp() {
+      if (!this._nat || !this._frame) return;
+      const s4 = this.#cover * this._zoom;
+      const maxX = Math.max(0, (this._nat.w * s4 - this._frame.w) / 2);
+      const maxY = Math.max(0, (this._nat.h * s4 - this._frame.h) / 2);
+      this._offsetX = Math.max(-maxX, Math.min(maxX, this._offsetX));
+      this._offsetY = Math.max(-maxY, Math.min(maxY, this._offsetY));
+    }
+    #setZoom(z2) {
+      this._zoom = Math.max(1, Math.min(4, z2));
+      this.#clamp();
+      this.#emitChange();
     }
     #handleWheel(e4) {
       e4.preventDefault();
-      this._zoom = Math.max(1, Math.min(4, this._zoom - e4.deltaY * 1e-3));
-      this.#emitChange();
+      this.#setZoom(this._zoom - e4.deltaY * 1e-3);
     }
     #handlePointerDown(e4) {
       this._dragging = true;
@@ -748,6 +817,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this._offsetY += e4.clientY - this._lastY;
       this._lastX = e4.clientX;
       this._lastY = e4.clientY;
+      this.#clamp();
       this.#emitChange();
     }
     #handlePointerUp() {
@@ -762,73 +832,67 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         })
       );
     }
-    /** Renders the current crop onto an offscreen canvas and returns a data: URL (PNG). */
+    /** Renders the current crop onto an offscreen canvas and returns a data: URL (PNG). Cálculo matemático, no depende del DOM. */
     getCroppedDataURL() {
       const img = this.querySelector(".ui-cropper-img");
-      const frame = this.querySelector(".ui-cropper-frame");
-      if (!img || !frame || !this._imgSrc) return null;
-      const frameRect = frame.getBoundingClientRect();
-      const imgRect = img.getBoundingClientRect();
+      if (!img || !this._imgSrc || !this._nat || !this._frame) return null;
+      const s4 = this.#cover * this._zoom;
+      const fw = this._frame.w;
+      const fh = this._frame.h;
+      const sx = this._nat.w / 2 - (fw / 2 + this._offsetX) / s4;
+      const sy = this._nat.h / 2 - (fh / 2 + this._offsetY) / s4;
       const canvas = document.createElement("canvas");
       canvas.width = this.outputSize;
-      canvas.height = this.outputSize / this.aspectRatio;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(
-        img,
-        0,
-        0,
-        img.naturalWidth,
-        img.naturalHeight,
-        (frameRect.left - imgRect.left) * (img.naturalWidth / imgRect.width),
-        (frameRect.top - imgRect.top) * (img.naturalHeight / imgRect.height),
-        frameRect.width * (img.naturalWidth / imgRect.width),
-        frameRect.height * (img.naturalHeight / imgRect.height),
-        0,
-        0,
-        canvas.width,
-        canvas.height
-      );
+      canvas.height = Math.round(this.outputSize / this.aspectRatio);
+      canvas.getContext("2d").drawImage(img, sx, sy, fw / s4, fh / s4, 0, 0, canvas.width, canvas.height);
       return canvas.toDataURL("image/png");
     }
     #handleApply() {
-      const dataURL = this.getCroppedDataURL();
+      if (this._locked || !this._imgSrc) return;
+      let dataURL = null;
+      try {
+        dataURL = this.getCroppedDataURL();
+      } catch (err) {
+        console.error("ui-cropper: no se pudo recortar la imagen", err);
+      }
+      if (!dataURL) return;
+      this._dataURL = dataURL;
+      this._locked = true;
       this.dispatchEvent(new CustomEvent("ui-cropper-apply", { bubbles: true, composed: true, detail: { dataURL } }));
     }
     render() {
+      const hasImg = !!this._imgSrc;
+      const editing = hasImg && !this._locked;
+      const s4 = this.#cover * this._zoom;
+      const imgStyle = this._nat ? `width:${this._nat.w * s4}px;height:${this._nat.h * s4}px;transform:translate(-50%,-50%) translate(${this._offsetX}px,${this._offsetY}px)` : "visibility:hidden;max-width:100%";
+      if (!this._fileId) this._fileId = `ui-cropper-file-${Math.random().toString(36).slice(2)}`;
+      const btn = "absolute bottom-2 right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-surface text-base-700 shadow hover:bg-base-50";
       return b2`
       <div class="${window.__uiwc.prefix}-cropper flex flex-col gap-3" style="width:16rem">
         <div
           class="ui-cropper-frame relative overflow-hidden rounded border border-base-200 bg-base-50 touch-none"
-          style="aspect-ratio:${this.aspectRatio};cursor:${this._imgSrc ? this._dragging ? "grabbing" : "grab" : "default"}"
-          @wheel=${this._imgSrc ? this.#handleWheel : null}
-          @pointerdown=${this._imgSrc ? this.#handlePointerDown : null}
-          @pointermove=${this._imgSrc ? this.#handlePointerMove : null}
-          @pointerup=${this._imgSrc ? this.#handlePointerUp : null}
+          style="aspect-ratio:${this.aspectRatio};cursor:${editing ? this._dragging ? "grabbing" : "grab" : "default"}"
+          @wheel=${editing ? this.#handleWheel : null}
+          @pointerdown=${editing ? this.#handlePointerDown : null}
+          @pointermove=${editing ? this.#handlePointerMove : null}
+          @pointerup=${editing ? this.#handlePointerUp : null}
         >
-          ${this._imgSrc ? b2`
+          ${hasImg ? b2`
                 <img
                   class="ui-cropper-img absolute left-1/2 top-1/2 max-w-none select-none"
                   src=${this._imgSrc}
                   crossorigin=${this.src && this._imgSrc === this.src ? "anonymous" : A}
-                  style="transform:translate(-50%,-50%) translate(${this._offsetX}px,${this._offsetY}px) scale(${this._zoom});width:100%"
+                  style=${imgStyle}
                   draggable="false"
                   alt="Imagen a recortar"
+                  @load=${(e4) => {
+        this._nat = { w: e4.target.naturalWidth, h: e4.target.naturalHeight };
+        this.#measure();
+      }}
                 />
               ` : ""}
-          <input
-            id="${this._id || (this._id = `ui-cropper-file-${Math.random().toString(36).slice(2)}`)}"
-            type="file"
-            accept="image/*"
-            class="sr-only"
-            @change=${this.#handleFile}
-          />
-          <label
-            for=${this._id}
-            class="absolute bottom-2 right-2 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-surface text-base-700 shadow hover:bg-base-50"
-            title="Elegir imagen"
-          >
-            <uiwc-icon name="upload" size="sm"></uiwc-icon>
-          </label>
+          <input id=${this._fileId} type="file" accept="image/*" class="sr-only" @change=${this.#handleFile} />
+          ${hasImg ? b2`<button type="button" class=${btn} title="Quitar imagen" @click=${this.#clear}><uiwc-icon name="x" size="sm"></uiwc-icon></button>` : b2`<label for=${this._fileId} class=${btn} title="Elegir imagen"><uiwc-icon name="upload" size="sm"></uiwc-icon></label>`}
         </div>
         <div class="flex items-center gap-2">
           <input
@@ -837,23 +901,22 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             max="4"
             step="0.01"
             .value=${String(this._zoom)}
-            class="flex-1 accent-base-900 disabled:opacity-40"
+            class="flex-1 accent-base-900 disabled:opacity-40 disabled:cursor-not-allowed"
             aria-label="Zoom"
-            ?disabled=${!this._imgSrc}
-            @input=${(e4) => {
-        this._zoom = Number(e4.target.value);
-        this.#emitChange();
-      }}
+            ?disabled=${!editing}
+            @input=${(e4) => this.#setZoom(Number(e4.target.value))}
           />
           <button
             type="button"
             class="shrink-0 rounded bg-base-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-base-800 disabled:opacity-40 disabled:pointer-events-none"
-            ?disabled=${!this._imgSrc}
+            ?disabled=${!editing}
             @click=${this.#handleApply}
           >
             Recortar
           </button>
         </div>
+        ${this.name && this._dataURL ? b2`<input type="hidden" name=${this.name} .value=${this._dataURL} />` : A}
+        ${this.removeName && this._removed && !this._dataURL ? b2`<input type="hidden" name=${this.removeName} value="1" />` : A}
       </div>
     `;
     }

@@ -10,8 +10,8 @@ window.__uiwc = window.__uiwc || { prefix: 'ui' };
 const POSITION_CLASSES = {
   center:
     'rounded-md max-w-lg w-[90vw] max-md:fixed max-md:inset-0 max-md:m-0 max-md:h-full max-md:max-h-full max-md:w-full max-md:max-w-none max-md:rounded-none',
-  left: 'fixed inset-y-0 left-0 right-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
-  right: 'fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>*>*]:flex-1 [&>*>*]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
+  left: 'fixed inset-y-0 left-0 right-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>form>ui-card]:flex-1 [&>form>ui-card]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
+  right: 'fixed inset-y-0 right-0 left-auto m-0 h-full max-h-full [&[open]]:flex [&[open]]:flex-col [&>*]:flex-1 [&>*]:min-h-0 [&>*]:flex [&>*]:flex-col [&>form>ui-card]:flex-1 [&>form>ui-card]:min-h-0 w-96 max-w-[90vw] rounded-none max-md:w-full max-md:max-w-none',
 };
 
 /**

@@ -1,7 +1,7 @@
 {
  "generatedFrom": {
   "library": "ui-web-components",
-  "version": "0.0.4"
+  "version": "0.0.6"
  },
  "count": 120,
  "globalAttributes": {
@@ -425,7 +425,7 @@
    "category": "Layout",
    "label": "Banner Card",
    "docPage": "components/banner-card/banner-card.html",
-   "summary": "<ui-banner-card icon=\"zap\" heading=\"Probá el modo oscuro\" text=\"Se activa con un atributo, cero configuración\" button-label=\"Activar\" href=\"/settings/theme\"> — dark promo banner: icon badge, heading/text, and a button. Uses --ui-base-* (not a literal color), s",
+   "summary": "<ui-banner-card icon=\"zap\" heading=\"Probá el modo oscuro\" text=\"Se activa con un\r atributo, cero configuración\" button-label=\"Activar\" href=\"/settings/theme\"> —\r promo banner: icon badge, heading/text, and a button. Uses the --ui-brand-* scale\r (not a literal ",
    "attrs": {
     "button-label": {
      "sources": [
@@ -1487,7 +1487,7 @@
    "category": "Formularios",
    "label": "Cropper",
    "docPage": "components/cropper/cropper.html",
-   "summary": "<ui-cropper aspect-ratio=\"1\"> — pick an image via the upload button on the frame, then pan (drag) and zoom (wheel or the slider) it inside a fixed-aspect frame, and hit \"Recortar\" to apply. Emits ui-cropper-change on every pan/zoom, and ui-cropper-apply with {",
+   "summary": "<ui-cropper aspect-ratio=\"1\" name=\"image_data\" remove-name=\"remove_image\" src=\"...\">  Funcionamiento estándar:  1. Vacío: el botón de subir (abajo a la derecha del marco) abre el selector de archivos.",
    "attrs": {
     "aspect-ratio": {
      "sources": [
@@ -1500,6 +1500,17 @@
      "docType": "number",
      "desc": "Relación de aspecto del marco de recorte (1 = cuadrado, 1.78 ≈ 16:9)."
     },
+    "name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Crea un input hidden con el recorte (data URL PNG) al aplicar."
+    },
     "output-size": {
      "sources": [
       "properties",
@@ -1510,6 +1521,17 @@
      "default": "400",
      "docType": "number",
      "desc": "Ancho en px del canvas de salida."
+    },
+    "remove-name": {
+     "sources": [
+      "properties",
+      "docs"
+     ],
+     "prop": "removeName",
+     "type": "string",
+     "default": "",
+     "docType": "string",
+     "desc": "Crea un input hidden \"1\" cuando se vacía una imagen que existía (src), para que el servidor la elimine."
     },
     "src": {
      "sources": [
@@ -1526,6 +1548,9 @@
    "events": {
     "ui-cropper-change": {
      "detail": "Evento con { zoom, offsetX, offsetY } en cada pan/zoom."
+    },
+    "ui-cropper-clear": {
+     "detail": "Se vació la imagen con la cruz."
     },
     "ui-cropper-apply": {
      "detail": "Evento con { dataURL } al hacer click en \"Recortar\"."
@@ -2427,6 +2452,22 @@
      "default": "false",
      "docType": "boolean",
      "desc": "Permite elegir/soltar varios archivos."
+    },
+    "name": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "name",
+     "type": "string",
+     "default": ""
+    },
+    "required": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "required",
+     "type": "boolean",
+     "default": "false"
     }
    },
    "events": {
@@ -3700,7 +3741,7 @@
    "category": "Navegación",
    "label": "Menu",
    "docPage": "components/menu/menu.html",
-   "summary": "<ui-menu> — generic vertical menu list: plain <a> links, a <hr> as a divider, and a direct child with class menu-section as a section heading — same child-class convention as <ui-card>'s card-header/card-footer. Distinct from <ui-navbar> (horizontal top bar): ",
+   "summary": "<ui-menu> — generic vertical menu list: plain <a> links, a <hr> as a divider,\r and a direct child with class menu-section as a section heading — same\r child-class convention as <ui-card>'s card-header/card-footer. Distinct from\r <ui-navbar> (horizontal top bar",
    "attrs": {},
    "events": {},
    "otherEnums": {},
@@ -3802,7 +3843,7 @@
    "category": "Overlay",
    "label": "Modal",
    "docPage": "components/modal/modal.html",
-   "summary": "<ui-modal position=\"right\"> wrapping a <template> with WHATEVER markup you\r want — a form, a video, another component, arbitrary HTML. Unlike <ui-dialog>\r (fixed \"message box\" shape, for confirmations and small forms), the modal defines\r no title/body/footer s",
+   "summary": "<ui-modal position=\"right\"> wrapping a <template> with WHATEVER markup you want — a form, a video, another component, arbitrary HTML. Unlike <ui-dialog> (fixed \"message box\" shape, for confirmations and small forms), the modal defines no title/body/footer stru",
    "attrs": {
     "open": {
      "sources": [
@@ -4449,7 +4490,7 @@
    "category": "Overlay",
    "label": "Popover",
    "docPage": "components/popover/popover.html",
-   "summary": "<ui-popover placement=\"bottom\"> wrapping a trigger element plus a <template data-popover-content> with the panel's markup — click the trigger to toggle it. Using <template> (inert until cloned) instead of capturing/reparsing an HTML string keeps any nested int",
+   "summary": "<ui-popover placement=\"bottom\"> wrapping a trigger element plus a\r <template data-popover-content> with the panel's markup — click the trigger to\r toggle it. Using <template> (inert until cloned) instead of capturing/reparsing an\r HTML string keeps any nested ",
    "attrs": {
     "placement": {
      "sources": [

@@ -193,7 +193,13 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             top = rect.top - tipRect.height - gap;
             left = rect.left + rect.width / 2 - tipRect.width / 2;
           }
-          tip.style.top = `${Math.max(4, top)}px`;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          if (placement === "top" && top < 4) top = rect.bottom + gap;
+          else if (placement === "bottom" && top + tipRect.height > vh - 4) top = rect.top - tipRect.height - gap;
+          else if (placement === "left" && left < 4) left = rect.right + gap;
+          else if (placement === "right" && left + tipRect.width > vw - 4) left = rect.left - tipRect.width - gap;
+          tip.style.top = `${Math.max(4, Math.min(top, vh - tipRect.height - 4))}px`;
           tip.style.left = `${Math.max(4, Math.min(left, window.innerWidth - tipRect.width - 4))}px`;
         }
         function show(target) {

@@ -201,6 +201,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       panel.appendChild(this._templateContent.cloneNode(true));
       this.appendChild(panel);
       this._panel = panel;
+      this.#keepInViewport(panel);
       this.dispatchEvent(new CustomEvent("ui-popover-open", { bubbles: true, composed: true }));
     }
     close() {
@@ -209,6 +210,41 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this._panel?.remove();
       this._panel = null;
       this.dispatchEvent(new CustomEvent("ui-popover-close", { bubbles: true, composed: true }));
+    }
+    /**
+     * Si el panel se sale de la pantalla, lo reubica: horizontal → se alinea al otro
+     * borde del trigger (y en último caso se corre lo justo); vertical → se abre del
+     * otro lado si ahí entra.
+     */
+    #keepInViewport(panel) {
+      const margin = 8;
+      const vw = document.documentElement.clientWidth;
+      const vh = window.innerHeight;
+      let r = panel.getBoundingClientRect();
+      if (r.right > vw - margin) {
+        panel.style.left = "auto";
+        panel.style.right = "0";
+        r = panel.getBoundingClientRect();
+      }
+      if (r.left < margin) {
+        panel.style.left = "0";
+        panel.style.right = "auto";
+        r = panel.getBoundingClientRect();
+      }
+      if (r.right > vw - margin) panel.style.transform = `translateX(${vw - margin - r.right}px)`;
+      else if (r.left < margin) panel.style.transform = `translateX(${margin - r.left}px)`;
+      const trigger = this.getBoundingClientRect();
+      if (r.bottom > vh - margin && trigger.top - r.height - margin > 0) {
+        panel.style.top = "auto";
+        panel.style.bottom = "100%";
+        panel.style.marginTop = "0";
+        panel.style.marginBottom = "0.375rem";
+      } else if (r.top < margin && trigger.bottom + r.height + margin < vh) {
+        panel.style.bottom = "auto";
+        panel.style.top = "100%";
+        panel.style.marginBottom = "0";
+        panel.style.marginTop = "0.375rem";
+      }
     }
     #placementClass(placement) {
       const map = {

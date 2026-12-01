@@ -5,9 +5,9 @@ window.__uiwc = window.__uiwc || { prefix: 'ui' };
 /**
  * `<ui-banner-card icon="zap" heading="Probá el modo oscuro" text="Se activa con un
  * atributo, cero configuración" button-label="Activar" href="/settings/theme">` —
- * dark promo banner: icon badge, heading/text, and a button. Uses `--ui-base-*`
- * (not a literal color), so it re-themes with whatever `base`/`brand` the consumer
- * sets — a neutral dark strip, not tied to one hardcoded palette.
+ * promo banner: icon badge, heading/text, and a button. Uses the `--ui-brand-*` scale
+ * (not a literal color): brand is NOT inverted in dark mode, unlike `base`, so the white
+ * text stays readable in both themes and the strip follows the consumer's brand.
  *
  * Not clickable as a whole card — only the button acts (real `<a>` if `href` is set,
  * otherwise a `<button>` that dispatches `ui-banner-action`). That's the difference
@@ -44,12 +44,12 @@ export class UiBannerCard extends LitElement {
   render() {
     const wanted = [
       `${window.__uiwc.prefix}-banner-card`,
-      'flex', 'items-center', 'gap-4', 'rounded', 'border', 'border-base-900',
-      'bg-gradient-to-br', 'from-base-900', 'to-base-800', 'p-5',
+      'flex', 'items-center', 'gap-4', 'rounded', 'border', 'border-brand-900',
+      'bg-gradient-to-br', 'from-brand-900', 'to-brand-700', 'p-5',
     ];
     const cls = window.__uiwc.classes(wanted, this).join(' ');
     const btnClass =
-      'shrink-0 whitespace-nowrap rounded border-0 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-base-900 cursor-pointer no-underline';
+      'shrink-0 whitespace-nowrap rounded border-0 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-brand-900 hover:bg-white/90 cursor-pointer no-underline';
 
     return html`
       <div class="${cls}">

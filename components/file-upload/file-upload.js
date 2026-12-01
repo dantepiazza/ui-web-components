@@ -1,4 +1,4 @@
-import { LitElement, html } from 'lit';
+import { LitElement, html, nothing } from 'lit';
 
 window.__uiwc = window.__uiwc || { prefix: 'ui' };
 
@@ -14,6 +14,8 @@ function formatSize(bytes) {
  * `<ui-file-upload accept="image/*" multiple>` — drag-and-drop dropzone over a hidden
  * native file input, with a list of selected files and per-file remove.
  * Emits `ui-input` with `{ files }` (a `File[]`).
+ * Con `name` participa del form nativo: el input file interno se mantiene sincronizado
+ * con la lista (también al soltar archivos o quitar uno), así viaja en un POST normal.
  */
 export class UiFileUpload extends LitElement {
   static properties = {
@@ -21,6 +23,8 @@ export class UiFileUpload extends LitElement {
     multiple: { type: Boolean, reflect: true },
     disabled: { type: Boolean, reflect: true },
     label: { type: String },
+    name: { type: String },
+    required: { type: Boolean },
     _files: { state: true },
     _dragOver: { state: true },
   };
@@ -35,19 +39,32 @@ export class UiFileUpload extends LitElement {
     this.multiple = false;
     this.disabled = false;
     this.label = 'Arrastrá archivos acá, o hacé click para elegir';
+    this.name = '';
+    this.required = false;
     this._files = [];
     this._dragOver = false;
     this._id = `ui-file-upload-${++idCounter}`;
   }
 
+  /** Copia la lista al input nativo (DataTransfer) para que el form la envíe. */
+  #syncInput() {
+    const input = this.querySelector(`#${this._id}`);
+    if (!input || typeof DataTransfer === 'undefined') return;
+    const dt = new DataTransfer();
+    this._files.forEach((f) => dt.items.add(f));
+    input.files = dt.files;
+  }
+
   #setFiles(fileList) {
     const incoming = [...fileList];
     this._files = this.multiple ? [...this._files, ...incoming] : incoming.slice(0, 1);
+    this.#syncInput();
     this.dispatchEvent(new CustomEvent('ui-input', { bubbles: true, composed: true, detail: { files: this._files } }));
   }
 
   #removeAt(index) {
     this._files = this._files.filter((_, i) => i !== index);
+    this.#syncInput();
     this.dispatchEvent(new CustomEvent('ui-input', { bubbles: true, composed: true, detail: { files: this._files } }));
   }
 
@@ -78,7 +95,9 @@ export class UiFileUpload extends LitElement {
             id=${this._id}
             type="file"
             class="sr-only"
-            accept=${this.accept || undefined}
+            name=${this.name ? (this.multiple ? `${this.name}[]` : this.name) : nothing}
+            ?required=${this.required && !this._files.length}
+            accept=${this.accept || nothing}
             ?multiple=${this.multiple}
             ?disabled=${this.disabled}
             @change=${(e) => this.#setFiles(e.target.files)}

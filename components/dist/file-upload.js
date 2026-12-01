@@ -699,6 +699,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       multiple: { type: Boolean, reflect: true },
       disabled: { type: Boolean, reflect: true },
       label: { type: String },
+      name: { type: String },
+      required: { type: Boolean },
       _files: { state: true },
       _dragOver: { state: true }
     };
@@ -711,17 +713,29 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.multiple = false;
       this.disabled = false;
       this.label = "Arrastr\xE1 archivos ac\xE1, o hac\xE9 click para elegir";
+      this.name = "";
+      this.required = false;
       this._files = [];
       this._dragOver = false;
       this._id = `ui-file-upload-${++idCounter}`;
     }
+    /** Copia la lista al input nativo (DataTransfer) para que el form la envíe. */
+    #syncInput() {
+      const input = this.querySelector(`#${this._id}`);
+      if (!input || typeof DataTransfer === "undefined") return;
+      const dt = new DataTransfer();
+      this._files.forEach((f3) => dt.items.add(f3));
+      input.files = dt.files;
+    }
     #setFiles(fileList) {
       const incoming = [...fileList];
       this._files = this.multiple ? [...this._files, ...incoming] : incoming.slice(0, 1);
+      this.#syncInput();
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { files: this._files } }));
     }
     #removeAt(index) {
       this._files = this._files.filter((_2, i5) => i5 !== index);
+      this.#syncInput();
       this.dispatchEvent(new CustomEvent("ui-input", { bubbles: true, composed: true, detail: { files: this._files } }));
     }
     #handleDrop(e4) {
@@ -750,7 +764,9 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             id=${this._id}
             type="file"
             class="sr-only"
-            accept=${this.accept || void 0}
+            name=${this.name ? this.multiple ? `${this.name}[]` : this.name : A}
+            ?required=${this.required && !this._files.length}
+            accept=${this.accept || A}
             ?multiple=${this.multiple}
             ?disabled=${this.disabled}
             @change=${(e4) => this.#setFiles(e4.target.files)}

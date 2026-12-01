@@ -14,7 +14,7 @@
   <main class="doc-main">
     <p class="doc-eyebrow">Forms</p>
     <h1>Cropper</h1>
-    <p class="doc-lede">Elegí una imagen con el botón de subir sobre el marco, arrastrá para posicionar, zoom con la rueda o el slider, y confirmá con "Recortar". Componente candidato sumado a partir del catálogo interno de <code>panel-assets</code> (sección 7 del brief) — no forma parte de PrimeNG/Web Awesome/Flux.</p>
+    <p class="doc-lede">Elegí una imagen con el botón de subir sobre el marco, arrastrá para posicionar, zoom con la rueda o el slider, y confirmá con "Recortar". Al recortar la imagen queda fija (slider y botón deshabilitados) y el botón de subir pasa a ser una cruz que vacía la imagen. Una imagen ya existente (<code>src</code>) también queda fija; sólo se edita cargando una nueva. Con <code>name</code> y <code>remove-name</code> el componente crea solo los inputs hidden del formulario.</p>
 
     <h2>Uso básico</h2>
     <div class="doc-demo" id="cropper-demo">
@@ -34,6 +34,8 @@
     <table class="doc-table">
       <thead><tr><th>Prop</th><th>Tipo</th><th>Default</th><th class="desc">Descripción</th></tr></thead>
       <tbody>
+        <tr><td><code>name</code></td><td>string</td><td>—</td><td class="desc">Crea un input hidden con el recorte (data URL PNG) al aplicar.</td></tr>
+        <tr><td><code>remove-name</code></td><td>string</td><td>—</td><td class="desc">Crea un input hidden "1" cuando se vacía una imagen que existía (<code>src</code>), para que el servidor la elimine.</td></tr>
         <tr><td><code>aspect-ratio</code></td><td>number</td><td><code>1</code></td><td class="desc">Relación de aspecto del marco de recorte (1 = cuadrado, 1.78 ≈ 16:9).</td></tr>
         <tr><td><code>output-size</code></td><td>number</td><td><code>400</code></td><td class="desc">Ancho en px del canvas de salida.</td></tr>
         <tr><td><code>src</code></td><td>string</td><td><code>""</code></td><td class="desc">Imagen inicial (URL) para recortar una foto ya guardada sin volver a subirla. Si es de otro origen, necesita CORS para <code>getCroppedDataURL()</code>.</td></tr>
@@ -48,6 +50,7 @@
       <thead><tr><th>Miembro</th><th class="desc">Descripción</th></tr></thead>
       <tbody>
         <tr><td><code>ui-cropper-change</code></td><td class="desc">Evento con <code>{ zoom, offsetX, offsetY }</code> en cada pan/zoom.</td></tr>
+        <tr><td><code>ui-cropper-clear</code></td><td class="desc">Se vació la imagen con la cruz.</td></tr>
         <tr><td><code>ui-cropper-apply</code></td><td class="desc">Evento con <code>{ dataURL }</code> al hacer click en "Recortar".</td></tr>
         <tr><td><code>.getCroppedDataURL()</code></td><td class="desc">Renderiza el recorte actual a un canvas offscreen y devuelve un <code>data:</code> URL (PNG). Es lo que usa el botón "Recortar" internamente — llamalo directo si preferís tu propio botón.</td></tr>
       </tbody>

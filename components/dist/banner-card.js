@@ -719,14 +719,14 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         "gap-4",
         "rounded",
         "border",
-        "border-base-900",
+        "border-brand-900",
         "bg-gradient-to-br",
-        "from-base-900",
-        "to-base-800",
+        "from-brand-900",
+        "to-brand-700",
         "p-5"
       ];
       const cls = window.__uiwc.classes(wanted, this).join(" ");
-      const btnClass = "shrink-0 whitespace-nowrap rounded border-0 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-base-900 cursor-pointer no-underline";
+      const btnClass = "shrink-0 whitespace-nowrap rounded border-0 bg-white px-3.5 py-2 text-[12.5px] font-semibold text-brand-900 hover:bg-white/90 cursor-pointer no-underline";
       return b2`
       <div class="${cls}">
         ${this.icon ? b2`<span class="flex h-11 w-11 shrink-0 items-center justify-center rounded bg-white/10 text-white">

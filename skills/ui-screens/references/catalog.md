@@ -1,6 +1,6 @@
 # Catálogo de componentes (generado — no editar a mano)
 
-Fuente: `ui-web-components@0.0.4` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
+Fuente: `ui-web-components@0.0.6` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
 
 Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x)` default · booleanos se escriben solos (`<ui-x disabled>`) · todos los self-styling aceptan `remove-class` (marcados ✂) · ⏺captura = lee su contenido UNA vez al conectarse (cambios posteriores del HTML interno no se reflejan) · ⧉<template> = el contenido va dentro de ese <template>.
 
@@ -212,11 +212,13 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-composer-submit` { value }
 
 ### `<ui-cropper>`
-<ui-cropper aspect-ratio="1"> — pick an image via the upload button on the frame, then pan (drag) and zoom (wheel or the slider) it inside a fixed-aspect frame, and hit "Recortar" to apply. Emits ui-cropper-change on every pan/zoom, and ui-cropper-apply with {
+<ui-cropper aspect-ratio="1" name="image_data" remove-name="remove_image" src="...">  Funcionamiento estándar:  1. Vacío: el botón de subir (abajo a la derecha del marco) abre el selector de archivos.
 - `aspect-ratio` (=1)
+- `name`
 - `output-size` (=400)
+- `remove-name`
 - `src`
-- eventos: `ui-cropper-change` Evento con { zoom, offsetX, offsetY } en cada pan/zoom. · `ui-cropper-apply` Evento con { dataURL } al hacer click en "Recortar".
+- eventos: `ui-cropper-change` Evento con { zoom, offsetX, offsetY } en cada pan/zoom. · `ui-cropper-clear` Se vació la imagen con la cruz. · `ui-cropper-apply` Evento con { dataURL } al hacer click en "Recortar".
 
 ### `<ui-date-picker>`
 <ui-date-picker label="Fecha de entrega" value="2026-09-04"> — text field that opens a <ui-calendar> popup on focus/click. Emits ui-input with { value }.
@@ -239,6 +241,8 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - `disabled` (bool) (=false)
 - `label` (=Arrastrá archivos acá, o hacé click para elegir)
 - `multiple` (bool) (=false)
+- `name`
+- `required` (bool) (=false)
 - eventos: `ui-input` { files }
 
 ### `<ui-filter-bar>`
@@ -428,7 +432,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-accordion-toggle` { open }
 
 ### `<ui-banner-card>` ✂
-<ui-banner-card icon="zap" heading="Probá el modo oscuro" text="Se activa con un atributo, cero configuración" button-label="Activar" href="/settings/theme"> — dark promo banner: icon badge, heading/text, and a button. Uses --ui-base-* (not a literal color), s
+<ui-banner-card icon="zap" heading="Probá el modo oscuro" text="Se activa con un atributo, cero configuración" button-label="Activar" href="/settings/theme"> — promo banner: icon badge, heading/text, and a button. Uses the --ui-brand-* scale (not a literal 
 - `button-label`
 - `heading`
 - `href`
@@ -542,13 +546,13 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-dialog-close` Al cerrarse (Escape, click en el backdrop, o .close()).
 
 ### `<ui-modal>` ⧉<template>
-<ui-modal position="right"> wrapping a <template> with WHATEVER markup you want — a form, a video, another component, arbitrary HTML. Unlike <ui-dialog> (fixed "message box" shape, for confirmations and small forms), the modal defines no title/body/footer s
+<ui-modal position="right"> wrapping a <template> with WHATEVER markup you want — a form, a video, another component, arbitrary HTML. Unlike <ui-dialog> (fixed "message box" shape, for confirmations and small forms), the modal defines no title/body/footer stru
 - `open`
 - `position`: center|left|right
 - eventos: `ui-modal-close` Al cerrarse (Escape, click en el backdrop, o .close(result)). detail: { result }.
 
 ### `<ui-popover>` ⧉<template[data-popover-content]>
-<ui-popover placement="bottom"> wrapping a trigger element plus a <template data-popover-content> with the panel's markup — click the trigger to toggle it. Using <template> (inert until cloned) instead of capturing/reparsing an HTML string keeps any nested int
+<ui-popover placement="bottom"> wrapping a trigger element plus a <template data-popover-content> with the panel's markup — click the trigger to toggle it. Using <template> (inert until cloned) instead of capturing/reparsing an HTML string keeps any nested 
 - `placement`: bottom|top|bottom-end|top-end (=bottom)
 - eventos: `ui-popover-open` Al abrirse. · `ui-popover-close` Al cerrarse (click afuera, Escape, o click en el trigger de nuevo).
 
@@ -565,7 +569,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 <ui-breadcrumb><a href="/">Inicio</a><a href="/docs">Docs</a><span>Actual</span></ui-breadcrumb> — trail of links with an automatic separator between items (CSS-only, works on any number of children).
 
 ### `<ui-menu>` ⏺captura
-<ui-menu> — generic vertical menu list: plain <a> links, a <hr> as a divider, and a direct child with class menu-section as a section heading — same child-class convention as <ui-card>'s card-header/card-footer. Distinct from <ui-navbar> (horizontal top bar): 
+<ui-menu> — generic vertical menu list: plain <a> links, a <hr> as a divider, and a direct child with class menu-section as a section heading — same child-class convention as <ui-card>'s card-header/card-footer. Distinct from <ui-navbar> (horizontal top bar
 
 ### `<ui-navbar>` ⏺captura
 <ui-navbar> — horizontal top bar. Put a brand/logo and <ui-menu-item> links inside; layout is justify-between so the first child and the rest naturally end up on opposite sides if you wrap the links in their own container.
