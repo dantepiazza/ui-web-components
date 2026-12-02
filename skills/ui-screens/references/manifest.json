@@ -1,7 +1,7 @@
 {
  "generatedFrom": {
   "library": "ui-web-components",
-  "version": "0.0.7"
+  "version": "0.0.8"
  },
  "count": 120,
  "globalAttributes": {
@@ -5964,6 +5964,14 @@
      "default": "",
      "docType": "string",
      "desc": "Nombre del campo en un <form>."
+    },
+    "value": {
+     "sources": [
+      "properties"
+     ],
+     "prop": "value",
+     "type": "string",
+     "default": "1"
     }
    },
    "events": {

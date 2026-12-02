@@ -18,6 +18,7 @@ export class UiSwitch extends LitElement {
     disabled: { type: Boolean, reflect: true },
     loading: { type: Boolean, reflect: true },
     name: { type: String },
+    value: { type: String },
   };
 
   createRenderRoot() {
@@ -30,6 +31,8 @@ export class UiSwitch extends LitElement {
     this.disabled = false;
     this.loading = false;
     this.name = '';
+    // Valor que se envía en el form al estar activado. "1" (no el "on" nativo) para que Laravel lo valide como boolean.
+    this.value = '1';
     this._id = `ui-switch-${++idCounter}`;
   }
 
@@ -55,6 +58,7 @@ export class UiSwitch extends LitElement {
             type="checkbox"
             class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
             name=${this.name || ''}
+            value=${this.value}
             .checked=${this.checked}
             ?disabled=${this.disabled || this.loading}
             @change=${this.#handleChange}

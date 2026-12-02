@@ -731,7 +731,8 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       checked: { type: Boolean, reflect: true },
       disabled: { type: Boolean, reflect: true },
       loading: { type: Boolean, reflect: true },
-      name: { type: String }
+      name: { type: String },
+      value: { type: String }
     };
     createRenderRoot() {
       return this;
@@ -742,6 +743,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
       this.disabled = false;
       this.loading = false;
       this.name = "";
+      this.value = "1";
       this._id = `ui-switch-${++idCounter}`;
     }
     connectedCallback() {
@@ -764,6 +766,7 @@ window.__uiwc.register = window.__uiwc.register || (function () {
             type="checkbox"
             class="peer absolute inset-0 h-full w-full cursor-pointer opacity-0"
             name=${this.name || ""}
+            value=${this.value}
             .checked=${this.checked}
             ?disabled=${this.disabled || this.loading}
             @change=${this.#handleChange}
