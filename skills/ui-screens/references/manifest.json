@@ -1,7 +1,7 @@
 {
  "generatedFrom": {
   "library": "ui-web-components",
-  "version": "0.0.8"
+  "version": "0.0.9"
  },
  "count": 120,
  "globalAttributes": {
@@ -5187,7 +5187,7 @@
    "category": "Navegación",
    "label": "Sidebar",
    "docPage": "components/sidebar/sidebar.html",
-   "summary": "<ui-sidebar> — vertical app-navigation sidebar: an optional <ui-sidebar-header> (logo, workspace switcher, whatever) and <ui-sidebar-footer> — either or both omittable — around a navigation tree.  Children follow the same convention as <ui-menu> — <a> links (c",
+   "summary": "<ui-sidebar> — vertical app-navigation sidebar: an optional <ui-sidebar-header>\r (logo, workspace switcher, whatever) and <ui-sidebar-footer> — either or both\r omittable — around a navigation tree.   Children follow the same convention as <ui-menu> — <a> links",
    "attrs": {
     "open": {
      "sources": [

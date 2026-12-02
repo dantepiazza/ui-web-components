@@ -8038,7 +8038,11 @@ window.__uiwc.register = window.__uiwc.register || (function () {
         "transition-transform",
         "md:static",
         "md:z-auto",
-        "md:translate-x-0"
+        "md:translate-x-0",
+        // En mobile el rail es una barra superior de 3.5rem (z-50): el sidebar abre debajo de ella, no tapado por ella.
+        "max-[768px]:top-14",
+        "max-[768px]:bottom-0",
+        "max-[768px]:h-auto"
       ]);
     }
     show() {

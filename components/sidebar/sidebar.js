@@ -90,6 +90,8 @@ export class UiSidebar extends HTMLElement {
       'fixed', 'inset-y-0', 'left-0', 'z-40', 'flex', 'h-full', 'w-72', 'flex-col',
       'bg-sidebar', 'text-sidebar-fg', 'transition-transform',
       'md:static', 'md:z-auto', 'md:translate-x-0',
+      // En mobile el rail es una barra superior de 3.5rem (z-50): el sidebar abre debajo de ella, no tapado por ella.
+      'max-[768px]:top-14', 'max-[768px]:bottom-0', 'max-[768px]:h-auto',
     ]);
   }
 

@@ -1,6 +1,6 @@
 # Catálogo de componentes (generado — no editar a mano)
 
-Fuente: `ui-web-components@0.0.8` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
+Fuente: `ui-web-components@0.0.9` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
 
 Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x)` default · booleanos se escriben solos (`<ui-x disabled>`) · todos los self-styling aceptan `remove-class` (marcados ✂) · ⏺captura = lee su contenido UNA vez al conectarse (cambios posteriores del HTML interno no se reflejan) · ⧉<template> = el contenido va dentro de ese <template>.
 
@@ -582,7 +582,7 @@ Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x
 - eventos: `ui-page-change` { page }
 
 ### `<ui-sidebar>` ✂
-<ui-sidebar> — vertical app-navigation sidebar: an optional <ui-sidebar-header> (logo, workspace switcher, whatever) and <ui-sidebar-footer> — either or both omittable — around a navigation tree.  Children follow the same convention as <ui-menu> — <a> links (c
+<ui-sidebar> — vertical app-navigation sidebar: an optional <ui-sidebar-header> (logo, workspace switcher, whatever) and <ui-sidebar-footer> — either or both omittable — around a navigation tree.   Children follow the same convention as <ui-menu> — <a> links
 - `open` (bool)
 
 ### `<ui-sidebar-group>` ⏺captura
