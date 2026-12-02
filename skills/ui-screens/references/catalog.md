@@ -1,6 +1,6 @@
 # Catálogo de componentes (generado — no editar a mano)
 
-Fuente: `ui-web-components@0.0.6` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
+Fuente: `ui-web-components@0.0.7` · 120 componentes · regenerar con `node scripts/build-manifest.mjs`.
 
 Convenciones: `attr` = atributo HTML · `attr: a|b|c` valores permitidos · `(=x)` default · booleanos se escriben solos (`<ui-x disabled>`) · todos los self-styling aceptan `remove-class` (marcados ✂) · ⏺captura = lee su contenido UNA vez al conectarse (cambios posteriores del HTML interno no se reflejan) · ⧉<template> = el contenido va dentro de ese <template>.
 
